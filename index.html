@@ -92,7 +92,7 @@
     const c = d.pending_candidate;
     $('candidate').innerHTML = c
       ? '<div class="cand"><b>' + c.product + '</b><p>価格 ¥' + c.price.toLocaleString() + '／1食あたり約¥' + c.per_serving + '（' + c.checked_date + '確認）</p><p>' + c.reason + '</p><p>' + c.draft + '</p></div>'
-      : '<p class="empty">承認待ちの候補はありません。毎日サイクル（毎朝）が次の候補を用意します。</p>';
+      : '<p class="empty">承認待ちの候補はありません。常時サイクル（3時間ごと）が次の候補を用意します。</p>';
     $('posts').innerHTML = d.posts.map(p =>
       '<div class="post"><b>' + p.product + '</b><p>' + p.date + '／¥' + p.price.toLocaleString() + '（1食あたり約¥' + p.per_serving + '）／' + p.shop + '／コレクション「' + p.collection + '」／' + p.status + '</p><a href="' + p.url + '" target="_blank" rel="noopener">投稿を見る →</a></div>').join('');
     $('rules').innerHTML = d.rules.map(r => '<li>' + r + '</li>').join('');
