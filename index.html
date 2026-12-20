@@ -201,7 +201,15 @@ dialog label{font-size:12px; color:var(--mut);}
 
 <script>
 const $ = s => document.querySelector(s);
-const ISSUE = 'https://github.com/sy0122ym/rakuten-desk-live/issues/new?title=';
+const ISSUE = 'https://github.com/sy0122ym/rakuten-desk-live/issues/new';
+function issueUrl(kind, c, prod){
+  const title = kind+': '+c.id+' '+(prod.name||'');
+  let body = '';
+  if(kind==='GO') body = 'この候補を承認します。表示されている投稿文のまま楽天ROOMへ投稿してください。';
+  if(kind==='SKIP') body = 'この候補は見送ります。理由：（任意）';
+  if(kind==='EDIT') body = '以下の修正をお願いします。\n\n修正内容：\n（ここに直してほしい点を書いてください）\n\n対象の投稿文：\n'+(c.draft||'');
+  return ISSUE+'?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
+}
 const AGENTS = [
   {key:'searcher', img:'assets/agent-searcher.png', name:'PRODUCT SEARCHER', role:'商品情報の収集・選定', types:['research']},
   {key:'analyst', img:'assets/agent-analyst.png', name:'REVIEW ANALYST', role:'レビュー・口コミ分析', types:['review_analysis']},
@@ -304,7 +312,7 @@ function renderAll(){
       + (c.draft? '<div class="draft">'+esc(c.draft)+'</div>':'')
       + (c.note? '<div class="score" style="margin-top:6px;">'+esc(c.note)+'</div>':'')
       + (c.post_url? '<div style="margin-top:6px;"><a href="'+c.post_url+'" target="_blank">投稿を見る</a></div>':'')
-      + (canAct? '<div class="acts"><a class="abtn go" target="_blank" href="'+ISSUE+'GO: '+c.id+' '+esc(prod.name||'')+'">GO（承認して投稿）</a><a class="abtn edit" target="_blank" href="'+ISSUE+'EDIT: '+c.id+' '+esc(prod.name||'')+'">EDIT（修正指示）</a><a class="abtn skip" target="_blank" href="'+ISSUE+'SKIP: '+c.id+' '+esc(prod.name||'')+'">SKIP（見送り）</a></div>':'')
+      + (canAct? '<div class="acts"><a class="abtn go" target="_blank" href="'+issueUrl('GO',c,prod)+'">GO（承認して投稿）</a><a class="abtn edit" target="_blank" href="'+issueUrl('EDIT',c,prod)+'">EDIT（修正指示）</a><a class="abtn skip" target="_blank" href="'+issueUrl('SKIP',c,prod)+'">SKIP（見送り）</a></div><div class="score" style="margin-top:6px;">ボタンを押すと確認画面（GitHub）が開きます。内容は入力済みなので、そのまま「Submit new issue」を押せば承認完了です。</div>':'')
       + '</div>';
   }).join('') : '<p style="font-size:13px;">候補はまだありません。</p>';
   $('#karte').innerHTML = products.length? '<table class="karte"><tr><th>ID</th><th>商品</th><th>価格</th><th>状態</th></tr>' + products.map(p=>'<tr><td>'+p.id+'</td><td><b>'+esc(p.name)+'</b><br><span style="color:var(--mut)">'+esc(p.shop)+' ／ '+esc(p.category)+'</span></td><td>'+(p.price? '¥'+Number(p.price).toLocaleString():'—')+(p.per_serving? '<br>1食 約¥'+p.per_serving:'')+'</td><td>'+esc(p.status)+'</td></tr>').join('') + '</table>' : '<p style="font-size:13px;">商品カルテはまだありません。</p>';
