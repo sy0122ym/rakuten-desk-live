@@ -247,13 +247,12 @@ async function relayApprove(kind, cid, name, btn){
   }catch(e){ btn.textContent = old; btn.style.pointerEvents=''; alert('通信に失敗しました。下のGitHubリンクからも承認できます。'); }
 }
 const AGENTS = [
-  {key:'searcher', img:'assets/agent-searcher.png', name:'PRODUCT SEARCHER', role:'商品情報の収集・選定', types:['research']},
-  {key:'analyst', img:'assets/agent-analyst.png', name:'REVIEW ANALYST', role:'レビュー・口コミ分析', types:['review_analysis']},
-  {key:'thinker', img:'assets/agent-thinker.png', name:'PRODUCT ANALYST', role:'特徴・競合・訴求の分析', types:['select']},
-  {key:'writer', img:'assets/agent-writer.png', name:'CONTENT WRITER', role:'紹介文の作成', types:['write']},
-  {key:'checker', img:'assets/agent-checker.png', name:'QUALITY CHECKER', role:'品質・表現の確認', types:['review']},
+  {key:'manager', img:'assets/agent-thinker.png', name:'マネージャー係', role:'計画・進捗・最終判断と台帳の記録', types:['lead']},
+  {key:'researcher', img:'assets/agent-searcher.png', name:'リサーチ係', role:'商品と口コミの調査・カルテ・選定案', types:['research','review_analysis','select']},
+  {key:'writer', img:'assets/agent-writer.png', name:'ライター係', role:'投稿文の作成と品質チェック', types:['write','review']},
+  {key:'accounting', img:'assets/agent-analyst.png', name:'経理係', role:'クリック・成果など数字の集計', types:['accounting']},
 ];
-const STAGE_AGENT = {research:'searcher', select:'thinker', write:'writer', review:'checker', lead:'thinker'};
+const STAGE_AGENT = {research:'researcher', select:'researcher', write:'writer', review:'writer', lead:'manager'};
 const STATES = {idle:['正常待機',''], running:['実行中','running'], awaiting:['承認待ち','awaiting'], error:['エラー','error'], unreachable:['接続確認不能','unreachable']};
 let goals = {monthly_post_goal:8, monthly_reward_goal_jpy:10000, research_goal:30, start_date:'2026-12-20'};
 try{ const g = JSON.parse(localStorage.getItem('desk3-goals')||'null'); if(g) goals = Object.assign(goals, g); }catch(e){}
