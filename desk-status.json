@@ -1,5 +1,5 @@
 {
- "pending_candidate": null,
+ "pending_candidate": "C-002",
  "posts": [
   {
    "collection": "平日パスタの型",
@@ -37,25 +37,25 @@
   {
    "key": "research",
    "label": "RESEARCH 調査",
-   "note": "需要マップ＋レンジ容器3商品を実確認（2026-12-21）",
+   "note": "冷凍パスタ3商品＋カップスープ2商品を実確認（2026-12-21）",
    "status": "done"
   },
   {
    "key": "select",
    "label": "SELECT 商品選定",
-   "note": "#002 レンジ容器は送料表示の食い違いで保留（D-003）",
-   "status": "waiting"
+   "note": "#002 ピエトロ冷凍パスタ6食を選定（D-004）。他4商品は送料の食い違い等で保留／次点",
+   "status": "done"
   },
   {
    "key": "write",
    "label": "WRITE 投稿制作",
-   "note": "保留のため新規候補なし",
-   "status": "waiting"
+   "note": "C-002 承認待ち候補を作成（品質89点）",
+   "status": "done"
   },
   {
    "key": "review",
    "label": "REVIEW 品質確認",
-   "note": "保留判定を記録済み",
+   "note": "矛盾チェック通過、承認待ちへ",
    "status": "done"
   },
   {
@@ -71,16 +71,16 @@
    "status": "waiting"
   }
  ],
- "updated_at": "2026-12-21T01:36:00+09:00",
+ "updated_at": "2026-12-21T03:20:00+09:00",
  "version": 2,
- "state": "idle",
- "state_note": "投稿001の断り文削除が完了（2026-12-21公開ページで確認済み）",
- "next_run": "2026-12-21T03:05:55+09:00",
+ "state": "awaiting",
+ "state_note": "候補 C-002（ピエトロ冷凍パスタ6食）が承認待ち",
+ "next_run": "2026-12-21T06:05:55+09:00",
  "today": {
-  "processed": 1,
-  "completed": 1,
+  "processed": 2,
+  "completed": 2,
   "errors": 0,
-  "waiting": 0
+  "waiting": 1
  },
  "current_task": null
 }
