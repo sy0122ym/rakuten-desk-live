@@ -263,6 +263,13 @@ async function load(){
     if(!st) throw new Error('status');
     D = {st, act:act||{entries:[]}, prod:prod||{products:[]}, cand:cand||{candidates:[]}, dec:dec||{decisions:[]}, fb:fb||{feedback:[]}};
     if(gl && !localStorage.getItem('desk3-goals')) goals = Object.assign(goals, gl);
+    // 承認済み（未処理）のIssueがGitHubにあれば、その候補は端末を問わず「処理中」として扱う
+    try{
+      const iss = await fetch('https://api.github.com/repos/sy0122ym/rakuten-desk-live/issues?state=open&per_page=50').then(r=>r.ok? r.json() : []);
+      const acted = JSON.parse(localStorage.getItem('desk3-acted')||'{}');
+      (iss||[]).forEach(i=>{ const m = /^(GO|SKIP|EDIT|CMD):\s*(C-\d+)/.exec(i.title||''); if(m && !acted[m[2]]) acted[m[2]] = m[1]; });
+      localStorage.setItem('desk3-acted', JSON.stringify(acted));
+    }catch(e){}
     renderAll();
   }catch(e){
     $('#stLabel').textContent = '接続確認不能'; $('#stDot').className='dot unreachable';
