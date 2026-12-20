@@ -10,7 +10,8 @@
    "product": "キユーピー あえる パスタソース アソート 12食",
    "shop": "おとなりマーケット",
    "status": "公開済み",
-   "url": "https://room.rakuten.co.jp/room_90063dc2f5/1700407537760154"
+   "url": "https://room.rakuten.co.jp/room_90063dc2f5/1700407537760154",
+   "note": "断り文削除済み（2026-12-21確認）"
   }
  ],
  "project": {
@@ -70,10 +71,10 @@
    "status": "waiting"
   }
  ],
- "updated_at": "2026-12-21T00:19:00+09:00",
+ "updated_at": "2026-12-21T01:36:00+09:00",
  "version": 2,
  "state": "idle",
- "state_note": "調査更新のみ：レンジ用パスタ容器3商品は送料表示の食い違いで保留、新規承認待ち候補なし",
+ "state_note": "投稿001の断り文削除が完了（2026-12-21公開ページで確認済み）",
  "next_run": "2026-12-21T03:05:55+09:00",
  "today": {
   "processed": 1,

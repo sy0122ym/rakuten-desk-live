@@ -98,6 +98,15 @@
    "text": "REVIEW：新規承認待ち候補は作成しない（保留のためWRITEへ進まない）。既存の公開済み投稿C-001の断り文削除は未実施のまま継続",
    "source": "candidates.json / decisions.json D-003",
    "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T01:36:00+09:00",
+   "task_id": "T-20261220-03",
+   "product_id": "P-001",
+   "type": "post_edit",
+   "text": "公開済み投稿の末尾の断り文「※まだ食べていないので、味の感想ではなく商品情報ベースの紹介です。」を削除し、公開ページで削除済みを確認",
+   "source": "https://room.rakuten.co.jp/room_90063dc2f5/1700407537760154",
+   "result": "success"
   }
  ]
 }
