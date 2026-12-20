@@ -2,234 +2,326 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>楽天ROOM運用デスク 2.0 LIVE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>楽天アフィ運用デスク 3.0 — AI事業運営LIVE</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, "Hiragino Kaku Gothic ProN", sans-serif; background: #0d1420; color: #dbe6f3; font-size: 13px; }
-  a { color: #57b0f5; }
-  .layout { display: flex; min-height: 100vh; }
-  aside { display: none; }
-  .main { flex: 1; padding: 12px; max-width: 760px; margin: 0 auto; width: 100%; }
-  @media (min-width: 1024px) {
-    aside { display: block; width: 208px; flex: none; background: #111a2a; border-right: 1px solid #22314a; padding: 16px 12px; position: sticky; top: 0; height: 100vh; }
-    .main { max-width: none; display: grid; grid-template-columns: 1fr 330px; gap: 14px; align-items: start; }
-    .col-main { min-width: 0; } .col-side { min-width: 0; }
-    .bottomnav { display: none !important; }
-  }
-  aside .logo { font-size: 15px; font-weight: 800; color: #fff; padding: 4px 8px 14px; }
-  aside .logo small { display: block; font-size: 10px; color: #7e93ad; font-weight: 400; margin-top: 3px; }
-  aside nav a { display: block; padding: 10px 12px; border-radius: 9px; color: #a9bcd2; text-decoration: none; margin-bottom: 4px; font-weight: 600; cursor: pointer; }
-  aside nav a.on { background: #1b3a5f; color: #fff; }
-  .side-meta { margin-top: 16px; background: #0d1420; border: 1px solid #22314a; border-radius: 11px; padding: 11px; font-size: 11px; line-height: 1.8; color: #8fa5bd; }
-  .side-meta b { color: #dbe6f3; }
-  .topbar { background: #131e30; border: 1px solid #22314a; border-radius: 14px; padding: 14px 15px; margin-bottom: 12px; }
-  .state { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; border-radius: 999px; padding: 5px 13px; font-size: 12px; border: 1px solid; }
-  .state i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-  .st-idle { background: rgba(127,214,164,.12); color: #7fd6a4; border-color: rgba(127,214,164,.5); }
-  .st-running { background: rgba(87,176,245,.13); color: #57b0f5; border-color: rgba(87,176,245,.55); }
-  .st-running i { animation: pulse 1.2s infinite; }
-  .st-awaiting { background: rgba(201,162,39,.14); color: #e8c95a; border-color: rgba(201,162,39,.55); }
-  .st-error { background: rgba(242,139,130,.12); color: #f28b82; border-color: rgba(242,139,130,.55); }
-  .st-unreachable { background: rgba(179,157,219,.13); color: #b39ddb; border-color: rgba(179,157,219,.55); }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(87,176,245,.5); } 70% { box-shadow: 0 0 0 8px rgba(87,176,245,0); } 100% { box-shadow: 0 0 0 0 rgba(87,176,245,0); } }
-  .topbar h1 { font-size: 15px; color: #fff; margin-top: 9px; }
-  .topbar .note { color: #8fa5bd; font-size: 12px; margin-top: 4px; line-height: 1.6; }
-  .fresh { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 11px; color: #8fa5bd; }
-  .fresh b { color: #dbe6f3; }
-  .stale { color: #f28b82; font-weight: 700; }
-  .nums { display: flex; gap: 8px; margin-top: 11px; }
-  .num { flex: 1; background: #0d1420; border: 1px solid #22314a; border-radius: 10px; padding: 8px 4px; text-align: center; font-size: 10px; color: #8fa5bd; }
-  .num b { display: block; font-size: 16px; color: #fff; }
-  .row-btns { display: flex; gap: 8px; margin-top: 11px; }
-  .rbtn { border: 0; border-radius: 999px; padding: 8px 15px; font-size: 12px; font-weight: 700; cursor: pointer; background: #2f8fe0; color: #fff; }
-  .card { background: #131e30; border: 1px solid #22314a; border-radius: 14px; padding: 14px 15px; margin-bottom: 12px; }
-  .card h2 { font-size: 12px; color: #7e93ad; letter-spacing: .07em; margin-bottom: 11px; }
-  .steps { display: flex; flex-wrap: wrap; gap: 6px; }
-  .step { font-size: 11px; padding: 6px 10px; border-radius: 999px; border: 1px solid #2a3c5c; color: #8fa5bd; }
-  .step.done { background: #173d2a; border-color: #256b45; color: #7fd6a4; }
-  .step.active { background: #1b3a5f; border-color: #2f8fe0; color: #fff; font-weight: 700; }
-  .step small { display: block; font-size: 10px; opacity: .8; margin-top: 2px; }
-  .log-tools { display: flex; gap: 7px; margin-bottom: 9px; }
-  .log-tools input { flex: 1; background: #0d1420; border: 1px solid #2a3c5c; border-radius: 8px; color: #dbe6f3; padding: 8px 10px; font-size: 12px; }
-  .log-tools select { background: #0d1420; border: 1px solid #2a3c5c; border-radius: 8px; color: #dbe6f3; padding: 8px; font-size: 12px; }
-  .log { display: flex; gap: 9px; padding: 8px 0; border-bottom: 1px dashed #1e2c44; font-size: 12px; line-height: 1.6; }
-  .log:last-child { border-bottom: 0; }
-  .log time { color: #63798f; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .log small { display: block; color: #63798f; }
-  .r-ok { color: #7fd6a4; } .r-error { color: #f28b82; } .r-fixed { color: #e8c95a; }
-  .cand { border: 1px solid #2a3c5c; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #0f1828; }
-  .cand.wait { border-color: #c9a227; }
-  .cand b { color: #fff; font-size: 13px; line-height: 1.55; }
-  .cand p { color: #a9bcd2; font-size: 12px; line-height: 1.7; margin-top: 5px; }
-  .tag { display: inline-block; font-size: 10px; font-weight: 700; border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: 2px; background: #22314a; color: #a9bcd2; }
-  .tag.wait { background: rgba(201,162,39,.2); color: #e8c95a; }
-  .tag.posted { background: #173d2a; color: #7fd6a4; }
-  .draft { background: #0d1420; border-radius: 9px; padding: 10px; font-size: 12px; line-height: 1.75; color: #c6d6e8; margin-top: 8px; white-space: pre-wrap; }
-  .btns { display: flex; gap: 8px; margin-top: 10px; }
-  .btn { border-radius: 10px; padding: 11px 16px; font-weight: 800; font-size: 13px; text-decoration: none; text-align: center; }
-  .btn-go { background: #2f8fe0; color: #fff; flex: 1; }
-  .btn-sub { background: #22314a; color: #a9bcd2; }
-  .decision { border-left: 3px solid #2f8fe0; padding: 3px 0 3px 11px; margin-bottom: 13px; }
-  .decision b { color: #fff; font-size: 13px; line-height: 1.55; }
-  .decision p { color: #a9bcd2; font-size: 12px; line-height: 1.65; margin-top: 3px; }
-  .decision .meta, .fb .meta { font-size: 10px; color: #63798f; margin-top: 4px; line-height: 1.6; }
-  .conf { background: #1b3a5f; color: #9fd0ff; border-radius: 6px; padding: 1px 7px; font-size: 10px; font-weight: 700; }
-  .fb { border-left: 3px solid #c9a227; padding: 3px 0 3px 11px; margin-bottom: 13px; }
-  .fb b { color: #fff; font-size: 13px; }
-  .fb p { color: #a9bcd2; font-size: 12px; line-height: 1.65; margin-top: 3px; }
-  .kpi { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .kpi .num { text-align: left; padding: 10px 12px; font-size: 11px; }
-  .kpi .num b { font-size: 18px; }
-  .na { color: #b39ddb; font-weight: 700; }
-  .empty { color: #63798f; font-size: 12px; line-height: 1.7; }
-  .err { background: rgba(242,139,130,.1); border: 1px solid rgba(242,139,130,.5); color: #f2b8b5; border-radius: 12px; padding: 13px; font-size: 12px; line-height: 1.7; margin-bottom: 12px; }
-  .tabs { display: none; }
-  .bottomnav { position: fixed; left: 0; right: 0; bottom: 0; background: #111a2a; border-top: 1px solid #22314a; display: flex; z-index: 5; }
-  .bottomnav a { flex: 1; text-align: center; padding: 11px 0 14px; color: #7e93ad; text-decoration: none; font-size: 11px; font-weight: 700; cursor: pointer; }
-  .bottomnav a.on { color: #fff; }
-  body { padding-bottom: 60px; }
-  @media (min-width: 1024px) { body { padding-bottom: 0; } }
-  .view { display: none; } .view.on { display: block; }
+:root{
+  --bg:#150e2c; --card:#251a4d; --card2:#2d2060; --line:#453a7d;
+  --txt:#f2eeff; --mut:#b3a6e8; --dim:#8577bd;
+  --gold:#ffd75e; --cyan:#6ee7ff; --pink:#ff7ad9; --green:#5cf2a0; --red:#ff7a7a; --amber:#ffc46e;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{background:radial-gradient(1200px 600px at 80% -10%, #34236e 0%, var(--bg) 55%); color:var(--txt); font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; min-height:100vh;}
+a{color:var(--cyan);}
+.wrap{max-width:1280px; margin:0 auto; padding:14px 14px 90px;}
+header.top{display:flex; gap:14px; align-items:center; flex-wrap:wrap; padding:10px 4px 14px;}
+.logo{font-weight:900; letter-spacing:.06em; font-size:15px;}
+.logo .x{color:var(--gold);}
+.sub{font-size:11px; color:var(--mut);}
+.statebadge{margin-left:auto; display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:8px 12px;}
+.dot{width:12px; height:12px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green);}
+.dot.running{background:var(--cyan); box-shadow:0 0 10px var(--cyan);}
+.dot.awaiting{background:var(--amber); box-shadow:0 0 10px var(--amber);}
+.dot.error{background:var(--red); box-shadow:0 0 10px var(--red);}
+.dot.unreachable{background:#999; box-shadow:none;}
+.statebadge b{font-size:14px;}
+.statebadge .note{font-size:11px; color:var(--mut);}
+.hero{display:flex; gap:16px; align-items:center; background:linear-gradient(135deg,var(--card2),var(--card)); border:1px solid var(--line); border-radius:20px; padding:14px 18px; margin-bottom:14px;}
+.hero img{height:120px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));}
+.hero h1{font-size:20px; letter-spacing:.03em;}
+.hero .meta{font-size:12px; color:var(--mut); line-height:1.9; margin-top:4px;}
+.hero .meta b{color:var(--txt);}
+.stale{display:none; background:#5a2323; border:1px solid var(--red); color:#ffd9d9; border-radius:10px; padding:8px 12px; font-size:12px; margin-bottom:12px;}
+.btn{background:var(--card2); color:var(--txt); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:12px; font-weight:700; cursor:pointer;}
+.btn:hover{border-color:var(--cyan);}
+h2.sec{font-size:12px; letter-spacing:.22em; color:var(--gold); margin:18px 2px 10px; font-weight:900;}
+.grid{display:grid; gap:12px;}
+.kpis{grid-template-columns:repeat(3,1fr);}
+.kpi{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px;}
+.kpi .lab{font-size:11px; color:var(--mut); letter-spacing:.08em;}
+.kpi .num{font-size:34px; font-weight:900; line-height:1.15; margin-top:2px;}
+.kpi .num small{font-size:14px; color:var(--mut); font-weight:700;}
+.kpi .na{font-size:20px; color:var(--dim); font-weight:900;}
+.bar{height:9px; background:#17102e; border-radius:99px; overflow:hidden; margin-top:8px;}
+.bar i{display:block; height:100%; background:linear-gradient(90deg,var(--cyan),var(--pink)); border-radius:99px; transition:width .8s ease;}
+.kpi .foot{font-size:11px; color:var(--mut); margin-top:6px;}
+.ops{grid-template-columns:repeat(3,1fr);}
+.agents{grid-template-columns:repeat(5,1fr);}
+.agent{background:linear-gradient(180deg,#2e2352,#251b45); border:1px solid var(--line); border-radius:16px; padding:12px 8px; text-align:center; position:relative; transition:transform .3s;}
+.agent img{height:128px; max-width:100%; object-fit:contain; filter:drop-shadow(0 5px 10px rgba(0,0,0,.4));}
+.agent b{display:block; font-size:11px; margin-top:6px; letter-spacing:.03em;}
+.agent .role{font-size:10px; color:#b9a8ff; font-weight:700; margin-top:2px;}
+.agent .st{display:inline-block; margin-top:7px; font-size:10px; font-weight:800; border-radius:999px; padding:2px 10px; background:#3d2f6e; color:#cfc2ff;}
+.agent .meta{font-size:10px; color:#a99bd8; margin-top:6px; line-height:1.6;}
+.agent.active{border-color:var(--cyan); box-shadow:0 0 20px rgba(110,231,255,.4);}
+body.anim .agent.active img{animation:floaty 2.2s ease-in-out infinite;}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.missions{grid-template-columns:repeat(3,1fr);}
+.mission{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px;}
+.mission .t{font-size:13px; font-weight:800;}
+.mission .v{font-size:13px; color:var(--mut); margin-top:3px;}
+.mission .v b{color:var(--gold); font-size:18px;}
+.panel{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px;}
+.qitem{border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:10px; background:#1d1440;}
+.qitem .st{font-size:10px; font-weight:800; border-radius:999px; padding:2px 9px; background:#57451a; color:var(--amber);}
+.qitem .st.done{background:#1d4630; color:var(--green);}
+.qitem .draft{font-size:13px; line-height:1.8; margin-top:8px; white-space:pre-wrap;}
+.qitem .acts{margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;}
+.abtn{display:inline-block; text-decoration:none; font-size:12px; font-weight:800; border-radius:999px; padding:7px 16px;}
+.go{background:var(--gold); color:#241a00;}
+.skip{background:#3a2c66; color:#cfc2ff;}
+.edit{background:#274b63; color:#bfeaff;}
+.score{font-size:12px; color:var(--mut);}
+.score b{color:var(--cyan); font-size:16px;}
+.log{max-height:430px; overflow:auto;}
+.logrow{display:flex; gap:10px; padding:8px 2px; border-bottom:1px dashed #382c66; font-size:12px; align-items:baseline;}
+.logrow time{color:var(--dim); white-space:nowrap; font-size:11px;}
+.logrow .tag{font-size:9px; font-weight:800; border-radius:6px; padding:1px 6px; background:#3d2f6e; color:#cfc2ff; white-space:nowrap;}
+.logrow .tag.err{background:#5a2323; color:#ffb3b3;}
+.logrow .tag.done{background:#1d4630; color:#a7f3c9;}
+.logrow p{line-height:1.6;}
+.filters{display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap;}
+.fbtn{background:#1d1440; border:1px solid var(--line); color:var(--mut); border-radius:999px; padding:4px 12px; font-size:11px; cursor:pointer;}
+.fbtn.on{color:var(--txt); border-color:var(--cyan);}
+nav.tabs{position:fixed; left:0; right:0; bottom:0; background:rgba(21,14,44,.94); border-top:1px solid var(--line); display:flex; justify-content:center; gap:6px; padding:10px; backdrop-filter:blur(8px); z-index:10;}
+nav.tabs button{background:transparent; border:1px solid transparent; color:var(--mut); font-size:13px; font-weight:800; padding:9px 20px; border-radius:999px; cursor:pointer;}
+nav.tabs button.on{background:var(--card2); color:var(--txt); border-color:var(--line);}
+.tabpage{display:none;}
+.tabpage.on{display:block;}
+table.karte{width:100%; border-collapse:collapse; font-size:12px;}
+table.karte td, table.karte th{border-bottom:1px solid #382c66; padding:8px 6px; text-align:left; vertical-align:top; line-height:1.6;}
+.fb{border-left:3px solid var(--pink); padding:8px 12px; margin-bottom:10px; background:#1d1440; border-radius:0 10px 10px 0; font-size:12px; line-height:1.7;}
+.dec{border-left:3px solid var(--cyan); padding:8px 12px; margin-bottom:10px; background:#1d1440; border-radius:0 10px 10px 0; font-size:12px; line-height:1.7;}
+.foot{font-size:11px; color:var(--dim); line-height:1.8; margin-top:14px;}
+dialog{background:var(--card2); color:var(--txt); border:1px solid var(--line); border-radius:16px; padding:20px; width:min(92vw,380px);}
+dialog input{width:100%; background:#17102e; border:1px solid var(--line); color:var(--txt); border-radius:8px; padding:8px; margin:4px 0 12px;}
+dialog label{font-size:12px; color:var(--mut);}
+@media (max-width:900px){ .agents{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:640px){ .kpis,.ops,.missions{grid-template-columns:repeat(2,1fr);} .hero img{height:92px;} .hero h1{font-size:16px;} .kpi .num{font-size:27px;} }
 </style>
 </head>
 <body>
-<div class="layout">
-  <aside>
-    <div class="logo">楽天ROOM運用デスク 2.0<small>AI Agent Operations Platform</small></div>
-    <nav>
-      <a class="on" data-view="live">LIVE 管制室</a>
-      <a data-view="workspace">WORKSPACE</a>
-      <a data-view="analytics">ANALYTICS</a>
-    </nav>
-    <div class="side-meta" id="side-meta">読み込み中…</div>
-  </aside>
-
-  <div class="main">
-    <div class="col-main">
-      <div id="err"></div>
-      <section class="view on" id="view-live">
-        <div class="topbar">
-          <span class="state st-unreachable" id="state-badge"><i></i><span id="state-label">接続確認中</span></span>
-          <h1 id="state-title">楽天ROOM運用デスク</h1>
-          <p class="note" id="state-note"></p>
-          <div class="fresh" id="fresh"></div>
-          <div class="nums" id="today-nums"></div>
-          <div class="row-btns"><button class="rbtn" id="reload">↻ 最新に更新</button></div>
-        </div>
-        <div class="card"><h2>ワークフロー（実績ベース）</h2><div class="steps" id="steps"></div><p class="empty" style="margin-top:9px" id="task-line"></p></div>
-        <div class="card"><h2>承認キュー</h2><div id="queue"></div></div>
-        <div class="card"><h2>判断ログ（最新）</h2><div id="decisions"></div></div>
-        <div class="card"><h2>フィードバックとルール化（最新）</h2><div id="feedback"></div></div>
-      </section>
-      <section class="view" id="view-workspace">
-        <div class="card"><h2>WORKSPACE（本格実装は P2）</h2><div id="ws-summary"></div></div>
-      </section>
-      <section class="view" id="view-analytics">
-        <div class="card"><h2>ANALYTICS（取得可能な実績のみ）</h2><div class="kpi" id="kpi"></div><p class="empty" style="margin-top:10px">クリック数・売上・成果報酬は楽天アフィリエイトのレポート未連携のため取得できません。推測値は表示しません。改善提案はデータが貯まるまで「仮説」としてのみ扱います。</p></div>
-      </section>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="logo">RAKUTEN AFFILIATE <span class="x">×</span> MUSE <span style="color:var(--pink)">3.0</span></div>
+      <div class="sub">楽天ROOM「時短ひとりごはん帖」AI事業運営LIVE</div>
     </div>
-    <div class="col-side">
-      <div class="card"><h2>活動ログ</h2>
-        <div class="log-tools"><input id="log-q" placeholder="検索（商品・内容・ID）"><select id="log-f"><option value="">全て</option><option value="ok">成功</option><option value="error">エラー</option><option value="fixed">訂正</option></select></div>
-        <div id="logs"></div>
-      </div>
-      <div class="card"><h2>商品カルテ（最新）</h2><div id="product"></div></div>
+    <div class="statebadge"><span class="dot" id="stDot"></span><div><b id="stLabel">読み込み中</b><div class="note" id="stNote"></div></div></div>
+    <button class="btn" id="animBtn">アニメーション：ON</button>
+  </header>
+
+  <div class="stale" id="staleWarn"></div>
+
+  <div class="hero">
+    <img id="heroImg" src="assets/agent-idle.png" alt="滅犬マスコット">
+    <div>
+      <h1 id="heroTitle">AIチームが事業を運営しています</h1>
+      <div class="meta" id="heroMeta">読み込み中…</div>
     </div>
   </div>
+
+  <div class="tabpage on" id="tab-live">
+    <h2 class="sec">BUSINESS PERFORMANCE</h2>
+    <div class="grid kpis">
+      <div class="kpi"><div class="lab">累計成果報酬</div><div class="na">未取得</div><div class="foot">楽天レポート連携後に表示</div></div>
+      <div class="kpi"><div class="lab">今月の成果報酬</div><div class="na">未取得</div><div class="foot">目標 <span id="rewardGoalTxt">—</span>（設定値） <button class="btn" id="goalEditBtn" style="padding:2px 10px;">目標を編集</button></div></div>
+      <div class="kpi"><div class="lab">運用日数</div><div class="num" id="dayCount">—</div><div class="foot" id="dayFoot"></div></div>
+    </div>
+
+    <h2 class="sec">OPERATION KPI</h2>
+    <div class="grid ops">
+      <div class="kpi"><div class="lab">累計リサーチ商品数</div><div class="num" id="kResearch">—</div></div>
+      <div class="kpi"><div class="lab">本日の処理件数</div><div class="num" id="kToday">—</div><div class="foot" id="kTodayFoot"></div></div>
+      <div class="kpi"><div class="lab">承認待ち</div><div class="num" id="kAwait">—</div></div>
+      <div class="kpi"><div class="lab">投稿済み</div><div class="num" id="kPosts">—</div></div>
+      <div class="kpi"><div class="lab">品質チェック完了</div><div class="num" id="kQuality">—</div></div>
+      <div class="kpi"><div class="lab">本日のエラー</div><div class="num" id="kErrors">—</div></div>
+    </div>
+
+    <h2 class="sec">MUSE AGENT TEAM</h2>
+    <div class="grid agents" id="agents"></div>
+    <p class="foot">※ 5つの担当は、1つの処理を役割別に表示したものです。独立したAIエージェントではありません。状態は台帳（desk-status／activity-log）の実績と連動しています。</p>
+
+    <h2 class="sec">MISSIONS</h2>
+    <div class="grid missions" id="missions"></div>
+
+    <h2 class="sec">APPROVAL QUEUE</h2>
+    <div class="panel" id="queue"></div>
+
+    <h2 class="sec">LIVE LOG</h2>
+    <div class="panel">
+      <div class="filters" id="logFilters">
+        <button class="fbtn on" data-f="all">すべて</button>
+        <button class="fbtn" data-f="ok">完了</button>
+        <button class="fbtn" data-f="error">エラー</button>
+        <button class="fbtn" data-f="waiting">待ち</button>
+      </div>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+
+  <div class="tabpage" id="tab-work">
+    <h2 class="sec">WORKSPACE — 商品カルテ</h2>
+    <div class="panel" id="karte"></div>
+    <h2 class="sec">投稿済み</h2>
+    <div class="panel" id="postsPanel"></div>
+  </div>
+
+  <div class="tabpage" id="tab-ana">
+    <h2 class="sec">ANALYTICS — 判断ログ</h2>
+    <div class="panel" id="decisions"></div>
+    <h2 class="sec">フィードバックと学習</h2>
+    <div class="panel" id="feedback"></div>
+    <h2 class="sec">成果データ</h2>
+    <div class="panel"><p style="font-size:13px; line-height:1.9;">クリック数・売上・成果報酬は楽天レポート未連携のため<b>未取得</b>です。推測値は表示しません。台帳から集計できる実績のみ、この画面のKPIに表示しています。</p></div>
+  </div>
+
+  <p class="foot">データ出典：desk-status.json / activity-log.json / products.json / candidates.json / decisions.json / feedback.json（30〜60秒間隔で再取得）。投稿は本人の承認（GO）があるまで実行されません。</p>
 </div>
-<nav class="bottomnav">
-  <a class="on" data-view="live">LIVE</a><a data-view="workspace">WORKSPACE</a><a data-view="analytics">ANALYTICS</a>
+
+<nav class="tabs">
+  <button data-t="tab-live" class="on">LIVE</button>
+  <button data-t="tab-work">WORKSPACE</button>
+  <button data-t="tab-ana">ANALYTICS</button>
 </nav>
+
+<dialog id="goalDlg">
+  <form method="dialog">
+    <h3 style="margin-bottom:12px;">目標の編集（この端末に保存）</h3>
+    <label>月間投稿目標（件）</label><input type="number" id="gPosts" min="0">
+    <label>月間成果報酬目標（円）</label><input type="number" id="gReward" min="0">
+    <label>累計リサーチ目標（件）</label><input type="number" id="gResearch" min="0">
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn" value="cancel">キャンセル</button>
+      <button class="btn" id="gSave" value="ok" style="background:var(--gold); color:#241a00;">保存</button>
+    </div>
+  </form>
+</dialog>
+
 <script>
-  const FILES = ['desk-status.json','activity-log.json','products.json','decisions.json','feedback.json','candidates.json'];
-  let DATA = null;
-  const $ = id => document.getElementById(id);
-  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const fmtT = ts => { if(!ts) return '—'; const d = new Date(ts); return (d.getMonth()+1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); };
-  const STATE = { idle:['正常待機','st-idle'], running:['実行中','st-running'], awaiting:['承認待ち','st-awaiting'], error:['エラー','st-error'], unreachable:['接続確認不能','st-unreachable'] };
+const $ = s => document.querySelector(s);
+const ISSUE = 'https://github.com/sy0122ym/rakuten-desk-live/issues/new?title=';
+const AGENTS = [
+  {key:'searcher', img:'assets/agent-searcher.png', name:'PRODUCT SEARCHER', role:'商品情報の収集・選定', types:['research']},
+  {key:'analyst', img:'assets/agent-analyst.png', name:'REVIEW ANALYST', role:'レビュー・口コミ分析', types:['review_analysis']},
+  {key:'thinker', img:'assets/agent-thinker.png', name:'PRODUCT ANALYST', role:'特徴・競合・訴求の分析', types:['select']},
+  {key:'writer', img:'assets/agent-writer.png', name:'CONTENT WRITER', role:'紹介文の作成', types:['write']},
+  {key:'checker', img:'assets/agent-checker.png', name:'QUALITY CHECKER', role:'品質・表現の確認', types:['review']},
+];
+const STAGE_AGENT = {research:'searcher', select:'thinker', write:'writer', review:'checker', lead:'thinker'};
+const STATES = {idle:['正常待機',''], running:['実行中','running'], awaiting:['承認待ち','awaiting'], error:['エラー','error'], unreachable:['接続確認不能','unreachable']};
+let goals = {monthly_post_goal:8, monthly_reward_goal_jpy:10000, research_goal:30, start_date:'2026-12-20'};
+try{ const g = JSON.parse(localStorage.getItem('desk3-goals')||'null'); if(g) goals = Object.assign(goals, g); }catch(e){}
+let anim = localStorage.getItem('desk3-anim') !== 'off';
+function applyAnim(){ document.body.classList.toggle('anim', anim); $('#animBtn').textContent = 'アニメーション：' + (anim?'ON':'OFF'); }
+$('#animBtn').onclick = ()=>{ anim=!anim; localStorage.setItem('desk3-anim', anim?'on':'off'); applyAnim(); };
+if (matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('desk3-anim')===null){ anim=false; }
+applyAnim();
 
-  function switchView(v){
-    document.querySelectorAll('.view').forEach(e => e.classList.toggle('on', e.id === 'view-' + v));
-    document.querySelectorAll('[data-view]').forEach(e => e.classList.toggle('on', e.dataset.view === v));
-  }
-  document.querySelectorAll('[data-view]').forEach(e => e.onclick = () => switchView(e.dataset.view));
+document.querySelectorAll('nav.tabs button').forEach(b=> b.onclick = ()=>{
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  document.querySelectorAll('.tabpage').forEach(x=>x.classList.remove('on')); $('#'+b.dataset.t).classList.add('on');
+});
+document.querySelectorAll('#logFilters .fbtn').forEach(b=> b.onclick = ()=>{
+  document.querySelectorAll('#logFilters .fbtn').forEach(x=>x.classList.remove('on')); b.classList.add('on'); renderLog(b.dataset.f);
+});
+$('#goalEditBtn').onclick = ()=>{ $('#gPosts').value=goals.monthly_post_goal; $('#gReward').value=goals.monthly_reward_goal_jpy; $('#gResearch').value=goals.research_goal; $('#goalDlg').showModal(); };
+$('#gSave').onclick = ()=>{ goals.monthly_post_goal=+$('#gPosts').value||0; goals.monthly_reward_goal_jpy=+$('#gReward').value||0; goals.research_goal=+$('#gResearch').value||0; localStorage.setItem('desk3-goals', JSON.stringify(goals)); renderAll(); };
 
-  function render(){
-    const s = DATA.status, logs = DATA.activity.entries.slice().reverse();
-    const pending = DATA.candidates.candidates.filter(c => c.status === '承認待ち');
-    let st = s.state || 'idle';
-    if (pending.length && st === 'idle') st = 'awaiting';
-    const [label, cls] = STATE[st] || STATE.idle;
-    const badge = $('state-badge'); badge.className = 'state ' + cls;
-    $('state-label').textContent = label;
-    $('state-title').textContent = s.project.name + ' — ' + s.project.room_name;
-    $('state-note').textContent = (s.state_note || '') + (pending.length ? '／承認待ち候補 ' + pending.length + ' 件（異常停止ではありません）' : '');
-    const upd = new Date(s.updated_at), stale = (Date.now() - upd.getTime()) > 4 * 3600 * 1000;
-    $('fresh').innerHTML = '<span>最終更新 <b>' + fmtT(s.updated_at) + '</b></span><span>次回サイクル <b>' + fmtT(s.next_run) + '</b></span><span>接続状態 <b>正常</b></span>' + (stale ? '<span class="stale">⚠ データが古い可能性があります</span>' : '');
-    const t = s.today || {};
-    $('today-nums').innerHTML = [['本日の処理', t.processed], ['完了', t.completed], ['エラー', t.errors], ['待機', t.waiting]].map(([k,v]) => '<div class="num"><b>' + (v ?? '—') + '</b>' + k + '</div>').join('');
-    $('side-meta').innerHTML = '稼働サイクル：<b>3時間ごと</b><br>次回：<b>' + fmtT(s.next_run) + '</b><br>承認チャネル：<b>GitHub Issue</b><br>ROOM：<b>' + esc(s.project.room_name) + '</b><br>ジャンル：<b>' + esc(s.project.genre) + '</b>';
-    $('steps').innerHTML = s.stages.map(x => '<span class="step ' + x.status + '">' + (x.status === 'done' ? '✓ ' : '') + esc(x.label) + '<small>' + esc(x.note) + '</small></span>').join('');
-    $('task-line').textContent = s.current_task ? ('現在のタスク：' + s.current_task.name) : '現在実行中のタスクはありません（サイクル間隔の正常待機）。';
-    // queue
-    const order = ['承認待ち','修正待ち','再調査待ち','保留中','承認済','投稿済','却下'];
-    const cs = DATA.candidates.candidates.slice().sort((a,b) => order.indexOf(a.status) - order.indexOf(b.status));
-    $('queue').innerHTML = cs.length ? cs.map(c => {
-      const p = DATA.products.products.find(x => x.id === c.product_id) || {};
-      let btns = '';
-      if (c.status === '承認待ち' && p.name) {
-        const go = 'https://github.com/sy0122ym/rakuten-desk-live/issues/new?title=' + encodeURIComponent('GO: ' + p.name) + '&body=' + encodeURIComponent('この候補を承認します。ROOMへ投稿してください。');
-        const skip = 'https://github.com/sy0122ym/rakuten-desk-live/issues/new?title=' + encodeURIComponent('SKIP: ' + p.name) + '&body=' + encodeURIComponent('この候補は見送ります。');
-        btns = '<div class="btns"><a class="btn btn-go" target="_blank" rel="noopener" href="' + go + '">承認（GO）</a><a class="btn btn-sub" target="_blank" rel="noopener" href="' + skip + '">見送る</a></div>';
-      }
-      return '<div class="cand' + (c.status === '承認待ち' ? ' wait' : '') + '"><b>' + c.id + '：' + esc(p.name || c.product_id) + '</b><span class="tag' + (c.status === '承認待ち' ? ' wait' : c.status === '投稿済' ? ' posted' : '') + '">' + esc(c.status) + '</span>'
-        + (p.price ? '<p>¥' + p.price.toLocaleString() + '／1食あたり約¥' + p.per_serving + '（' + esc(p.checked_date) + '確認）' + (c.quality_score ? '／品質スコア ' + c.quality_score : '／品質スコア 未評価') + '</p>' : '')
-        + '<div class="draft">' + esc(c.draft) + '</div>' + (c.note ? '<p>備考：' + esc(c.note) + '</p>' : '') + (c.post_url ? '<p><a target="_blank" rel="noopener" href="' + c.post_url + '">投稿を見る →</a></p>' : '') + btns + '</div>';
-    }).join('') : '<p class="empty">候補はまだありません。</p>';
-    // decisions
-    $('decisions').innerHTML = DATA.decisions.decisions.slice(-3).reverse().map(d =>
-      '<div class="decision"><b>' + d.id + '：' + esc(d.content) + '</b> <span class="conf">確信度 ' + esc(d.confidence) + '</span><p>理由：' + esc(d.reason) + '</p><p>結果：' + esc(d.outcome || '未確定') + '</p><p class="meta">タスク ' + esc(d.task_id) + ' ／ 商品 ' + esc(d.product_id) + ' ／ 候補 ' + esc(d.candidate_id || '—') + (d.missing_info ? ' ／ 不足情報：' + esc(d.missing_info) : '') + '</p></div>').join('') || '<p class="empty">判断ログはまだありません。</p>';
-    // feedback
-    $('feedback').innerHTML = DATA.feedback.feedback.slice(-3).reverse().map(f =>
-      '<div class="fb"><b>' + f.id + '：' + esc(f.target_type) + 'への' + esc(f.action) + '</b><p>修正前：' + esc(f.before) + '<br>修正後：' + esc(f.after) + '</p><p>適用ルール：' + esc(f.applied_rule) + '</p><p class="meta">適用範囲：' + esc(f.scope) + ' ／ 適用日：' + esc(f.applied_at) + '<br>反映状況：' + esc(f.reflection_status) + '</p></div>').join('') || '<p class="empty">フィードバックはまだありません。</p>';
-    // logs
-    renderLogs(logs);
-    // product
-    const p = DATA.products.products[DATA.products.products.length - 1];
-    $('product').innerHTML = p ? '<div class="cand"><b>' + p.id + '：' + esc(p.name) + '</b><p>¥' + p.price.toLocaleString() + '／1食あたり約¥' + p.per_serving + '（' + esc(p.checked_date) + '確認）／' + esc(p.shop) + '</p><p>訴求：' + esc(p.appeal) + '</p><p>口コミ傾向（高評価）：' + esc(p.review_summary.high_tendency) + '<br>（低評価）：' + esc(p.review_summary.low_tendency) + '<br>参照元：' + esc(p.review_summary.sources.join('、')) + '</p><p>注意点：' + esc(p.cautions) + '／確度：' + esc(p.confidence) + '</p><p><a target="_blank" rel="noopener" href="' + p.url + '">商品ページ →</a></p></div>' : '<p class="empty">カルテはまだありません。</p>';
-    // workspace summary
-    $('ws-summary').innerHTML = '<p class="empty">P1では台帳の整備まで完了しています。現在の台帳：商品カルテ ' + DATA.products.products.length + ' 件／候補 ' + DATA.candidates.candidates.length + ' 件／判断ログ ' + DATA.decisions.decisions.length + ' 件／フィードバック ' + DATA.feedback.feedback.length + ' 件。カルテ編集・承認センターの本格画面は P2 で実装します（未実装機能を実装済みとは表示しません）。</p>';
-    // analytics
-    const posted = DATA.candidates.candidates.filter(c => c.status === '投稿済').length;
-    const decided = DATA.candidates.candidates.filter(c => ['投稿済','承認済','却下'].includes(c.status)).length;
-    const rate = decided ? Math.round(posted / decided * 100) + '%' : '—';
-    $('kpi').innerHTML = [['累計リサーチ商品数', DATA.products.products.length], ['累計投稿数', posted], ['投稿承認率', rate], ['フィードバック件数', DATA.feedback.feedback.length], ['商品クリック数', '<span class="na">未取得</span>'], ['売上・成果報酬', '<span class="na">未取得</span>']].map(([k,v]) => '<div class="num"><b>' + v + '</b>' + k + '</div>').join('');
+let D = {};
+async function fetchJ(f){ const r = await fetch(f+'?t='+Date.now(), {cache:'no-store'}); if(!r.ok) throw new Error(f); return r.json(); }
+async function load(){
+  try{
+    const files = ['desk-status.json','activity-log.json','products.json','candidates.json','decisions.json','feedback.json','goals.json'];
+    const [st, act, prod, cand, dec, fb, gl] = await Promise.all(files.map(f=>fetchJ(f).catch(()=>null)));
+    if(!st) throw new Error('status');
+    D = {st, act:act||{entries:[]}, prod:prod||{products:[]}, cand:cand||{candidates:[]}, dec:dec||{decisions:[]}, fb:fb||{feedback:[]}};
+    if(gl && !localStorage.getItem('desk3-goals')) goals = Object.assign(goals, gl);
+    renderAll();
+  }catch(e){
+    $('#stLabel').textContent = '接続確認不能'; $('#stDot').className='dot unreachable';
+    $('#heroTitle').textContent = '台帳データを取得できませんでした';
   }
-  function renderLogs(logs){
-    const q = ($('log-q').value || '').toLowerCase(), f = $('log-f').value;
-    const rows = logs.filter(e => (!f || e.result === f) && (!q || (e.text + e.source + (e.product_id || '') + e.task_id).toLowerCase().includes(q)));
-    $('logs').innerHTML = rows.length ? rows.map(e => '<div class="log"><time>' + fmtT(e.ts) + '</time><div><span class="r-' + e.result + '">' + (e.result === 'ok' ? '✓' : e.result === 'error' ? '✕' : '↺') + '</span> ' + esc(e.text) + '<small>' + esc(e.task_id) + (e.product_id ? ' ／ ' + esc(e.product_id) : '') + ' ／ 情報源：' + esc(e.source) + '</small></div></div>').join('') : '<p class="empty">該当するログはありません。</p>';
-  }
-  $('log-q').oninput = () => DATA && renderLogs(DATA.activity.entries.slice().reverse());
-  $('log-f').onchange = () => DATA && renderLogs(DATA.activity.entries.slice().reverse());
-  async function load(){
-    try {
-      const rs = await Promise.all(FILES.map(f => fetch(f + '?t=' + Date.now(), { cache: 'no-store' })));
-      if (rs.some(r => !r.ok)) throw new Error('fetch failed');
-      const [status, activity, products, decisions, feedback, candidates] = await Promise.all(rs.map(r => r.json()));
-      DATA = { status, activity, products, decisions, feedback, candidates };
-      $('err').innerHTML = '';
-      render();
-    } catch(e) {
-      const badge = $('state-badge'); badge.className = 'state st-unreachable';
-      $('state-label').textContent = '接続確認不能';
-      $('state-note').textContent = '最新データを取得できませんでした。古いデータでの埋め合わせはしていません。時間をおいて「最新に更新」を押してください。';
-      $('err').innerHTML = '<div class="err">データ取得エラー：運用台帳（JSON）を読み込めませんでした。</div>';
-    }
-  }
-  $('reload').onclick = load;
-  load();
+}
+function fmtT(iso){ if(!iso) return '—'; const d=new Date(iso); return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+function esc(s){ return String(s||'').replace(/</g,'&lt;'); }
+function renderAll(){
+  const st = D.st, entries = D.act.entries||[];
+  const sv = STATES[st.state]||STATES.idle;
+  $('#stLabel').textContent = sv[0];
+  $('#stDot').className = 'dot ' + sv[1];
+  $('#stNote').textContent = st.state_note||'';
+  const start = new Date((goals.start_date||'2026-12-20')+'T00:00:00+09:00');
+  const days = Math.max(1, Math.floor((Date.now()-start.getTime())/86400000)+1);
+  $('#dayCount').innerHTML = days + '<small> 日目</small>';
+  $('#dayFoot').textContent = '開始：' + (goals.start_date||'2026-12-20');
+  $('#rewardGoalTxt').textContent = '¥' + Number(goals.monthly_reward_goal_jpy||0).toLocaleString();
+  const upd = new Date(st.updated_at);
+  const stale = (Date.now()-upd.getTime()) > 4*3600*1000;
+  $('#staleWarn').style.display = stale? 'block':'none';
+  if(stale) $('#staleWarn').textContent = '⚠ データが古い可能性があります（最終更新 ' + fmtT(st.updated_at) + '）。サイクルが止まっていないか確認してください。';
+  $('#heroImg').src = st.state==='awaiting'? 'assets/agent-awaiting.png' : st.state==='error'? 'assets/agent-error.png' : st.state==='running'? 'assets/agent-searcher.png' : 'assets/agent-idle.png';
+  $('#heroTitle').textContent = st.state==='awaiting'? '承認待ちの候補があります。確認をお願いします' : st.state==='error'? 'エラーが発生しています。ログを確認してください' : st.state==='running'? 'AIチームが作業中です' : 'AIチームは正常待機中です';
+  const ct = st.current_task? (st.current_task.title || JSON.stringify(st.current_task)) : 'なし（待機）';
+  $('#heroMeta').innerHTML = '最終更新 <b>'+fmtT(st.updated_at)+'</b> ／ 次回サイクル <b>'+fmtT(st.next_run)+'</b><br>現在のタスク：<b>'+esc(ct)+'</b>';
+  const products = D.prod.products||[];
+  $('#kResearch').textContent = products.length;
+  $('#kToday').textContent = st.today? st.today.processed : '—';
+  $('#kTodayFoot').textContent = st.today? ('完了 '+st.today.completed+' ／ 待ち '+st.today.waiting) : '';
+  const cands = D.cand.candidates||[];
+  $('#kAwait').textContent = cands.filter(c=>['承認待ち','修正待ち','再調査待ち','保留中'].includes(c.status)).length;
+  $('#kPosts').textContent = (st.posts||[]).length;
+  $('#kQuality').textContent = cands.filter(c=>c.quality_score!=null).length + (D.dec.decisions||[]).filter(d=>d.type==='review').length;
+  $('#kErrors').textContent = st.today? st.today.errors : '—';
+  const runningStage = st.state==='running' && st.current_task? (st.current_task.stage||null) : null;
+  const activeKey = runningStage? STAGE_AGENT[runningStage] : null;
+  $('#agents').innerHTML = AGENTS.map(a=>{
+    const mine = entries.filter(e=>a.types.includes(e.type));
+    const last = mine.length? mine[mine.length-1].ts : null;
+    const isActive = a.key===activeKey;
+    const stTxt = st.state==='error'? 'エラー' : st.state==='awaiting'? '承認待ち' : isActive? '実行中' : '待機中';
+    return '<div class="agent'+(isActive?' active':'')+'"><img src="'+a.img+'" alt=""><b>'+a.name+'</b><div class="role">'+a.role+'</div><span class="st">'+stTxt+'</span><div class="meta">処理 '+mine.length+'件<br>最終実行 '+fmtT(last)+'</div></div>';
+  }).join('');
+  const month = new Date().toISOString().slice(0,7);
+  const postsThisMonth = (st.posts||[]).filter(p=>(p.date||'').startsWith(month)).length;
+  const missions = [
+    {t:'今月の投稿ミッション', cur:postsThisMonth, goal:goals.monthly_post_goal},
+    {t:'累計リサーチミッション', cur:products.length, goal:goals.research_goal},
+    {t:'今月の成果報酬ミッション', cur:null, goal:goals.monthly_reward_goal_jpy},
+  ];
+  $('#missions').innerHTML = missions.map(m=>{
+    if(m.cur===null) return '<div class="mission"><div class="t">'+m.t+'</div><div class="v">実績 <b>未取得</b> ／ 目標 ¥'+Number(m.goal).toLocaleString()+'（設定値）</div><div style="font-size:11px;color:var(--mut);margin-top:4px;">楽天レポート連携後に進捗を表示</div></div>';
+    const pct = m.goal>0? Math.min(100, Math.round(m.cur/m.goal*100)) : 0;
+    return '<div class="mission"><div class="t">'+m.t+'</div><div class="v">現在 <b>'+m.cur+'</b> ／ 目標 '+m.goal+'（達成率 '+pct+'%）</div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
+  }).join('');
+  const order = {'承認待ち':0,'修正待ち':1,'再調査待ち':2,'保留中':3,'投稿済':4,'却下':5};
+  const sorted = [...cands].sort((a,b)=>(order[a.status]??9)-(order[b.status]??9));
+  $('#queue').innerHTML = sorted.length? sorted.map(c=>{
+    const prod = products.find(p=>p.id===c.product_id)||{};
+    const canAct = ['承認待ち','修正待ち','再調査待ち'].includes(c.status);
+    return '<div class="qitem"><span class="st'+(c.status==='投稿済'?' done':'')+'">'+c.status+'</span> <b>'+esc(prod.name||c.id)+'</b> <span class="score">'+(c.quality_score!=null? '品質スコア <b>'+c.quality_score+'</b> / 100':'品質スコア 未評価')+'</span>'
+      + (c.draft? '<div class="draft">'+esc(c.draft)+'</div>':'')
+      + (c.note? '<div class="score" style="margin-top:6px;">'+esc(c.note)+'</div>':'')
+      + (c.post_url? '<div style="margin-top:6px;"><a href="'+c.post_url+'" target="_blank">投稿を見る</a></div>':'')
+      + (canAct? '<div class="acts"><a class="abtn go" target="_blank" href="'+ISSUE+'GO: '+c.id+' '+esc(prod.name||'')+'">GO（承認して投稿）</a><a class="abtn edit" target="_blank" href="'+ISSUE+'EDIT: '+c.id+' '+esc(prod.name||'')+'">EDIT（修正指示）</a><a class="abtn skip" target="_blank" href="'+ISSUE+'SKIP: '+c.id+' '+esc(prod.name||'')+'">SKIP（見送り）</a></div>':'')
+      + '</div>';
+  }).join('') : '<p style="font-size:13px;">候補はまだありません。</p>';
+  $('#karte').innerHTML = products.length? '<table class="karte"><tr><th>ID</th><th>商品</th><th>価格</th><th>状態</th></tr>' + products.map(p=>'<tr><td>'+p.id+'</td><td><b>'+esc(p.name)+'</b><br><span style="color:var(--mut)">'+esc(p.shop)+' ／ '+esc(p.category)+'</span></td><td>'+(p.price? '¥'+Number(p.price).toLocaleString():'—')+(p.per_serving? '<br>1食 約¥'+p.per_serving:'')+'</td><td>'+esc(p.status)+'</td></tr>').join('') + '</table>' : '<p style="font-size:13px;">商品カルテはまだありません。</p>';
+  $('#postsPanel').innerHTML = (st.posts||[]).map(p=>'<div class="fb"><b>'+esc(p.product)+'</b>（'+p.date+'）<br>¥'+Number(p.price).toLocaleString()+' ／ 1食 約¥'+p.per_serving+' ／ <a href="'+p.url+'" target="_blank">投稿を見る</a></div>').join('') || '<p style="font-size:13px;">投稿はまだありません。</p>';
+  const decs = D.dec.decisions||[];
+  $('#decisions').innerHTML = decs.length? decs.map(d=>'<div class="dec"><b>'+d.id+'</b> '+esc(d.title||d.type||'')+'<br>'+esc(d.reason||d.detail||'')+(d.outcome? '<br>結果：'+esc(d.outcome):'')+'</div>').join('') : '<p style="font-size:13px;">判断ログはまだありません。</p>';
+  const fbs = D.fb.feedback||[];
+  $('#feedback').innerHTML = fbs.length? fbs.map(f=>'<div class="fb"><b>'+f.id+'</b> '+esc(f.category)+'（反映：'+esc(f.reflection_status)+'）<br>Before：'+esc(f.before)+'<br>After：'+esc(f.after)+'<br><span style="color:var(--mut)">適用ルール：'+esc(f.rule)+' ／ 範囲：'+esc(f.scope)+'</span></div>').join('') : '<p style="font-size:13px;">フィードバックはまだありません。</p>';
+  renderLog('all');
+}
+function renderLog(f){
+  const entries = [...(D.act.entries||[])].reverse();
+  const rows = entries.filter(e=> f==='all' || e.result===f).slice(0,40);
+  $('#log').innerHTML = rows.map(e=>'<div class="logrow"><time>'+fmtT(e.ts)+'</time><span class="tag'+(e.result==='error'?' err':e.result==='ok'?' done':'')+'">'+e.type+'</span><p>'+esc(e.text)+'</p></div>').join('') || '<p style="font-size:12px; color:var(--mut); padding:8px 0;">該当する記録はありません。</p>';
+}
+load();
+setInterval(load, 45000);
 </script>
 </body>
 </html>
