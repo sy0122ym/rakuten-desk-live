@@ -1,5 +1,5 @@
 {
- "pending_candidate": "C-002",
+ "pending_candidate": null,
  "posts": [
   {
    "collection": "平日パスタの型",
@@ -12,6 +12,18 @@
    "status": "公開済み",
    "url": "https://room.rakuten.co.jp/room_90063dc2f5/1700407537760154",
    "note": "断り文削除済み（2026-12-21確認）"
+  },
+  {
+   "collection": "平日パスタの型",
+   "date": "2026-12-21",
+   "id": "002",
+   "per_serving": 842,
+   "price": 5052,
+   "product": "洋麺屋ピエトロ 冷凍パスタ 6食セット",
+   "shop": "ピエトロ公式 楽天市場店",
+   "status": "公開済み",
+   "url": "https://room.rakuten.co.jp/room_90063dc2f5/1700407592344603",
+   "note": "本人のGO承認済み（Issue #2/#3）。価格5,052円・送料無料を投稿前に再確認"
   }
  ],
  "project": {
@@ -49,19 +61,19 @@
   {
    "key": "write",
    "label": "WRITE 投稿制作",
-   "note": "C-002 承認待ち候補を作成（品質89点）",
+   "note": "C-002 投稿済み（品質89点）",
    "status": "done"
   },
   {
    "key": "review",
    "label": "REVIEW 品質確認",
-   "note": "矛盾チェック通過、承認待ちへ",
+   "note": "C-002 投稿前に価格・送料を再確認済み",
    "status": "done"
   },
   {
    "key": "publish",
    "label": "公開",
-   "note": "2026-12-20 ROOM投稿済み",
+   "note": "C-001・C-002 ROOM投稿済み（C-002は2026-12-21）",
    "status": "done"
   },
   {
@@ -71,16 +83,16 @@
    "status": "waiting"
   }
  ],
- "updated_at": "2026-12-21T03:20:00+09:00",
+ "updated_at": "2026-12-21T04:34:00+09:00",
  "version": 2,
- "state": "awaiting",
- "state_note": "候補 C-002（ピエトロ冷凍パスタ6食）が承認待ち",
+ "state": "idle",
+ "state_note": "候補 C-002（ピエトロ冷凍パスタ6食）を投稿済み。承認待ち候補なし",
  "next_run": "2026-12-21T06:05:55+09:00",
  "today": {
-  "processed": 2,
-  "completed": 2,
+  "processed": 3,
+  "completed": 3,
   "errors": 0,
-  "waiting": 1
+  "waiting": 0
  },
  "current_task": null
 }
