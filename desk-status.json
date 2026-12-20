@@ -51,25 +51,25 @@
   {
    "key": "research",
    "label": "RESEARCH 調査",
-   "note": "本日調査11件（レンジ容器3＋冷凍パスタ3＋スープ2＋新規3）、累計15／30件・残り15件（2026-12-21）",
+   "note": "本日調査14件（レンジ容器3＋冷凍パスタ3＋スープ2＋新規3＋新規3）、累計18／30件・残り12件（2026-12-21）。新規3件は直接URL未確認で二次源値を含む",
    "status": "done"
   },
   {
    "key": "select",
    "label": "SELECT 商品選定",
-   "note": "新規3件を選定（D-005〜D-007）。候補化はパックご飯を優先、他2件は在庫保持",
+   "note": "新規はマーナ冷凍ごはん容器を選定（D-010、在庫保持）。ぶんぶんチョッパー（D-008）・大阪王将餃子（D-009）は保留",
    "status": "done"
   },
   {
    "key": "write",
    "label": "WRITE 投稿制作",
-   "note": "C-002 投稿済み（品質89点）／C-003 承認待ち（品質91点）",
+   "note": "C-002 投稿済み（品質89点）／C-003 承認待ち（品質91点）。今サイクルはC-003の別訴求バリエーション案を作成（品質92点）",
    "status": "done"
   },
   {
    "key": "review",
    "label": "REVIEW 品質確認",
-   "note": "C-003 カルテと投稿文の矛盾チェック通過。投稿済み2件の価格・送料再確認で変動なし",
+   "note": "C-003の価格・仕様は変動なし。P-001は価格・送料表示が未確認、P-002は送料変動なし・価格未確認（次回再照合）",
    "status": "done"
   },
   {
@@ -85,22 +85,22 @@
    "status": "waiting"
   }
  ],
- "updated_at": "2026-12-21T05:22:00+09:00",
+ "updated_at": "2026-12-21T07:25:00+09:00",
  "version": 2,
  "state": "awaiting",
  "state_note": "候補 C-003（アイリスオーヤマ パックご飯40食）が承認待ち",
- "next_run": "2026-12-21T07:17:41+09:00",
+ "next_run": "2026-12-21T09:17:41+09:00",
  "today": {
-  "processed": 14,
-  "completed": 14,
+  "processed": 17,
+  "completed": 17,
   "errors": 0,
   "waiting": 1,
-  "researched": 11,
+  "researched": 14,
   "candidates": 2,
   "posts": 1,
-  "research_cumulative": 15,
+  "research_cumulative": 18,
   "research_target": 30,
-  "research_remaining": 15
+  "research_remaining": 12
  },
- "current_task": "T-20261221-04"
+ "current_task": "T-20261221-05"
 }
