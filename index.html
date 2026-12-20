@@ -222,7 +222,7 @@ async function relayApprove(kind, cid, name, btn){
   try{
     const r = await fetch(RELAY, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({kind, candidate_id: cid, product_name: name, note, pin})});
     const j = await r.json().catch(()=>({}));
-    if(r.ok && j.ok){ btn.textContent = '送信済み ✓'; alert('送信しました。数分以内に処理されます。'); }
+    if(r.ok && j.ok){ const acted = JSON.parse(localStorage.getItem('desk3-acted')||'{}'); acted[cid] = kind; localStorage.setItem('desk3-acted', JSON.stringify(acted)); btn.textContent = '送信済み ✓'; alert('送信しました。数分以内に処理されます。'); setTimeout(()=>location.reload(), 800); }
     else if(r.status===403){ localStorage.removeItem('desk3-pin'); btn.textContent = old; btn.style.pointerEvents=''; alert('PINが違います。もう一度お試しください。'); }
     else { btn.textContent = old; btn.style.pointerEvents=''; alert('送信に失敗しました。下のGitHubリンクからも承認できます。'); }
   }catch(e){ btn.textContent = old; btn.style.pointerEvents=''; alert('通信に失敗しました。下のGitHubリンクからも承認できます。'); }
@@ -324,8 +324,10 @@ function renderAll(){
   const sorted = [...cands].sort((a,b)=>(order[a.status]??9)-(order[b.status]??9));
   $('#queue').innerHTML = sorted.length? sorted.map(c=>{
     const prod = products.find(p=>p.id===c.product_id)||{};
-    const canAct = ['承認待ち','修正待ち','再調査待ち'].includes(c.status);
-    return '<div class="qitem"><span class="st'+(c.status==='投稿済'?' done':'')+'">'+c.status+'</span> <b>'+esc(prod.name||c.id)+'</b> <span class="score">'+(c.quality_score!=null? '品質スコア <b>'+c.quality_score+'</b> / 100':'品質スコア 未評価')+'</span>'
+    const actedMap = JSON.parse(localStorage.getItem('desk3-acted')||'{}');
+    const acted = actedMap[c.id] && ['承認待ち','修正待ち','再調査待ち'].includes(c.status);
+    const canAct = ['承認待ち','修正待ち','再調査待ち'].includes(c.status) && !acted;
+    return '<div class="qitem"><span class="st'+(c.status==='投稿済'?' done':'')+'">'+(acted? '処理中（'+actedMap[c.id]+'送信済み）' : c.status)+'</span> <b>'+esc(prod.name||c.id)+'</b> <span class="score">'+(c.quality_score!=null? '品質スコア <b>'+c.quality_score+'</b> / 100':'品質スコア 未評価')+'</span>'
       + (c.draft? '<div class="draft">'+esc(c.draft)+'</div>':'')
       + (c.note? '<div class="score" style="margin-top:6px;">'+esc(c.note)+'</div>':'')
       + (c.post_url? '<div style="margin-top:6px;"><a href="'+c.post_url+'" target="_blank">投稿を見る</a></div>':'')
