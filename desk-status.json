@@ -1,5 +1,7 @@
 {
- "pending_candidate": null,
+ "pending_candidate": [
+  "C-003"
+ ],
  "posts": [
   {
    "collection": "平日パスタの型",
@@ -27,7 +29,7 @@
   }
  ],
  "project": {
-  "cadence": "常時サイクル（3時間ごと：調査→選定→制作→確認→承認待ち）",
+  "cadence": "常時サイクル（2時間ごと：マネージャー係／リサーチ係／ライター係／経理係＋社長承認）",
   "genre": "一人暮らし・時短ごはん",
   "name": "楽天アフィ運用デスク",
   "room_name": "時短ひとりごはん帖",
@@ -49,50 +51,56 @@
   {
    "key": "research",
    "label": "RESEARCH 調査",
-   "note": "冷凍パスタ3商品＋カップスープ2商品を実確認（2026-12-21）",
+   "note": "本日調査11件（レンジ容器3＋冷凍パスタ3＋スープ2＋新規3）、累計15／30件・残り15件（2026-12-21）",
    "status": "done"
   },
   {
    "key": "select",
    "label": "SELECT 商品選定",
-   "note": "#002 ピエトロ冷凍パスタ6食を選定（D-004）。他4商品は送料の食い違い等で保留／次点",
+   "note": "新規3件を選定（D-005〜D-007）。候補化はパックご飯を優先、他2件は在庫保持",
    "status": "done"
   },
   {
    "key": "write",
    "label": "WRITE 投稿制作",
-   "note": "C-002 投稿済み（品質89点）",
+   "note": "C-002 投稿済み（品質89点）／C-003 承認待ち（品質91点）",
    "status": "done"
   },
   {
    "key": "review",
    "label": "REVIEW 品質確認",
-   "note": "C-002 投稿前に価格・送料を再確認済み",
+   "note": "C-003 カルテと投稿文の矛盾チェック通過。投稿済み2件の価格・送料再確認で変動なし",
    "status": "done"
   },
   {
    "key": "publish",
    "label": "公開",
-   "note": "C-001・C-002 ROOM投稿済み（C-002は2026-12-21）",
-   "status": "done"
+   "note": "C-001・C-002 ROOM投稿済み。C-003は社長GO待ち",
+   "status": "waiting"
   },
   {
    "key": "analyze",
    "label": "成果分析",
-   "note": "週次レビュー待ち（反応・クリック・成果）",
+   "note": "クリック・成果報酬は未取得（取得記録なし）。週次レビュー待ち",
    "status": "waiting"
   }
  ],
- "updated_at": "2026-12-21T04:34:00+09:00",
+ "updated_at": "2026-12-21T05:22:00+09:00",
  "version": 2,
- "state": "idle",
- "state_note": "候補 C-002（ピエトロ冷凍パスタ6食）を投稿済み。承認待ち候補なし",
- "next_run": "2026-12-21T06:05:55+09:00",
+ "state": "awaiting",
+ "state_note": "候補 C-003（アイリスオーヤマ パックご飯40食）が承認待ち",
+ "next_run": "2026-12-21T07:17:41+09:00",
  "today": {
-  "processed": 3,
-  "completed": 3,
+  "processed": 14,
+  "completed": 14,
   "errors": 0,
-  "waiting": 0
+  "waiting": 1,
+  "researched": 11,
+  "candidates": 2,
+  "posts": 1,
+  "research_cumulative": 15,
+  "research_target": 30,
+  "research_remaining": 15
  },
- "current_task": null
+ "current_task": "T-20261221-04"
 }

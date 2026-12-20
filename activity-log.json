@@ -152,6 +152,60 @@
    "text": "候補 C-002（洋麺屋ピエトロ 冷凍パスタ 6食セット）をROOMへ投稿（本人のGO承認済み・Issue #2/#3）。投稿前に価格5,052円・送料無料を再確認、コレクション「平日パスタの型」に追加",
    "source": "https://room.rakuten.co.jp/room_90063dc2f5/1700407592344603",
    "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T05:20:00+09:00",
+   "task_id": "T-20261221-04",
+   "product_id": null,
+   "type": "research",
+   "text": "RESEARCH：ジャンル順に新規3件を楽天市場で実確認（mitas ゆで卵メーカー／アイリスオーヤマ パックご飯40食／tower 冷蔵庫中収納ケース）。価格・送料・レビュー本文（各30件前後〜）を確認。あわせて投稿済みP-001・P-002の価格・送料を再確認し変動なし",
+   "source": "楽天市場 商品ページ・検索・レビューページ（2026-12-21確認）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T05:21:00+09:00",
+   "task_id": "T-20261221-04",
+   "product_id": null,
+   "type": "review_analysis",
+   "text": "REVIEW_ANALYSIS：新規3件とも高評価・低評価の傾向を分けて分析。3件とも送料表示の食い違いは検出されなかったが、ショップ一般案内との照合は一部未確認としてカルテに明記",
+   "source": "research-log.md 2026-12-21 T-20261221-04分",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T05:21:00+09:00",
+   "task_id": "T-20261221-04",
+   "product_id": null,
+   "type": "select",
+   "text": "SELECT：新規3件すべてを選定（D-005 ゆで卵メーカー／D-006 パックご飯／D-007 tower収納ケース・次点寄り）。候補化は確信度が最も高いパックご飯を優先",
+   "source": "decisions.json D-005〜D-007",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T05:21:00+09:00",
+   "task_id": "T-20261221-04",
+   "product_id": "P-004",
+   "type": "write",
+   "text": "WRITE：select-003-iris-pack-rice.md を作成し、候補 C-003 を承認待ちで追加。品質スコア91点",
+   "source": "select-003-iris-pack-rice.md",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T05:21:00+09:00",
+   "task_id": "T-20261221-04",
+   "product_id": "P-004",
+   "type": "review",
+   "text": "REVIEW：カルテと投稿文の矛盾チェック通過（価格4,440円・1食111円・180g×40食・★4.61／1,700件が一致）。実体験の偽装なし、断り文なし、PR表記と確認日あり、デメリット記載あり",
+   "source": "room-guideline.md 5章・6章・8章",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T05:21:00+09:00",
+   "task_id": "T-20261221-04",
+   "product_id": null,
+   "type": "accounting",
+   "text": "ACCOUNTING：本日調査11件・候補2件・投稿1件。調査累計15件／30件目標・残り15件。クリック数・成果報酬は未取得（取得記録なし）",
+   "source": "activity-log.json／research-log.md／candidates.json／desk-status.json 集計（経理係）",
+   "result": "ok"
   }
  ]
 }
