@@ -90,9 +90,17 @@
     $('flow').innerHTML = '<div class="dot" id="flowdot"></div>' + d.stages.map(s =>
       '<div class="stage ' + s.status + '"><b>' + s.label + '</b>' + badge(s.status) + '<span>' + s.note + '</span></div>').join('');
     const c = d.pending_candidate;
-    $('candidate').innerHTML = c
-      ? '<div class="cand"><b>' + c.product + '</b><p>価格 ¥' + c.price.toLocaleString() + '／1食あたり約¥' + c.per_serving + '（' + c.checked_date + '確認）</p><p>' + c.reason + '</p><p>' + c.draft + '</p></div>'
-      : '<p class="empty">承認待ちの候補はありません。常時サイクル（3時間ごと）が次の候補を用意します。</p>';
+    if (c) {
+      const goUrl = 'https://github.com/sy0122ym/rakuten-desk-live/issues/new?title=' + encodeURIComponent('GO: ' + c.product) + '&body=' + encodeURIComponent('この候補を承認します。ROOMへ投稿してください。');
+      const skipUrl = 'https://github.com/sy0122ym/rakuten-desk-live/issues/new?title=' + encodeURIComponent('SKIP: ' + c.product) + '&body=' + encodeURIComponent('この候補は見送ります。');
+      $('candidate').innerHTML = '<div class="cand"><b>' + c.product + '</b><p>価格 ¥' + c.price.toLocaleString() + '／1食あたり約¥' + c.per_serving + '（' + c.checked_date + '確認）</p><p>' + c.reason + '</p><p>' + c.draft + '</p>'
+        + '<div class="row" style="margin-top:12px">'
+        + '<a href="' + goUrl + '" target="_blank" rel="noopener" style="background:#0b5cad;color:#fff;border-radius:999px;padding:11px 22px;font-size:14px;font-weight:700;text-decoration:none">GOサイン（投稿する）</a>'
+        + '<a href="' + skipUrl + '" target="_blank" rel="noopener" style="background:#eef2f6;color:#42586c;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:700;text-decoration:none">見送る</a>'
+        + '</div><p style="font-size:11px;color:#5a7186">ボタンを押すとGitHubの画面が開きます。そのまま「Submit new issue」を押せばサイン完了です（数分以内に検知して実行します）。</p></div>';
+    } else {
+      $('candidate').innerHTML = '<p class="empty">承認待ちの候補はありません。常時サイクル（3時間ごと）が次の候補を用意します。</p>';
+    }
     $('posts').innerHTML = d.posts.map(p =>
       '<div class="post"><b>' + p.product + '</b><p>' + p.date + '／¥' + p.price.toLocaleString() + '（1食あたり約¥' + p.per_serving + '）／' + p.shop + '／コレクション「' + p.collection + '」／' + p.status + '</p><a href="' + p.url + '" target="_blank" rel="noopener">投稿を見る →</a></div>').join('');
     $('rules').innerHTML = d.rules.map(r => '<li>' + r + '</li>').join('');
