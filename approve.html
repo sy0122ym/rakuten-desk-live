@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>承認専用ページ — 楽天アフィ運用デスク</title>
+<style>
+:root{--bg:#150e2c;--card:#1d1440;--card2:#251a52;--line:#3a2a6e;--txt:#f2efff;--mut:#a99fd6;--cyan:#39d5ff;--pink:#ff5da2;--gold:#ffd34d;--green:#3ddc97;}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{background:var(--bg); color:var(--txt); font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; padding:16px 14px 40px; max-width:760px; margin:0 auto;}
+a{color:var(--cyan);}
+header{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;}
+h1{font-size:19px;}
+.sub{color:var(--mut); font-size:12px; margin-bottom:14px; line-height:1.7;}
+.card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:16px;}
+.st{display:inline-block; font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; background:var(--card2); border:1px solid var(--cyan); color:var(--cyan);}
+.st.done{border-color:var(--green); color:var(--green);}
+.name{font-size:16px; font-weight:800; margin:8px 0 4px;}
+.meta{color:var(--mut); font-size:12px; line-height:1.8;}
+.score b{color:var(--gold); font-size:15px;}
+.draft{white-space:pre-wrap; background:#170f33; border:1px solid var(--line); border-radius:12px; padding:12px; font-size:13px; line-height:1.9; margin:12px 0;}
+.acts{display:flex; gap:8px; flex-wrap:wrap;}
+.abtn{flex:1; text-align:center; text-decoration:none; font-weight:800; font-size:14px; padding:13px 10px; border-radius:999px; cursor:pointer; min-width:100px;}
+.abtn.go{background:var(--gold); color:#241a00;}
+.abtn.edit{background:#14586e; color:#dff6ff;}
+.abtn.skip{background:var(--card2); color:var(--mut); border:1px solid var(--line);}
+.note{color:var(--mut); font-size:11px; margin-top:8px; line-height:1.7;}
+.empty{background:var(--card); border:1px dashed var(--line); border-radius:16px; padding:28px 16px; text-align:center; color:var(--mut); font-size:13px; line-height:2;}
+</style>
+</head>
+<body>
+<header><h1>承認専用ページ</h1><a href="index.html">← 運用デスクに戻る</a></header>
+<p class="sub">承認待ちの候補だけを表示します。GOを押すと、そのまま楽天ROOMへの投稿処理が始まります（初回だけPIN入力）。30秒ごとに自動更新。</p>
+<div id="list"><p class="sub">読み込み中…</p></div>
+
+<script>
+const RELAY = 'https://rakuten-desk-approve.dg-exclusiveuse.workers.dev';
+const $ = s => document.querySelector(s);
+function esc(s){ return String(s||'').replace(/</g,'&lt;'); }
+async function fetchJ(f){ const r = await fetch(f+'?t='+Date.now()); if(!r.ok) throw 0; return r.json(); }
+
+async function relayApprove(kind, cid, name, btn){
+  let pin = localStorage.getItem('desk3-pin');
+  if(!pin){ pin = prompt('承認PINを入力してください（初回のみ保存されます）'); if(!pin) return; localStorage.setItem('desk3-pin', pin); }
+  let note = '';
+  if(kind==='EDIT'){ note = prompt('修正してほしい点を書いてください'); if(note===null) return; }
+  if(kind==='SKIP'){ note = prompt('見送りの理由（任意・空でもOK）') || ''; }
+  if(kind==='GO' && !confirm('この候補を承認して、楽天ROOMへ投稿します。よろしいですか？')) return;
+  const old = btn.textContent; btn.textContent = '送信中…'; btn.style.pointerEvents = 'none';
+  try{
+    const r = await fetch(RELAY, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({kind, candidate_id: cid, product_name: name, note, pin})});
+    const j = await r.json().catch(()=>({}));
+    if(r.ok && j.ok){ const acted = JSON.parse(localStorage.getItem('desk3-acted')||'{}'); acted[cid] = kind; localStorage.setItem('desk3-acted', JSON.stringify(acted)); alert('送信しました。数分以内に処理されます。'); load(); }
+    else if(r.status===403){ localStorage.removeItem('desk3-pin'); btn.textContent = old; btn.style.pointerEvents=''; alert('PINが違います。もう一度お試しください。'); }
+    else { btn.textContent = old; btn.style.pointerEvents=''; alert('送信に失敗しました。デスク本体のGitHubリンクからも承認できます。'); }
+  }catch(e){ btn.textContent = old; btn.style.pointerEvents=''; alert('通信に失敗しました。'); }
+}
+
+async function load(){
+  try{
+    const [cand, prod] = await Promise.all([fetchJ('candidates.json'), fetchJ('products.json')]);
+    try{
+      const iss = await fetch('https://api.github.com/repos/sy0122ym/rakuten-desk-live/issues?state=open&per_page=50').then(r=>r.ok? r.json() : []);
+      const acted = JSON.parse(localStorage.getItem('desk3-acted')||'{}');
+      (iss||[]).forEach(i=>{ const m = /^(GO|SKIP|EDIT|CMD):\s*(C-\d+)/.exec(i.title||''); if(m && !acted[m[2]]) acted[m[2]] = m[1]; });
+      localStorage.setItem('desk3-acted', JSON.stringify(acted));
+    }catch(e){}
+    const actedMap = JSON.parse(localStorage.getItem('desk3-acted')||'{}');
+    const products = prod.products||[];
+    const list = (cand.candidates||[]).filter(c=>['承認待ち','修正待ち','再調査待ち','保留中','投稿済'].includes(c.status));
+    const order = {'承認待ち':0,'修正待ち':1,'再調査待ち':2,'保留中':3,'投稿済':4};
+    list.sort((a,b)=>(order[a.status]??9)-(order[b.status]??9));
+    if(!list.length){ $('#list').innerHTML = '<div class="empty">候補はまだありません。</div>'; return; }
+    $('#list').innerHTML = list.map(c=>{
+      const p = products.find(x=>x.id===c.product_id)||{};
+      const acted = actedMap[c.id] && ['承認待ち','修正待ち','再調査待ち'].includes(c.status);
+      const canAct = ['承認待ち','修正待ち','再調査待ち'].includes(c.status) && !acted;
+      return '<div class="card"><span class="st'+(c.status==='投稿済'?' done':'')+'">'+(acted? '処理中（'+actedMap[c.id]+'送信済み）' : c.status)+'</span>'
+        + '<div class="name">'+esc(p.name||c.id)+'</div>'
+        + '<div class="meta">'+esc(p.shop||'')+(p.price? ' ／ ¥'+Number(p.price).toLocaleString():'')+(p.per_serving? ' ／ 1食 約¥'+p.per_serving:'')+'</div>'
+        + '<div class="meta score">品質スコア '+(c.quality_score!=null? '<b>'+c.quality_score+'</b> / 100':'未評価')+'</div>'
+        + (c.draft? '<div class="draft">'+esc(c.draft)+'</div>':'')
+        + (c.note? '<div class="note">'+esc(c.note)+'</div>':'')
+        + (c.post_url? '<div class="note"><a href="'+c.post_url+'" target="_blank">投稿を見る</a></div>':'')
+        + (canAct? '<div class="acts"><a class="abtn go" onclick="relayApprove(\'GO\',\''+c.id+'\',\''+esc(p.name||'').replace(/'/g,"\\'")+'\',this)">GO（承認して投稿）</a><a class="abtn edit" onclick="relayApprove(\'EDIT\',\''+c.id+'\',\''+esc(p.name||'').replace(/'/g,"\\'")+'\',this)">EDIT</a><a class="abtn skip" onclick="relayApprove(\'SKIP\',\''+c.id+'\',\''+esc(p.name||'').replace(/'/g,"\\'")+'\',this)">SKIP</a></div>':'')
+        + '</div>';
+    }).join('');
+  }catch(e){ $('#list').innerHTML = '<div class="empty">データを読み込めませんでした。少し待って開き直してください。</div>'; }
+}
+load();
+setInterval(load, 30000);
+</script>
+</body>
+</html>
