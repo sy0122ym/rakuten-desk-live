@@ -1,0 +1,76 @@
+{
+ "entries": [
+  {
+   "ts": "2026-12-20T20:28:00+09:00",
+   "task_id": "T-20261220-01",
+   "product_id": null,
+   "type": "lead",
+   "text": "LEADブリーフ作成（ジャンル：一人暮らし・時短ごはん、読者像と比較軸を定義）",
+   "source": "brief-001-lead-research.md",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-20T20:33:00+09:00",
+   "task_id": "T-20261220-01",
+   "product_id": null,
+   "type": "setup",
+   "text": "楽天ROOM「時短ひとりごはん帖」を開設（専用アカウント）",
+   "source": "room.rakuten.co.jp",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-20T20:47:00+09:00",
+   "task_id": "T-20261220-01",
+   "product_id": "P-001",
+   "type": "select",
+   "text": "SELECT #001：あえるだけパスタソース4商品を1食あたり価格（送料込み）で比較",
+   "source": "楽天市場 商品ページ（2026-12-20確認）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-20T20:55:00+09:00",
+   "task_id": "T-20261220-01",
+   "product_id": "P-001",
+   "type": "review",
+   "text": "味構成の記載ミスを再確認で発見し訂正（たらこ等→カルボナーラ／アラビアータ／きのこバター醤油）",
+   "source": "楽天市場 商品ページ再確認",
+   "result": "fixed"
+  },
+  {
+   "ts": "2026-12-20T21:00:00+09:00",
+   "task_id": "T-20261220-01",
+   "product_id": "P-001",
+   "type": "publish",
+   "text": "候補 C-001 をROOMへ投稿（本人の承認・指示あり）",
+   "source": "https://room.rakuten.co.jp/room_90063dc2f5/1700407537760154",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-20T21:10:00+09:00",
+   "task_id": "T-20261220-02",
+   "product_id": null,
+   "type": "system",
+   "text": "常時サイクル（3時間ごと）とGOサイン監視（Issue検知）を稼働開始",
+   "source": "cron: rakuten-desk-daily-cycle / hook: rakuten-desk-approval-watch",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-20T21:13:00+09:00",
+   "task_id": "T-20261220-02",
+   "product_id": "P-001",
+   "type": "feedback",
+   "text": "フィードバック F-001 受付：投稿文の断り文を廃止しルール化",
+   "source": "本人の指摘（チャット）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-20T21:25:00+09:00",
+   "task_id": "T-20261220-03",
+   "product_id": "P-001",
+   "type": "publish",
+   "text": "公開済み投稿の文面修正を試みたが、楽天ROOMの混雑画面でページに到達できず未実施",
+   "source": "room.rakuten.co.jp",
+   "result": "error"
+  }
+ ]
+}
