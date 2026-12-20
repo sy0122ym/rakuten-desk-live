@@ -273,10 +273,13 @@ function fmtT(iso){ if(!iso) return '—'; const d=new Date(iso); return (d.getM
 function esc(s){ return String(s||'').replace(/</g,'&lt;'); }
 function renderAll(){
   const st = D.st, entries = D.act.entries||[];
-  const sv = STATES[st.state]||STATES.idle;
+  const actedMap = JSON.parse(localStorage.getItem('desk3-acted')||'{}');
+  const pendAll = (D.cand.candidates||[]).filter(c=>['承認待ち','修正待ち','再調査待ち'].includes(c.status));
+  const allActed = st.state==='awaiting' && pendAll.length>0 && pendAll.every(c=>actedMap[c.id]);
+  const sv = allActed? ['処理中','running'] : (STATES[st.state]||STATES.idle);
   $('#stLabel').textContent = sv[0];
   $('#stDot').className = 'dot ' + sv[1];
-  $('#stNote').textContent = st.state_note||'';
+  $('#stNote').textContent = allActed? '承認は送信済みです。投稿処理の完了を待っています' : (st.state_note||'');
   const start = new Date((goals.start_date||'2026-12-20')+'T00:00:00+09:00');
   const days = Math.max(1, Math.floor((Date.now()-start.getTime())/86400000)+1);
   $('#dayCount').innerHTML = days + '<small> 日目</small>';
@@ -286,8 +289,8 @@ function renderAll(){
   const stale = (Date.now()-upd.getTime()) > 4*3600*1000;
   $('#staleWarn').style.display = stale? 'block':'none';
   if(stale) $('#staleWarn').textContent = '⚠ データが古い可能性があります（最終更新 ' + fmtT(st.updated_at) + '）。サイクルが止まっていないか確認してください。';
-  $('#heroImg').src = st.state==='awaiting'? 'assets/agent-awaiting.png' : st.state==='error'? 'assets/agent-error.png' : st.state==='running'? 'assets/agent-searcher.png' : 'assets/agent-idle.png';
-  $('#heroTitle').textContent = st.state==='awaiting'? '承認待ちの候補があります。確認をお願いします' : st.state==='error'? 'エラーが発生しています。ログを確認してください' : st.state==='running'? 'AIチームが作業中です' : 'AIチームは正常待機中です';
+  $('#heroImg').src = allActed? 'assets/agent-searcher.png' : st.state==='awaiting'? 'assets/agent-awaiting.png' : st.state==='error'? 'assets/agent-error.png' : st.state==='running'? 'assets/agent-searcher.png' : 'assets/agent-idle.png';
+  $('#heroTitle').textContent = allActed? '承認済みです。投稿処理中…' : st.state==='awaiting'? '承認待ちの候補があります。確認をお願いします' : st.state==='error'? 'エラーが発生しています。ログを確認してください' : st.state==='running'? 'AIチームが作業中です' : 'AIチームは正常待機中です';
   const ct = st.current_task? (st.current_task.title || JSON.stringify(st.current_task)) : 'なし（待機）';
   $('#heroMeta').innerHTML = '最終更新 <b>'+fmtT(st.updated_at)+'</b> ／ 次回サイクル <b>'+fmtT(st.next_run)+'</b><br>現在のタスク：<b>'+esc(ct)+'</b>';
   const products = D.prod.products||[];
@@ -295,7 +298,7 @@ function renderAll(){
   $('#kToday').textContent = st.today? st.today.processed : '—';
   $('#kTodayFoot').textContent = st.today? ('完了 '+st.today.completed+' ／ 待ち '+st.today.waiting) : '';
   const cands = D.cand.candidates||[];
-  $('#kAwait').textContent = cands.filter(c=>['承認待ち','修正待ち','再調査待ち','保留中'].includes(c.status)).length;
+  $('#kAwait').textContent = cands.filter(c=>['承認待ち','修正待ち','再調査待ち','保留中'].includes(c.status) && !actedMap[c.id]).length;
   $('#kPosts').textContent = (st.posts||[]).length;
   $('#kQuality').textContent = cands.filter(c=>c.quality_score!=null).length + (D.dec.decisions||[]).filter(d=>d.type==='review').length;
   $('#kErrors').textContent = st.today? st.today.errors : '—';
