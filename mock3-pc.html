@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>運用デスク 3.0 — PC版</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0;}
+body { font-family: -apple-system, "Hiragino Kaku Gothic ProN", sans-serif; background: #150e28; color: #e6def7; font-size: 13px;}
+.mockbar { background: #ffd75e; color: #241a00; text-align: center; font-weight: 800; padding: 6px; font-size: 12px;}
+.layout { display: grid; grid-template-columns: 200px 1fr 310px; grid-template-rows: auto 1fr auto; min-height: calc(100vh - 29px);}
+aside { grid-row: 1/4; background: #1c1236; border-right: 1px solid #34255e; padding: 16px 12px;}
+aside.logo { font-size: 14px; font-weight: 900; color: #fff; line-height: 1.5; padding: 2px 8px 14px;}
+aside.logo small { display: block; font-size: 10px; color: #9d8fd0; font-weight: 400;}
+aside nav a { display: block; padding: 10px 12px; border-radius: 10px; color: #b3a6dd; text-decoration: none; margin-bottom: 4px; font-weight: 700;}
+aside nav a.on { background: linear-gradient(90deg, #3b2a75, #2a1c56); color: #fff; box-shadow: inset 0 0 0 1px #57449c;}
+header { grid-column: 2/4; display: flex; align-items: center; gap: 14px; background: #1c1236; border-bottom: 1px solid #34255e; padding: 12px 18px; flex-wrap: wrap;}
+.brand { font-weight: 900; color: #fff; letter-spacing:.06em;}
+.brand em { font-style: normal; color: #ffd75e;}
+.state { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; border-radius: 999px; padding: 5px 13px; font-size: 12px; border: 1px solid rgba(127,214,164,.55); color: #7fd6a4; background: rgba(127,214,164,.1);}
+.state i { width: 8px; height: 8px; border-radius: 50%; background: currentColor;}
+header.hmeta { margin-left: auto; color: #9d8fd0; font-size: 11px; line-height: 1.7; text-align: right;}
+header.hmeta b { color: #e6def7;}
+main { padding: 16px 18px; overflow: auto;}
+.perf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px;}
+.kpi { background: linear-gradient(160deg, #241745, #1a1033); border: 1px solid #3a2a6e; border-radius: 16px; padding: 14px 15px;}
+.kpi small { color: #9d8fd0; font-size: 11px; font-weight: 700; letter-spacing:.05em;}
+.kpi.big { font-size: 30px; font-weight: 900; color: #fff; margin-top: 4px;}
+.kpi.big.gold { color: #ffd75e;}.kpi.big.cyan { color: #6ee7ff;}.kpi.big.pink { color: #ff9fd0;}
+.kpi p { color: #9d8fd0; font-size: 11px; margin-top: 3px;}
+.na { color: #b39ddb; font-size: 17px; font-weight: 800;}
+.bar { height: 8px; background: #150e28; border-radius: 99px; margin-top: 9px; overflow: hidden;}
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, #ff9fd0, #ffd75e); border-radius: 99px;}
+.card { background: #1e1438; border: 1px solid #34255e; border-radius: 16px; padding: 15px 16px; margin-bottom: 14px;}
+.card h3 { font-size: 12px; color: #b3a6dd; letter-spacing:.09em; margin-bottom: 13px;}
+.card h3 em { font-style: normal; color: #ffd75e;}
+.team { display: grid; grid-template-columns: repeat(5, 1fr); gap: 11px;}
+.agent { background: #f4efe4; border-radius: 14px; padding: 10px 8px 11px; text-align: center; color: #241b3a; border: 3px solid transparent;}
+.agent img { width: 100%; height: 128px; object-fit: contain;}
+.agent b { display: block; font-size: 11px; margin-top: 5px; letter-spacing:.03em;}
+.agent.role { font-size: 10px; color: #6d5fa8; font-weight: 700;}
+.agent.st { display: inline-block; margin-top: 6px; font-size: 10px; font-weight: 800; border-radius: 999px; padding: 2px 9px; background: #e6e0d2; color: #6d6486;}
+.agent.meta { font-size: 10px; color: #7a7099; margin-top: 5px; line-height: 1.6;}
+.agent.active { border-color: #6ee7ff; box-shadow: 0 0 18px rgba(110,231,255,.45);}
+.missions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px;}
+.mission { font-size: 12px; color: #b3a6dd;}
+.mission b { color: #fff; float: right;}
+.mission.bar { clear: both;}
+.mission.bar i { background: linear-gradient(90deg, #6ee7ff, #57b0f5);}
+.logcol { grid-row: 2/3; background: #190f31; border-left: 1px solid #34255e; padding: 14px; overflow: auto;}
+.logcol h3 { font-size: 12px; color: #b3a6dd; letter-spacing:.09em; margin-bottom: 11px;}
+.log { display: flex; gap: 9px; padding: 8px 0; border-bottom: 1px dashed #2e2054; font-size: 12px; line-height: 1.55;}
+.log time { color: #77689f; font-variant-numeric: tabular-nums;}
+.log small { display: block; color: #77689f;}
+.log.who { color: #6ee7ff; font-weight: 700; font-size: 10px;}
+.ok { color: #7fd6a4;}
+.bottom { grid-column: 2/3; border-top: 1px solid #34255e; background: #1a1130; padding: 12px 18px;}
+.bottom h3 { font-size: 12px; color: #b3a6dd; letter-spacing:.09em; margin-bottom: 9px;}
+.queue { display: flex; gap: 10px; align-items: center; background: #241745; border: 1px solid #3a2a6e; border-radius: 12px; padding: 11px 14px; font-size: 12px; color: #b3a6dd;}
+.queue b { color: #fff;}
+</style>
+</head>
+<body>
+<div class="mockbar">3.0 モックアップです（KPIは実台帳の値／成果報酬は未取得／ミッション目標は仮設定）</div>
+<div class="layout">
+<aside>
+<div class="logo">RAKUTEN AFFILIATE × MUSE<small>運用デスク 3.0 — AI事業運営LIVE</small></div>
+<nav><a class="on" href="#">LIVE</a><a href="#">WORKSPACE</a><a href="#">ANALYTICS</a><a href="#">判断ログ</a><a href="#">設定</a></nav>
+</aside>
+<header>
+<span class="brand">SYSTEM <em>STATUS</em></span>
+<span class="state"><i></i>正常待機</span>
+<span style="color:#9d8fd0">2026年12月20日（日）／ 運用 Day 1</span>
+<div class="hmeta">最終更新 <b>21:28</b> ／ 次回サイクル <b>12/21 00:05</b><br>接続状態 <b>正常</b>（30〜60秒ごとに再取得）</div>
+</header>
+<main>
+<div class="perf">
+<div class="kpi"><small>累計成果報酬</small><div class="big"><span class="na">未取得</span></div><p>楽天レポート未連携のため表示しません</p></div>
+<div class="kpi"><small>月間目標（リサーチ件数・仮）</small><div class="big cyan">1<span style="font-size:15px;color:#9d8fd0"> / 30件</span></div><div class="bar"><i style="width:3%"></i></div><p>達成率 3%（目標は設定で変更可）</p></div>
+<div class="kpi"><small>累計投稿数</small><div class="big gold">1</div><p>投稿済み候補 1件（#001 パスタソース）</p></div>
+<div class="kpi"><small>承認待ち</small><div class="big pink">0</div><p>次回サイクルで候補が生成されます</p></div>
+</div>
+<div class="card">
+<h3>MUSE <em>AGENT TEAM</em> — 同じキャラクターが5役を担当（独立したAIではなく、処理の役割別表示です）</h3>
+<div class="team">
+<div class="agent"><img src="assets/ch-searcher.png" alt=""><b>PRODUCT SEARCHER</b><div class="role">商品情報の収集・選定</div><span class="st">待機中</span><div class="meta">処理 1件<br>最終実行 12/20 20:47</div></div>
+<div class="agent"><img src="assets/ch-analyst.png" alt=""><b>REVIEW ANALYST</b><div class="role">レビュー・口コミ分析</div><span class="st">待機中</span><div class="meta">処理 1件<br>最終実行 12/20 20:47</div></div>
+<div class="agent"><img src="assets/ch-thinker.png" alt=""><b>PRODUCT ANALYST</b><div class="role">特徴・競合・訴求の分析</div><span class="st">待機中</span><div class="meta">処理 1件<br>最終実行 12/20 20:47</div></div>
+<div class="agent"><img src="assets/ch-writer.png" alt=""><b>CONTENT WRITER</b><div class="role">紹介文の作成</div><span class="st">待機中</span><div class="meta">処理 1件<br>最終実行 12/20 20:55</div></div>
+<div class="agent"><img src="assets/ch-checker.png" alt=""><b>QUALITY CHECKER</b><div class="role">品質・表現の確認</div><span class="st">待機中</span><div class="meta">処理 1件<br>最終実行 12/20 20:58</div></div>
+</div>
+</div>
+<div class="card">
+<h3>MISSION <em>STATUS</em>（目標は仮設定・実績は台帳連動）</h3>
+<div class="missions">
+<div class="mission">今月の商品リサーチ <b>1 / 30件</b><div class="bar"><i style="width:3%"></i></div></div>
+<div class="mission">投稿候補の作成 <b>1 / 20件</b><div class="bar"><i style="width:5%"></i></div></div>
+<div class="mission">投稿の承認・公開 <b>1 / 10件</b><div class="bar"><i style="width:10%"></i></div></div>
+<div class="mission">連続稼働日数 <b>1日</b><div class="bar"><i style="width:3%"></i></div></div>
+</div>
+</div>
+</main>
+<div class="logcol">
+<h3>LIVE ACTIVITY</h3>
+<div class="log"><time>21:13</time><div><span class="who">SYSTEM</span><br>フィードバック F-001 をルール化<span class="ok"> ✓</span><small>T-20261220-02 ／ 判断ログ D-002</small></div></div>
+<div class="log"><time>21:00</time><div><span class="who">QUALITY CHECKER</span><br>候補 C-001 をROOMへ投稿<span class="ok"> ✓</span><small>T-20261220-01 ／ P-001</small></div></div>
+<div class="log"><time>20:55</time><div><span class="who">CONTENT WRITER</span><br>味構成の訂正を反映し投稿文を更新<span class="ok"> ✓</span><small>T-20261220-01 ／ P-001</small></div></div>
+<div class="log"><time>20:47</time><div><span class="who">PRODUCT SEARCHER</span><br>パスタソース4商品を比較し P-001 を選定<span class="ok"> ✓</span><small>T-20261220-01 ／ 判断 D-001</small></div></div>
+<div class="log"><time>20:33</time><div><span class="who">SYSTEM</span><br>ROOM「時短ひとりごはん帖」を開設<span class="ok"> ✓</span><small>T-20261220-01</small></div></div>
+</div>
+<div class="bottom">
+<h3>承認キュー</h3>
+<div class="queue"><b>承認待ち 0件</b>　現在キューは空です。次回サイクル（12/21 00:05）で候補が生成されると、ここにGOボタン付きで表示されます。</div>
+</div>
+</div>
+</body>
+</html>
