@@ -71,6 +71,33 @@
    "text": "公開済み投稿の文面修正を試みたが、楽天ROOMの混雑画面でページに到達できず未実施",
    "source": "room.rakuten.co.jp",
    "result": "error"
+  },
+  {
+   "ts": "2026-12-21T00:07:00+09:00",
+   "task_id": "T-20261221-01",
+   "product_id": null,
+   "type": "research",
+   "text": "RESEARCH：企画候補2「鍋なしでパスタが茹でられるレンジ容器」を調査。楽天市場でエビス絶品レンジでパスタ／スケーターMWPSM1／Rozallyパスタ容器の価格・送料・レビュー内容を実確認",
+   "source": "楽天市場 商品ページ3件（2026-12-21確認）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T00:19:00+09:00",
+   "task_id": "T-20261221-01",
+   "product_id": null,
+   "type": "select",
+   "text": "SELECT：3商品とも送料表示に商品個別表示とショップ案内の食い違いがあり、ガイドライン／サイクル手順により選定せず保留。Rozallyは寸法表記の単位不整合もあり仕様未確認",
+   "source": "楽天市場 商品ページ（2026-12-21確認）",
+   "result": "held"
+  },
+  {
+   "ts": "2026-12-21T00:19:00+09:00",
+   "task_id": "T-20261221-01",
+   "product_id": null,
+   "type": "review",
+   "text": "REVIEW：新規承認待ち候補は作成しない（保留のためWRITEへ進まない）。既存の公開済み投稿C-001の断り文削除は未実施のまま継続",
+   "source": "candidates.json / decisions.json D-003",
+   "result": "ok"
   }
  ]
 }

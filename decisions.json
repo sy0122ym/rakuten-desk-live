@@ -48,6 +48,36 @@
    "missing_info": null,
    "needs_human": true,
    "outcome": "本人が訂正版を承認し投稿済み"
+  },
+  {
+   "id": "D-003",
+   "task_id": "T-20261221-01",
+   "product_id": null,
+   "candidate_id": null,
+   "content": "レンジ用パスタ容器3商品は今回選定せず保留する",
+   "reason": "3商品とも商品ページの配送表示とショップ案内に送料の食い違いがあり、手順上『送料表示などに食い違いがある商品は選ばず保留』に該当するため。Rozallyはレビュー評価が最も強い（★4.79・52件）が、寸法表記に単位の不整合があり正確なサイズも未確認",
+   "references": [
+    "楽天市場 エビス商品ページ https://item.rakuten.co.jp/at-life/4901221162200/ （2026-12-21確認）",
+    "楽天市場 スケーター公式ショップ https://item.rakuten.co.jp/casmin/select-mwpsm1-basic/ （2026-12-21確認）",
+    "楽天市場 TCC Online Shop Rozally https://item.rakuten.co.jp/tcconlineshop/atyc_074/ （2026-12-21確認）",
+    "research-log.md 2026-12-21分"
+   ],
+   "reviews_used": "エビス全29件／スケーター同一型番含め10件／Rozally 30件以上を読み、高評価・低評価の傾向を分けて research-log.md に記録",
+   "conditions": [
+    "送料表示に食い違いがないこと",
+    "1〜2人前で鍋なし・洗い物が減ること",
+    "レンジ庫内に入るサイズが確認できること"
+   ],
+   "options_considered": [
+    "エビス 絶品レンジでパスタ PPS-6220（911円・★4.59／29件・送料表示に食い違い・熱湯準備が必要）",
+    "スケーター MWPSM1（1,452円・採用出品★3.33／6件・送料表示に食い違い・部品4点で洗い物が増える指摘）",
+    "Rozally 電子レンジ パスタ容器 atyc_074（1,480円・★4.79／52件・送料の沖縄扱いに食い違い・寸法表記の単位不整合）"
+   ],
+   "chosen": "保留（選定なし）",
+   "confidence": "中",
+   "missing_info": "各商品の送料の正確な適用条件（注文確認画面での最終送料）、Rozallyの正確な寸法・素材・食洗機対応",
+   "needs_human": false,
+   "outcome": "保留。次回サイクルで送料表示に食い違いのない商品を優先して再調査する"
   }
  ]
 }
