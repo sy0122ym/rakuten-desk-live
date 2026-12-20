@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>楽天ROOM運用デスク 2.0 — PC版</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0;}
+body { font-family: -apple-system, "Hiragino Kaku Gothic ProN", sans-serif; background: #0d1420; color: #dbe6f3; font-size: 13px;}
+.mockbar { background: #b8860b; color: #111; text-align: center; font-weight: 700; padding: 6px; font-size: 12px;}
+.layout { display: grid; grid-template-columns: 210px 1fr 320px; grid-template-rows: 52px 1fr 190px; height: calc(100vh - 29px);}
+/* sidebar */
+aside { grid-row: 1 / 4; background: #111a2a; border-right: 1px solid #22314a; padding: 16px 12px;}
+aside.logo { font-size: 15px; font-weight: 800; color: #fff; padding: 4px 8px 14px;}
+aside.logo small { display: block; font-size: 10px; color: #7e93ad; font-weight: 400; margin-top: 3px;}
+nav a { display: block; padding: 10px 12px; border-radius: 9px; color: #a9bcd2; text-decoration: none; margin-bottom: 4px; font-weight: 600;}
+nav a.on { background: #1b3a5f; color: #fff;}
+nav a span { float: right; background: #c9a227; color: #111; border-radius: 999px; font-size: 10px; padding: 1px 7px;}
+.side-status { margin-top: 18px; background: #0d1420; border: 1px solid #22314a; border-radius: 11px; padding: 11px; font-size: 11px; line-height: 1.8; color: #8fa5bd;}
+.side-status b { color: #dbe6f3;}
+/* topbar */
+header { grid-column: 2 / 4; display: flex; align-items: center; gap: 14px; background: #111a2a; border-bottom: 1px solid #22314a; padding: 0 18px;}
+.state { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; border-radius: 999px; padding: 5px 13px; font-size: 12px;}
+.state.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor;}
+.st-await { background: rgba(201,162,39,.15); color: #e8c95a; border: 1px solid rgba(201,162,39,.5);}
+header.nums { display: flex; gap: 18px; margin-left: auto; color: #8fa5bd; font-size: 11px;}
+header.nums b { color: #fff; font-size: 15px; display: block; text-align: center;}
+/* main */
+main { padding: 16px 18px; overflow: auto;}
+.card { background: #131e30; border: 1px solid #22314a; border-radius: 14px; padding: 15px 16px; margin-bottom: 14px;}
+.card h3 { font-size: 12px; color: #7e93ad; letter-spacing:.08em; margin-bottom: 11px;}
+.task-title { font-size: 16px; font-weight: 800; color: #fff;}
+.task-sub { color: #8fa5bd; margin-top: 4px; line-height: 1.6;}
+.bar { height: 8px; background: #0d1420; border-radius: 99px; margin-top: 12px; overflow: hidden;}
+.bar i { display: block; height: 100%; width: 80%; background: linear-gradient(90deg, #2f8fe0, #57b0f5); border-radius: 99px;}
+.bar-note { font-size: 11px; color: #8fa5bd; margin-top: 6px;}
+.steps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;}
+.step { font-size: 11px; padding: 6px 10px; border-radius: 999px; border: 1px solid #2a3c5c; color: #8fa5bd;}
+.step.done { background: #173d2a; border-color: #256b45; color: #7fd6a4;}
+.step.now { background: #1b3a5f; border-color: #2f8fe0; color: #fff; font-weight: 700;}
+.decision { border-left: 3px solid #2f8fe0; padding: 4px 0 4px 12px; margin-bottom: 12px;}
+.decision b { color: #fff; font-size: 13px;}
+.decision p { color: #a9bcd2; line-height: 1.65; margin-top: 3px;}
+.decision.meta { font-size: 11px; color: #63798f; margin-top: 4px;}
+.conf { background: #1b3a5f; color: #9fd0ff; border-radius: 6px; padding: 1px 7px; font-size: 10px; font-weight: 700;}
+/* right log */
+.logcol { grid-row: 2 / 3; background: #0f1828; border-left: 1px solid #22314a; padding: 14px; overflow: auto;}
+.logcol h3 { font-size: 12px; color: #7e93ad; letter-spacing:.08em; margin-bottom: 10px;}
+.logcol input { width: 100%; background: #0d1420; border: 1px solid #2a3c5c; border-radius: 8px; color: #dbe6f3; padding: 7px 10px; margin-bottom: 10px;}
+.log { display: flex; gap: 9px; padding: 8px 0; border-bottom: 1px dashed #1e2c44; font-size: 12px; line-height: 1.55;}
+.log time { color: #63798f; font-variant-numeric: tabular-nums;}
+.log.ok { color: #7fd6a4;}.log.info { color: #9fd0ff;}
+.log small { display: block; color: #63798f;}
+/* bottom */
+.bottom { grid-column: 2 / 3; border-top: 1px solid #22314a; background: #101928; padding: 12px 18px; overflow: auto;}
+.bottom h3 { font-size: 12px; color: #7e93ad; letter-spacing:.08em; margin-bottom: 9px;}
+.cand { display: flex; gap: 14px; align-items: center; background: #131e30; border: 1px solid #c9a227; border-radius: 12px; padding: 11px 14px;}
+.cand.thumb { width: 52px; height: 52px; border-radius: 10px; background: #1b3a5f; display: flex; align-items: center; justify-content: center; font-size: 22px;}
+.cand b { color: #fff; font-size: 13px;}
+.cand p { color: #8fa5bd; font-size: 11px; margin-top: 2px; line-height: 1.55;}
+.score { text-align: center; margin-left: auto;}
+.score b { font-size: 20px; color: #7fd6a4;}
+.score small { display: block; color: #63798f; font-size: 10px;}
+.btns { display: flex; gap: 7px;}
+.btn { border: 0; border-radius: 9px; padding: 9px 15px; font-weight: 700; font-size: 12px; cursor: pointer;}
+.btn-go { background: #2f8fe0; color: #fff;}.btn-sub { background: #22314a; color: #a9bcd2;}
+.states { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px;}
+.chip { font-size: 10px; border-radius: 999px; padding: 3px 9px; border: 1px solid #2a3c5c; color: #8fa5bd;}
+.chip b { font-weight: 700;}
+</style>
+</head>
+<body>
+<div class="mockbar">これはモックアップです（表示データはサンプル／実績のある #001 投稿のみ実データ）</div>
+<div class="layout">
+<aside>
+<div class="logo">楽天ROOM運用デスク 2.0<small>AI Agent Operations Platform</small></div>
+<nav>
+<a class="on" href="#">LIVE 管制室</a>
+<a href="#">WORKSPACE <span>承認待ち 1</span></a>
+<a href="#">ANALYTICS</a>
+<a href="#">判断ログ</a>
+<a href="#">フィードバック履歴</a>
+<a href="#">設定</a>
+</nav>
+<div class="side-status">
+稼働サイクル：<b>3時間ごと</b><br>
+次回サイクル：<b>12/21 00:05</b><br>
+承認チャネル：<b>GitHub Issue</b><br>
+ROOM：<b>時短ひとりごはん帖</b>
+</div>
+</aside>
+
+<header>
+<span class="state st-await"><span class="dot"></span>承認待ち</span>
+<span style="color:#8fa5bd">候補 C-002 があなたの承認を待っています（異常停止ではありません）</span>
+<div class="nums">
+<div>本日の処理<b>6</b></div>
+<div>完了<b>5</b></div>
+<div>エラー<b>0</b></div>
+<div>待機<b>1</b></div>
+</div>
+</header>
+
+<main>
+<div class="card">
+<h3>現在のタスク　T-20261221-01</h3>
+<div class="task-title">候補 C-002 の投稿承認待ち</div>
+<p class="task-sub">対象商品：P-002 サンプル：レンジで作る鶏むねチャーシュー風キット（※サンプル表示）<br>サイクル自体の処理は完了済み。承認され次第、投稿ワーカーが実行します。</p>
+<div class="bar"><i></i></div>
+<div class="bar-note">ステップ進捗 8 / 10（残り：承認 → 投稿）※進捗はステップ完了数のみで表示</div>
+<div class="steps">
+<span class="step done">✓ 商品情報取得</span><span class="step done">✓ スペック分析</span><span class="step done">✓ レビュー収集</span><span class="step done">✓ 口コミ分析</span><span class="step done">✓ SNS調査</span><span class="step done">✓ 競合分析</span><span class="step done">✓ 訴求決定</span><span class="step done">✓ 紹介文生成</span><span class="step now">品質チェック済 → 承認待ち</span><span class="step">投稿</span>
+</div>
+</div>
+
+<div class="card">
+<h3>判断ログ（タスク T-20261221-01 に紐づく判断）</h3>
+<div class="decision">
+<b>D-014：訴求は「時短・ほったらかし調理」をメインにする</b> <span class="conf">確信度 高</span>
+<p>理由：購入者レビューで「火を使わず作れる」「漬けてレンチンだけ」が繰り返し評価されていたため。参考：楽天市場の購入者レビュー（サンプル集計）。他の選択肢：高タンパク訴求／節約訴求。結果：承認待ち</p>
+<p class="meta">判断ID D-014 ／ タスク T-20261221-01 ／ 商品 P-002 ／ 候補 C-002</p>
+</div>
+<div class="decision">
+<b>D-013：競合の「鍋調理キット」は候補から外す</b> <span class="conf">確信度 中</span>
+<p>理由：鍋必須で「レンジ完結」という読者条件に合わないため。不足情報：実食レビューの味評価は未取得。</p>
+<p class="meta">判断ID D-013 ／ タスク T-20261221-01 ／ 商品 P-003</p>
+</div>
+</div>
+
+<div class="card">
+<h3>あなたのフィードバック蓄積（最近）</h3>
+<p class="task-sub">・2026-12-20 投稿文の修正：「まだ食べていないので〜」の断り文を削除 → ルール化済み（WRITE注意リストに反映）<br>・フィードバックはカテゴリ別に集計され、次回サイクルの選定・文案チェックに使われます</p>
+</div>
+</main>
+
+<div class="logcol">
+<h3>リアルタイム活動ログ</h3>
+<input placeholder="検索・フィルタ（商品名／成功・失敗）">
+<div class="log"><time>00:05</time><div><span class="info">サイクル開始</span> T-20261221-01<small>情報源：スケジューラ</small></div></div>
+<div class="log"><time>00:06</time><div><span class="ok">✓</span> 商品ページを取得（P-002）<small>情報源：楽天市場 商品ページ</small></div></div>
+<div class="log"><time>00:07</time><div><span class="ok">✓</span> 価格・容量・仕様を確認<small>¥1,280／送料無料（確認日 12/21）</small></div></div>
+<div class="log"><time>00:09</time><div><span class="ok">✓</span> レビューを収集し高評価の共通点を分析<small>「レンチンだけ」が最多言及（サンプル）</small></div></div>
+<div class="log"><time>00:10</time><div><span class="ok">✓</span> 低評価から注意点を抽出<small>「味が濃いめ」という声（サンプル）</small></div></div>
+<div class="log"><time>00:12</time><div><span class="ok">✓</span> 判断 D-014 を記録（訴求決定）<small>根拠は判断ログへ</small></div></div>
+<div class="log"><time>00:14</time><div><span class="ok">✓</span> 紹介文ドラフトを生成し品質チェック 86点<small>候補 C-002 として承認待ちへ</small></div></div>
+</div>
+
+<div class="bottom">
+<h3>承認待ちキュー</h3>
+<div class="cand">
+<div class="thumb">🍗</div>
+<div><b>C-002 サンプル：レンジで作る鶏むねチャーシュー風キット</b><p>¥1,280／1食あたり約¥320（12/21確認）・訴求：時短ほったらかし調理・品質スコア内訳つき詳細はWORKSPACE</p></div>
+<div class="score"><b>86</b><small>品質スコア</small></div>
+<div class="btns"><button class="btn btn-go">承認（GO）</button><button class="btn btn-sub">差し戻し</button><button class="btn btn-sub">保留</button></div>
+</div>
+<div class="states">
+<span class="chip"><b style="color:#7fd6a4">●</b> 正常待機</span>
+<span class="chip"><b style="color:#57b0f5">●</b> 実行中</span>
+<span class="chip"><b style="color:#e8c95a">●</b> 承認待ち</span>
+<span class="chip"><b style="color:#f28b82">●</b> エラー</span>
+<span class="chip"><b style="color:#b39ddb">●</b> 接続確認不能</span>
+<span class="chip">待機と異常停止は色と文言で区別します</span>
+</div>
+</div>
+</div>
+</body>
+</html>
