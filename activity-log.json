@@ -610,6 +610,60 @@
    "text": "ACCOUNTING：本日調査32件・候補4件・投稿4件。調査累計36件／50件目標・残り14件（カルテ実数25件）。承認待ちは0件。成果は公式レポート画面確認で2026年11月・12月ともクリック・売上・成果報酬すべて0、CSVは未取得",
    "source": "activity-log.json／products.json／candidates.json／performance.json 集計（経理係）",
    "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T21:22:00+09:00",
+   "task_id": "T-20261221-13",
+   "product_id": null,
+   "type": "research",
+   "text": "RESEARCH：ジャンル順に新規3件を調査（山善 電気グリル鍋YHC-W600／格之進 金格ハンバーグ5個／tower マグネットキッチン棚ワイド）。3件とも楽天商品ページの直接取得ができず日付明記の二次源で記録し未確認項目を明記。あわせて投稿済み5件の価格・送料再確認を実施",
+   "source": "二次源（note／itfoodlab／netshop55等、確認日明記、2026-12-21調査）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T21:22:00+09:00",
+   "task_id": "T-20261221-13",
+   "product_id": null,
+   "type": "review_analysis",
+   "text": "REVIEW_ANALYSIS：価格再確認で確定した変動はなし。P-002ピエトロ・P-004パックご飯は二次源が基準価格と一致、P-005は一致だが二次源が2026-12-05時点、P-001・P-003は未確認（変動とは断定しない）",
+   "source": "二次源照合（2026-12-21確認）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T21:22:00+09:00",
+   "task_id": "T-20261221-13",
+   "product_id": null,
+   "type": "select",
+   "text": "SELECT：新規3件すべて保留（D-031山善グリル鍋＝楽天URL・現在価格・レビュー原文未確認／D-032格之進ハンバーグ＝現在価格・レビュー傾向未確認／D-033 towerキッチン棚＝楽天情報すべて未確認）。選定済み在庫（P-008・P-018・P-023・P-024）は直接照合待ちのため今サイクルの候補化はなし",
+   "source": "decisions.json D-031〜D-033",
+   "result": "held"
+  },
+  {
+   "ts": "2026-12-21T21:22:00+09:00",
+   "task_id": "T-20261221-13",
+   "product_id": "P-027",
+   "type": "write",
+   "text": "WRITE：候補化しない回のため、P-027山善グリル鍋の再調査メモ（recheck-005-p027-yamazen.md、ブロッカー4点＋照合チェックリスト10項目＋投稿骨子280文字・暫定75点）と、C-005 towerケースの別訴求バリエーション案（variation-005-c005-tower-case.md、賞味期限管理軸・292文字・品質88点）を作成",
+   "source": "recheck-005-p027-yamazen.md／variation-005-c005-tower-case.md",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T21:22:00+09:00",
+   "task_id": "T-20261221-13",
+   "product_id": "P-005",
+   "type": "review",
+   "text": "REVIEW：バリエーション案は確認済み事実の範囲内、実体験の偽装なし・断り文なし・PR表記あり・デメリット記載あり・500文字以内（292文字）。品質スコア88点（正確性23／口コミ具体性16／魅力17／読みやすさ14／訴求13／表現適切性5）",
+   "source": "room-guideline.md 3章・6章・8章・9章",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T21:22:00+09:00",
+   "task_id": "T-20261221-13",
+   "product_id": null,
+   "type": "accounting",
+   "text": "ACCOUNTING：本日調査35件・候補4件・投稿4件。調査累計39件／50件目標・残り11件（カルテ実数28件）。承認待ちは0件。成果は公式レポート画面確認で2026年11月・12月ともクリック・売上・成果報酬すべて0、CSVは未取得",
+   "source": "activity-log.json／products.json／candidates.json／performance.json 集計（経理係）",
+   "result": "ok"
   }
  ]
 }
