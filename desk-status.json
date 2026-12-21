@@ -60,32 +60,32 @@
   {
    "key": "research",
    "label": "RESEARCH 調査",
-   "note": "本日調査23件（累計27／30件・残り3件、カルテ実数16件）。今サイクル新規2件＋再調査1件は全件保留",
+   "note": "本日調査26件（累計30／30件・残り0件、カルテ実数19件）。今サイクル新規3件：マーナ ザルボウルセット／皇朝 肉まん／tower 回転式トレー",
    "status": "done"
   },
   {
    "key": "select",
    "label": "SELECT 商品選定",
-   "note": "新規は保留（D-019〜D-021）。選定済み在庫P-008は直接URL・現在価格の照合待ちで候補化なし",
+   "note": "新規はP-018マーナを選定・在庫保持（D-022）、P-019・P-020は保留（D-023・D-024）。選定済み在庫P-008・P-018は直接URL・現在価格の照合待ちで候補化なし",
    "status": "done"
   },
   {
    "key": "write",
    "label": "WRITE 投稿制作",
-   "note": "C-001〜C-005作成済み（うち承認待ちはC-004のみ）。今サイクルはP-008再調査メモとC-004バリエーション案2件を作成",
+   "note": "C-001〜C-005全件作成・投稿済み（承認待ち0件）。今サイクルはP-013再調査メモとC-002バリエーション案（在宅ワークの昼軸・390文字・88点）を作成",
    "status": "done"
   },
   {
    "key": "review",
    "label": "REVIEW 品質確認",
-   "note": "価格再確認：確定した変動なし。C-004は二次源に1,220円〜表示があり投稿前に楽天ページ直接再確認を推奨",
+   "note": "価格再確認：ピエトロ・パックご飯は基準価格と一致、towerケースは一致だが確認日古め、キユーピー・mitasは未確認。確定した変動なし",
    "status": "done"
   },
   {
    "key": "publish",
    "label": "公開",
-   "note": "C-001・C-002・C-003・C-005 ROOM投稿済み。C-004は社長GO待ち",
-   "status": "waiting"
+   "note": "C-001〜C-005 全5件 ROOM投稿済み。承認待ちなし",
+   "status": "done"
   },
   {
    "key": "analyze",
@@ -94,22 +94,22 @@
    "status": "waiting"
   }
  ],
- "updated_at": "2026-12-21T13:33:00+09:00",
+ "updated_at": "2026-12-21T15:22:00+09:00",
  "version": 2,
  "state": "idle",
- "state_note": "候補 C-004（mitas ゆで卵メーカー）投稿済み。承認待ちなし",
- "next_run": "2026-12-21T15:17:41+09:00",
+ "state_note": "候補 C-001〜C-005 は全件投稿済み。承認待ちなし。調査累計30／30件に到達",
+ "next_run": "2026-12-21T17:17:41+09:00",
  "today": {
-  "processed": 27,
-  "completed": 27,
+  "processed": 30,
+  "completed": 30,
   "errors": 0,
   "waiting": 0,
-  "researched": 23,
+  "researched": 26,
   "candidates": 4,
   "posts": 4,
-  "research_cumulative": 27,
+  "research_cumulative": 30,
   "research_target": 30,
-  "research_remaining": 3
+  "research_remaining": 0
  },
- "current_task": "T-20261221-09"
+ "current_task": "T-20261221-10"
 }
