@@ -56,6 +56,24 @@ h2.sec{font-size:12px; letter-spacing:.22em; color:var(--gold); margin:18px 2px 
 .agent.active{border-color:var(--cyan); box-shadow:0 0 20px rgba(77,163,255,.4);}
 body.anim .agent.active img{animation:floaty 2.2s ease-in-out infinite;}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+/* 状態連動アニメーション（控えめ・長周期） */
+body.anim .agent.st-idle img{animation:breathe 6s ease-in-out infinite;}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+body.anim .agent.st-done img{animation:hop-soft 7s ease-in-out infinite;}
+@keyframes hop-soft{0%,86%,100%{transform:translateY(0)}93%{transform:translateY(-5px)}}
+body.anim .agent.st-awaiting img{animation:sway 5.5s ease-in-out infinite; transform-origin:50% 90%;}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+body.anim .agent.st-error img{animation:tremble 6.5s linear infinite;}
+@keyframes tremble{0%,90%,100%{transform:translateX(0)}92%{transform:translateX(-2px)}94%{transform:translateX(2px)}96%{transform:translateX(-2px)}98%{transform:translateX(1px)}}
+body.anim .agent.st-live img{animation:hop-live 1.15s ease-in-out infinite;}
+@keyframes hop-live{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.livebadge{position:absolute; top:8px; right:8px; display:inline-flex; align-items:center; gap:5px; font-size:9px; font-weight:800; letter-spacing:.05em; color:#bfe3ff; background:rgba(14,30,56,.92); border:1px solid var(--cyan); border-radius:999px; padding:2px 8px; z-index:2;}
+.livedot{width:7px; height:7px; border-radius:50%; background:var(--cyan); box-shadow:0 0 6px var(--cyan);}
+body.anim .livedot{animation:pulse-dot 1.2s ease-in-out infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1; transform:scale(1)}50%{opacity:.35; transform:scale(.65)}}
+@media (prefers-reduced-motion: reduce){
+  .agent img, .livedot{animation:none !important;}
+}
 .missions{grid-template-columns:repeat(3,1fr);}
 .mission{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px;}
 .mission .t{font-size:13px; font-weight:800;}
@@ -311,6 +329,43 @@ async function load(){
 }
 function fmtT(iso){ if(!iso) return '—'; const d=new Date(iso); return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
 function esc(s){ return String(s||'').replace(/</g,'&lt;'); }
+function renderKpiAgents(){
+  const st = D.st, entries = D.act.entries||[];
+  const actedMap = JSON.parse(localStorage.getItem('desk3-acted')||'{}');
+  const products = D.prod.products||[];
+  const cands = D.cand.candidates||[];
+  $('#kResearch').textContent = products.length;
+  $('#kToday').textContent = st.today? st.today.processed : '—';
+  $('#kTodayFoot').textContent = st.today? ('完了 '+st.today.completed+' ／ 待ち '+st.today.waiting) : '';
+  $('#kAwait').textContent = cands.filter(c=>['承認待ち','修正待ち','再調査待ち','保留中'].includes(c.status) && !actedMap[c.id]).length;
+  const unactedPend = cands.filter(c=>['承認待ち','修正待ち','再調査待ち'].includes(c.status) && !actedMap[c.id]).length;
+  const badge = $('#subQueueBadge'); badge.textContent = unactedPend; badge.style.display = unactedPend>0? 'inline-block':'none';
+  $('#kPosts').textContent = (st.posts||[]).length;
+  $('#kQuality').textContent = cands.filter(c=>c.quality_score!=null).length + (D.dec.decisions||[]).filter(d=>d.type==='review').length;
+  $('#kErrors').textContent = st.today? st.today.errors : '—';
+  const runningStage = st.state==='running' && st.current_task? (st.current_task.stage||null) : null;
+  const activeKey = runningStage? STAGE_AGENT[runningStage] : null;
+  const nowMs = Date.now();
+  $('#agents').innerHTML = AGENTS.map(a=>{
+    const mine = entries.filter(e=>a.types.includes(e.type));
+    const lastE = mine.length? mine[mine.length-1] : null;
+    const last = lastE? lastE.ts : null;
+    const isActive = a.key===activeKey;
+    const stTxt = st.state==='error'? 'エラー' : st.state==='awaiting'? '承認待ち' : isActive? '実行中' : '待機中';
+    const lastMs = last? new Date(last).getTime() : NaN;
+    const isLive = isFinite(lastMs) && (nowMs-lastMs) <= 10*60*1000 && !(lastE && lastE.result==='error');
+    let aState;
+    if(st.state==='error' || (lastE && lastE.result==='error')) aState='error';
+    else if(st.state==='awaiting') aState='awaiting';
+    else if(isActive) aState='running';
+    else if(lastE && lastE.result==='ok') aState='done';
+    else aState='idle';
+    if(isLive) aState='live';
+    return '<div class="agent st-'+aState+(isActive?' active':'')+'">'
+      + (isLive? '<span class="livebadge"><span class="livedot"></span>稼働中</span>' : '')
+      + '<img src="'+a.img+'" alt=""><b>'+a.name+'</b><div class="role">'+a.role+'</div><span class="st">'+stTxt+'</span><div class="meta">処理 '+mine.length+'件<br>最終実行 '+fmtT(last)+'</div></div>';
+  }).join('');
+}
 function renderAll(){
   const st = D.st, entries = D.act.entries||[];
   const actedMap = JSON.parse(localStorage.getItem('desk3-acted')||'{}');
@@ -334,25 +389,8 @@ function renderAll(){
   const ct = st.current_task? (st.current_task.title || JSON.stringify(st.current_task)) : 'なし（待機）';
   $('#heroMeta').innerHTML = '最終更新 <b>'+fmtT(st.updated_at)+'</b> ／ 次回サイクル <b>'+fmtT(st.next_run)+'</b><br>現在のタスク：<b>'+esc(ct)+'</b>';
   const products = D.prod.products||[];
-  $('#kResearch').textContent = products.length;
-  $('#kToday').textContent = st.today? st.today.processed : '—';
-  $('#kTodayFoot').textContent = st.today? ('完了 '+st.today.completed+' ／ 待ち '+st.today.waiting) : '';
   const cands = D.cand.candidates||[];
-  $('#kAwait').textContent = cands.filter(c=>['承認待ち','修正待ち','再調査待ち','保留中'].includes(c.status) && !actedMap[c.id]).length;
-  const unactedPend = cands.filter(c=>['承認待ち','修正待ち','再調査待ち'].includes(c.status) && !actedMap[c.id]).length;
-  const badge = $('#subQueueBadge'); badge.textContent = unactedPend; badge.style.display = unactedPend>0? 'inline-block':'none';
-  $('#kPosts').textContent = (st.posts||[]).length;
-  $('#kQuality').textContent = cands.filter(c=>c.quality_score!=null).length + (D.dec.decisions||[]).filter(d=>d.type==='review').length;
-  $('#kErrors').textContent = st.today? st.today.errors : '—';
-  const runningStage = st.state==='running' && st.current_task? (st.current_task.stage||null) : null;
-  const activeKey = runningStage? STAGE_AGENT[runningStage] : null;
-  $('#agents').innerHTML = AGENTS.map(a=>{
-    const mine = entries.filter(e=>a.types.includes(e.type));
-    const last = mine.length? mine[mine.length-1].ts : null;
-    const isActive = a.key===activeKey;
-    const stTxt = st.state==='error'? 'エラー' : st.state==='awaiting'? '承認待ち' : isActive? '実行中' : '待機中';
-    return '<div class="agent'+(isActive?' active':'')+'"><img src="'+a.img+'" alt=""><b>'+a.name+'</b><div class="role">'+a.role+'</div><span class="st">'+stTxt+'</span><div class="meta">処理 '+mine.length+'件<br>最終実行 '+fmtT(last)+'</div></div>';
-  }).join('');
+  renderKpiAgents();
   const month = new Date().toISOString().slice(0,7);
   const postsThisMonth = (st.posts||[]).filter(p=>(p.date||'').startsWith(month)).length;
   const missions = [
@@ -434,8 +472,21 @@ function renderLog(f){
   const rows = entries.filter(e=> f==='all' || e.result===f).slice(0,40);
   $('#log').innerHTML = rows.map(e=>'<div class="logrow"><time>'+fmtT(e.ts)+'</time><span class="tag'+(e.result==='error'?' err':e.result==='ok'?' done':'')+'">'+e.type+'</span><p>'+esc(e.text)+'</p></div>').join('') || '<p style="font-size:12px; color:var(--mut); padding:8px 0;">該当する記録はありません。</p>';
 }
+async function refreshLive(){
+  try{
+    const files = ['desk-status.json','activity-log.json','products.json','candidates.json','decisions.json'];
+    const [st, act, prod, cand, dec] = await Promise.all(files.map(f=>fetchJ(f).catch(()=>null)));
+    if(!st) return;
+    D.st = st;
+    if(act) D.act = act;
+    if(prod) D.prod = prod;
+    if(cand) D.cand = cand;
+    if(dec) D.dec = dec;
+    renderKpiAgents();
+  }catch(e){}
+}
 load();
-setInterval(load, 45000);
+setInterval(refreshLive, 60000);
 </script>
 </body>
 </html>
