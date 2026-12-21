@@ -438,6 +438,16 @@
    "text": "ACCOUNTING：本日調査23件（調査ログ方式）・候補4件・投稿3件。調査累計27件／30件目標・残り3件（カルテ実数は16件）。承認待ちはC-004の1件。クリック数・成果報酬は未取得（取得記録なし）。desk-statusの古い today.posts=1／waiting=3／state_note を実態に合わせて修正",
    "source": "activity-log.json／products.json／candidates.json 集計（経理係）",
    "result": "ok"
+  },
+  {
+   "at": "2026-12-21T13:33:00+09:00",
+   "task_id": "rakuten-c004-post-retry",
+   "type": "post",
+   "title": "C-004 mitas ゆで卵メーカー ER-BOILをROOMに投稿（短縮版・本人確認済み）",
+   "detail": "価格1,240円〜・送料無料を再確認し投稿。投稿文は指定の短縮版（494文字）。",
+   "result": "success",
+   "source": "https://room.rakuten.co.jp/room_90063dc2f5/1700407662717267",
+   "product_id": "P-003"
   }
  ]
 }
