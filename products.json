@@ -528,6 +528,37 @@
       "owned": "未記録",
       "photo_status": "対象外",
       "shooting_note": ""
+    },
+    {
+      "id": "P-017",
+      "name": "Braun（ブラウン） ハンドミキサー（本人が最近購入・実物保有）",
+      "url": null,
+      "shop": "未確認",
+      "price": null,
+      "per_serving": null,
+      "checked_date": "2026-12-21",
+      "specs": {
+        "内容": "未確認（型番・仕様は未確認。本人が最近購入し実物を保有していることのみ申告あり）"
+      },
+      "review_summary": {
+        "high_tendency": "未確認",
+        "low_tendency": "未確認",
+        "count_checked": null,
+        "sources": [
+          "本人の申告（2026-12-21）"
+        ]
+      },
+      "sns_notes": "未確認",
+      "competitors": "未確認",
+      "appeal": "本人の実物があるため、オリジナル写真投稿の対象にできる",
+      "target": "未確認",
+      "cautions": "型番・価格・レビューは未確認。投稿前に楽天市場の該当商品ページ（型番一致）の特定が必要",
+      "confidence": "低（商品詳細は未確認。実物保有のみ本人の申告で確認）",
+      "researched_at": "2026-12-21",
+      "genre": "キッチン・時短用品",
+      "owned": "実物あり",
+      "photo_status": "撮影対象",
+      "shooting_note": "オリジナル写真投稿の対象候補1号。本人の実物。楽天市場の該当商品ページ（型番一致）の特定が投稿前に必要"
     }
   ]
 }
