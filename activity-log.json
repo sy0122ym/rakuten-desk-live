@@ -718,6 +718,60 @@
    "text": "ACCOUNTING：本日調査38件・候補4件・投稿4件。調査累計42件／50件目標・残り8件（カルテ実数30件）。承認待ちは0件。成果は公式レポート画面確認で2026年11月・12月ともクリック・売上・成果報酬すべて0、CSVは未取得",
    "source": "activity-log.json／products.json／candidates.json／performance.json 集計（経理係）",
    "result": "ok"
+  },
+  {
+   "ts": "2026-12-22T01:21:00+09:00",
+   "task_id": "T-20261222-01",
+   "product_id": null,
+   "type": "research",
+   "text": "RESEARCH：ジャンル順に新規3件を調査（ビタントニオ厚焼きホットサンドベーカー gooood VHS-10／森のパスタソースお試しセット8種／tower排気口カバーフラットW60）。3件とも楽天商品ページの直接取得ができず日付明記の二次源で記録し未確認項目を明記。あわせて投稿済み5件と選定済み在庫4件の価格・送料再確認を実施",
+   "source": "二次源（note／QOL Lab等、確認日明記、2026-12-22調査）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-22T01:21:00+09:00",
+   "task_id": "T-20261222-01",
+   "product_id": null,
+   "type": "review_analysis",
+   "text": "REVIEW_ANALYSIS：価格再確認で確定した変動はなし。P-002ピエトロ・P-004パックご飯は二次源が基準価格と一致、選定済み在庫P-008・P-018・P-023・P-024も二次源が基準と一致（P-023は二次源に直接URL記載あり）。P-001・P-005・P-003は照合材料不足で未確認（変動とは断定しない）",
+   "source": "二次源照合（2026-12-22確認）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-22T01:21:00+09:00",
+   "task_id": "T-20261222-01",
+   "product_id": null,
+   "type": "select",
+   "text": "SELECT：新規3件すべて保留（D-037ビタントニオ＝価格定義が曖昧・低評価傾向未確認／D-038森のパスタソース＝レビュー傾向・現在価格未確認／D-039 tower排気口カバー＝レビュー傾向未確認・型番未確定）。選定済み在庫（P-008・P-018・P-023・P-024）は直接照合待ちのため今サイクルの候補化はなし",
+   "source": "decisions.json D-037〜D-039",
+   "result": "held"
+  },
+  {
+   "ts": "2026-12-22T01:21:00+09:00",
+   "task_id": "T-20261222-01",
+   "product_id": "P-034",
+   "type": "write",
+   "text": "WRITE：候補化しない回のため、P-034 tower排気口カバーの再調査メモ（recheck-007-p034-tower-exhaust-cover.md、ブロッカー5点＋照合チェックリスト10項目＋投稿骨子428文字・暫定61点）と、C-002ピエトロの別訴求バリエーション案（variation-007-c002-pietro.md、年末の冷凍庫ストック軸・401文字・品質88点）を作成",
+   "source": "recheck-007-p034-tower-exhaust-cover.md／variation-007-c002-pietro.md",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-22T01:21:00+09:00",
+   "task_id": "T-20261222-01",
+   "product_id": "P-002",
+   "type": "review",
+   "text": "REVIEW：バリエーション案は確認済み事実の範囲内、実体験の偽装なし・断り文なし・PR表記あり・デメリット記載あり・500文字以内（401文字）。品質スコア88点（正確性23／口コミ具体性18／魅力17／読みやすさ14／訴求11／表現適切性5）",
+   "source": "room-guideline.md 3章・6章・8章・9章",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-22T01:21:00+09:00",
+   "task_id": "T-20261222-01",
+   "product_id": null,
+   "type": "accounting",
+   "text": "ACCOUNTING：本日（2026-12-22）調査3件・候補0件・投稿0件。調査累計45件／50件目標・残り5件（カルテ実数33件）。承認待ちは0件。成果は公式レポート画面確認で2026年11月・12月ともクリック・売上・成果報酬すべて0、CSVは未取得",
+   "source": "activity-log.json／products.json／candidates.json／performance.json 集計（経理係）",
+   "result": "ok"
   }
  ]
 }
