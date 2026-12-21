@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-21T13:25:00+09:00",
+  "data_status": "未取得",
+  "note": "楽天公式成果CSVの取り込み待ち。実データが1件もないため summary は「未取得」であり、数値の0（実績ゼロ）とは区別する。CSVは本人が楽天アフィリエイト管理画面からダウンロードし、imports/ に置いて tools/import_performance.py で取り込む。",
+  "imports": [],
+  "import_errors": [],
+  "records": [],
+  "summary": {
+    "status": "未取得",
+    "periods": []
+  }
+}

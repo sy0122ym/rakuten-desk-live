@@ -192,11 +192,15 @@ dialog label{font-size:12px; color:var(--mut);}
     <div class="panel" id="decisions"></div>
     <h2 class="sec">フィードバックと学習</h2>
     <div class="panel" id="feedback"></div>
-    <h2 class="sec">成果データ</h2>
-    <div class="panel"><p style="font-size:13px; line-height:1.9;">クリック数・売上・成果報酬は楽天レポート未連携のため<b>未取得</b>です。推測値は表示しません。台帳から集計できる実績のみ、この画面のKPIに表示しています。</p></div>
+    <h2 class="sec">成果データ（楽天公式CSV取り込み）</h2>
+    <div class="panel" id="perfPanel"><p style="font-size:13px;">読み込み中…</p></div>
+    <h2 class="sec">ROOMランク・オリジナル写真</h2>
+    <div class="panel" id="rankPanel"><p style="font-size:13px;">読み込み中…</p></div>
+    <h2 class="sec">直近のイベント</h2>
+    <div class="panel" id="eventsPanel"><p style="font-size:13px;">読み込み中…</p></div>
   </div>
 
-  <p class="foot">データ出典：desk-status.json / activity-log.json / products.json / candidates.json / decisions.json / feedback.json（30〜60秒間隔で再取得）。投稿は本人の承認（GO）があるまで実行されません。</p>
+  <p class="foot">データ出典：desk-status.json / activity-log.json / products.json / candidates.json / decisions.json / feedback.json / performance.json / rank.json / events.json（30〜60秒間隔で再取得）。投稿は本人の承認（GO）があるまで実行されません。</p>
 </div>
 
 <nav class="tabs">
@@ -281,10 +285,10 @@ let D = {};
 async function fetchJ(f){ const r = await fetch(f+'?t='+Date.now(), {cache:'no-store'}); if(!r.ok) throw new Error(f); return r.json(); }
 async function load(){
   try{
-    const files = ['desk-status.json','activity-log.json','products.json','candidates.json','decisions.json','feedback.json','goals.json'];
-    const [st, act, prod, cand, dec, fb, gl] = await Promise.all(files.map(f=>fetchJ(f).catch(()=>null)));
+    const files = ['desk-status.json','activity-log.json','products.json','candidates.json','decisions.json','feedback.json','goals.json','performance.json','rank.json','events.json'];
+    const [st, act, prod, cand, dec, fb, gl, perf, rank, ev] = await Promise.all(files.map(f=>fetchJ(f).catch(()=>null)));
     if(!st) throw new Error('status');
-    D = {st, act:act||{entries:[]}, prod:prod||{products:[]}, cand:cand||{candidates:[]}, dec:dec||{decisions:[]}, fb:fb||{feedback:[]}};
+    D = {st, act:act||{entries:[]}, prod:prod||{products:[]}, cand:cand||{candidates:[]}, dec:dec||{decisions:[]}, fb:fb||{feedback:[]}, perf:perf||null, rank:rank||null, ev:ev||null};
     if(gl && !localStorage.getItem('desk3-goals')) goals = Object.assign(goals, gl);
     // 承認済み（未処理）のIssueがGitHubにあれば、その候補は端末を問わず「処理中」として扱う
     try{
@@ -381,7 +385,49 @@ function renderAll(){
   $('#decisions').innerHTML = decs.length? decs.map(d=>'<div class="dec"><b>'+d.id+'</b> '+esc(d.title||d.type||'')+'<br>'+esc(d.reason||d.detail||'')+(d.outcome? '<br>結果：'+esc(d.outcome):'')+'</div>').join('') : '<p style="font-size:13px;">判断ログはまだありません。</p>';
   const fbs = D.fb.feedback||[];
   $('#feedback').innerHTML = fbs.length? fbs.map(f=>'<div class="fb"><b>'+f.id+'</b> '+esc(f.category)+'（反映：'+esc(f.reflection_status)+'）<br>Before：'+esc(f.before)+'<br>After：'+esc(f.after)+'<br><span style="color:var(--mut)">適用ルール：'+esc(f.rule)+' ／ 範囲：'+esc(f.scope)+'</span></div>').join('') : '<p style="font-size:13px;">フィードバックはまだありません。</p>';
+  renderPerf(); renderRank(); renderEvents();
   renderLog('all');
+}
+function renderPerf(){
+  const el = $('#perfPanel'); if(!el) return;
+  const perf = D.perf;
+  if(!perf || !perf.summary || perf.summary.status==='未取得' || !(perf.records||[]).length){
+    el.innerHTML = '<p style="font-size:13px; line-height:1.9;">クリック数・売上・成果報酬は楽天公式CSV未取り込みのため<b>未取得（CSV取り込み待ち）</b>です。推測値は表示しません。本人が楽天アフィリエイト管理画面から成果CSVをダウンロードし、取り込みが完了すると実績値を表示します。</p>';
+    return;
+  }
+  const rows = (perf.summary.periods||[]).map(p=>'<tr><td>'+esc(p.period)+'</td><td>'+(p.clicks==null?'未取得':Number(p.clicks).toLocaleString())+'</td><td>'+Number(p.orders||0).toLocaleString()+'</td><td>¥'+Number(p.sales_jpy||0).toLocaleString()+'</td><td>¥'+Number(p.reward_jpy||0).toLocaleString()+'</td><td>¥'+Number(p.confirmed_reward_jpy||0).toLocaleString()+'</td></tr>').join('');
+  const unlinked = (perf.records||[]).filter(r=>r.unlinked).length;
+  el.innerHTML = '<table class="karte"><tr><th>期間</th><th>クリック</th><th>注文</th><th>売上</th><th>報酬</th><th>確定報酬</th></tr>'+rows+'</table>'
+    + '<p style="font-size:12px; color:var(--mut); margin-top:6px;">取り込み済みCSV '+(perf.imports||[]).length+'件 ／ 注文レコード '+(perf.records||[]).length+'件 ／ 未紐付け '+unlinked+'件（推測で割り当てていません）</p>';
+}
+function renderRank(){
+  const el = $('#rankPanel'); if(!el) return;
+  const rk = D.rank;
+  if(!rk){ el.innerHTML = '<p style="font-size:13px;">ランク台帳（rank.json）を読み込めませんでした。</p>'; return; }
+  const products = D.prod.products||[];
+  const owned = products.filter(p=>p.owned==='実物あり');
+  const shot = products.filter(p=>p.photo_status==='撮影済み').length;
+  const postedPhoto = products.filter(p=>p.photo_status==='投稿済み').length;
+  const conds = (rk.conditions||[]).map(c=>'<div class="fb"><b>'+esc(c.id)+'</b> '+esc(c.label)+' — <b>'+esc(c.status)+'</b>'+(c.note? '<br><span style="color:var(--mut)">'+esc(c.note)+'</span>':'')+'</div>').join('');
+  el.innerHTML = '<p style="font-size:13px; line-height:1.9;">現在のROOMランク：<b>'+esc(rk.current_rank||'未確認')+'</b>'+(rk.current_rank==='未確認'? '（本人がROOMアプリで確認するまで推測しません）':'')+'</p>'
+    + '<p style="font-size:13px; line-height:1.9;">オリジナル写真の進捗：対象商品（実物あり） <b>'+owned.length+'</b>件 ／ 撮影済み <b>'+shot+'</b>件 ／ 投稿済み <b>'+postedPhoto+'</b>件</p>'
+    + '<h3 style="font-size:13px; margin:10px 0 6px;">Bランク条件チェックリスト</h3>' + (conds || '<p style="font-size:13px;">条件は未登録です。</p>');
+}
+function renderEvents(){
+  const el = $('#eventsPanel'); if(!el) return;
+  const ev = D.ev;
+  if(!ev || !(ev.events||[]).length){ el.innerHTML = '<p style="font-size:13px;">イベント台帳（events.json）を読み込めませんでした。</p>'; return; }
+  const today = new Date(); today.setHours(0,0,0,0);
+  const upcoming = ev.events.filter(e=> new Date(e.end+'T23:59:59+09:00') >= today)
+    .sort((a,b)=> a.start < b.start ? -1 : 1).slice(0,3);
+  if(!upcoming.length){ el.innerHTML = '<p style="font-size:13px;">直近のイベントはありません。</p>'; return; }
+  el.innerHTML = upcoming.map(e=>{
+    const start = new Date(e.start+'T00:00:00+09:00');
+    const days = Math.round((start - today)/86400000);
+    const when = days < 0 ? '開催中' : days === 0 ? '本日' : 'あと'+days+'日';
+    const period = e.start === e.end ? e.start : e.start+' 〜 '+e.end;
+    return '<div class="fb"><b>'+esc(e.name)+'</b>（'+esc(e.certainty)+'）<br>'+period+' ／ <b>'+when+'</b>'+(e.memo? '<br><span style="color:var(--mut)">'+esc(e.memo)+'</span>':'')+'</div>';
+  }).join('');
 }
 function renderLog(f){
   const entries = [...(D.act.entries||[])].reverse();
