@@ -1,13 +1,1 @@
-{
-  "version": 1,
-  "updated_at": "2026-12-21T13:25:00+09:00",
-  "data_status": "未取得",
-  "note": "楽天公式成果CSVの取り込み待ち。実データが1件もないため summary は「未取得」であり、数値の0（実績ゼロ）とは区別する。CSVは本人が楽天アフィリエイト管理画面からダウンロードし、imports/ に置いて tools/import_performance.py で取り込む。",
-  "imports": [],
-  "import_errors": [],
-  "records": [],
-  "summary": {
-    "status": "未取得",
-    "periods": []
-  }
-}
+{"data_status":"画面確認済み（CSV未取得）","import_errors":[],"imports":[],"note":"楽天公式成果CSVは未取得（imports は空、records は0件）。ただし2026-12-21に本人の規約同意後、楽天アフィリエイト公式レポート画面で2026年11月・12月分を実確認し、両月とも全指標0（注文明細なし）だったことを verified_checks に記録した。実測0と「未取得」は区別する。CSVは本人が楽天アフィリエイト管理画面からダウンロードし、imports/ に置いて tools/import_performance.py で取り込む。","records":[],"summary":{"basis":"楽天アフィリエイト公式レポート画面（2026-12-21確認）。CSV取り込みによる集計ではない。","periods":[{"clicks":0,"confirmed_reward_jpy":0,"orders":0,"period":"2026-11","reward_jpy":0,"sales_jpy":0,"source":"画面確認"},{"clicks":0,"confirmed_reward_jpy":0,"orders":0,"period":"2026-12","reward_jpy":0,"sales_jpy":0,"source":"画面確認"}],"status":"画面確認済み（CSV未取得）"},"updated_at":"2026-12-21T14:35:00+09:00","verified_checks":[{"checked_at":"2026-12-21T14:33:00+09:00","method":"楽天アフィリエイト公式レポート画面での画面確認（CSV取り込みではない）","periods":[{"clicks":0,"order_details":"注文明細なし（「対象データが見つかりませんでした」）","orders":0,"period":"2026-11","reward_jpy":0,"sales_jpy":0},{"clicks":0,"order_details":"注文明細なし（「対象データが見つかりませんでした」）","orders":0,"period":"2026-12","reward_jpy":0,"sales_jpy":0}],"source_url":"https://affiliate.rakuten.co.jp/report","tabs_checked":["注文明細タブ","期間別タブ"]}],"version":1}

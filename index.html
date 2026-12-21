@@ -429,8 +429,15 @@ function renderAll(){
 function renderPerf(){
   const el = $('#perfPanel'); if(!el) return;
   const perf = D.perf;
-  if(!perf || !perf.summary || perf.summary.status==='未取得' || !(perf.records||[]).length){
+  if(!perf || !perf.summary || perf.summary.status==='未取得'){
     el.innerHTML = '<p style="font-size:13px; line-height:1.9;">クリック数・売上・成果報酬は楽天公式CSV未取り込みのため<b>未取得（CSV取り込み待ち）</b>です。推測値は表示しません。本人が楽天アフィリエイト管理画面から成果CSVをダウンロードし、取り込みが完了すると実績値を表示します。</p>';
+    return;
+  }
+  if(!(perf.records||[]).length && (perf.verified_checks||[]).length){
+    const vc = perf.verified_checks[perf.verified_checks.length-1];
+    const vrows = (vc.periods||[]).map(p=>'<tr><td>'+esc(p.period)+'</td><td>'+Number(p.clicks||0).toLocaleString()+'</td><td>'+Number(p.orders||0).toLocaleString()+'</td><td>¥'+Number(p.sales_jpy||0).toLocaleString()+'</td><td>¥'+Number(p.reward_jpy||0).toLocaleString()+'</td><td>—</td></tr>').join('');
+    el.innerHTML = '<table class="karte"><tr><th>期間</th><th>クリック</th><th>注文</th><th>売上</th><th>報酬</th><th>確定報酬</th></tr>'+vrows+'</table>'
+      + '<p style="font-size:12px; color:var(--mut); margin-top:6px;">出典：楽天アフィリエイト公式レポート<b>画面で確認済み</b>（'+esc((vc.checked_at||'').slice(0,10))+'確認／注文明細タブ・期間別タブ）。<b>CSVは未取得</b>のため、注文明細レコードは0件です。確定報酬はCSV取り込み後に表示します。</p>';
     return;
   }
   const rows = (perf.summary.periods||[]).map(p=>'<tr><td>'+esc(p.period)+'</td><td>'+(p.clicks==null?'未取得':Number(p.clicks).toLocaleString())+'</td><td>'+Number(p.orders||0).toLocaleString()+'</td><td>¥'+Number(p.sales_jpy||0).toLocaleString()+'</td><td>¥'+Number(p.reward_jpy||0).toLocaleString()+'</td><td>¥'+Number(p.confirmed_reward_jpy||0).toLocaleString()+'</td></tr>').join('');
