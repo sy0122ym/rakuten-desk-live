@@ -314,6 +314,60 @@
    "text": "ACCOUNTING：本日調査17件・候補3件・投稿1件。調査累計21件／30件目標・残り9件。クリック数・成果報酬は未取得（取得記録なし）",
    "source": "activity-log.json／products.json／candidates.json 集計（経理係）",
    "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T11:19:00+09:00",
+   "task_id": "T-20261221-07",
+   "product_id": null,
+   "type": "research",
+   "text": "RESEARCH：ジャンル順に新規3件を調査（Recopoレンジ鍋3点セット／大阪王将直火炒めチャーハン10袋／VAKUEN真空保存容器MINI）。3件とも楽天商品ページの直接取得ができず日付明記の二次源で記録し未確認項目を明記。あわせて投稿済み・承認待ちの価格再確認を実施",
+   "source": "二次源（note／いちらんデータベース等、確認日明記、2026-12-21調査）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T11:19:00+09:00",
+   "task_id": "T-20261221-07",
+   "product_id": null,
+   "type": "review_analysis",
+   "text": "REVIEW_ANALYSIS：価格再確認の結果、確定した価格変動はなし。P-002／P-004／P-003は直近の間接情報が基準価格と一致（変動なしの見込み）、P-001は照合材料がなく未確認。いずれも楽天ページ直接取得ではないため断定はしない",
+   "source": "価格比較サイト／解説記事等の間接情報（2026-12-21確認）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T11:19:00+09:00",
+   "task_id": "T-20261221-07",
+   "product_id": null,
+   "type": "select",
+   "text": "SELECT：新規3件すべて保留（D-015 Recopo＝レビュー傾向・正式URL未確認／D-016 大阪王将チャーハン＝価格の揺れ・レビュー傾向未確認／D-017 VAKUEN＝ポンプ別売りでセット価格未確認）。選定済み在庫のP-005を候補化する判断を記録（D-018）",
+   "source": "decisions.json D-015〜D-018",
+   "result": "held"
+  },
+  {
+   "ts": "2026-12-21T11:19:00+09:00",
+   "task_id": "T-20261221-07",
+   "product_id": "P-005",
+   "type": "write",
+   "text": "WRITE：select-005-tower-fridge-case.md を作成し、候補 C-005 を承認待ちで追加。品質スコア85点",
+   "source": "select-005-tower-fridge-case.md",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T11:19:00+09:00",
+   "task_id": "T-20261221-07",
+   "product_id": "P-005",
+   "type": "review",
+   "text": "REVIEW：カルテと投稿文の矛盾チェック通過（価格1,650円・送料無料・215件★4.72が一致）。実体験の偽装なし、断り文なし、PR表記と確認日あり、デメリット記載あり。口コミの鍵括弧引用風表記は原文引用と誤認されないよう傾向の言い換えに修正",
+   "source": "room-guideline.md 5章・6章・8章",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T11:19:00+09:00",
+   "task_id": "T-20261221-07",
+   "product_id": null,
+   "type": "accounting",
+   "text": "ACCOUNTING：本日調査20件・候補4件・投稿1件。調査累計24件／30件目標・残り6件。クリック数・成果報酬は未取得（取得記録なし）",
+   "source": "activity-log.json／products.json／candidates.json 集計（経理係）",
+   "result": "ok"
   }
  ]
 }
