@@ -60,25 +60,25 @@
   {
    "key": "research",
    "label": "RESEARCH 調査",
-   "note": "本日調査29件（累計33／50件・残り17件、カルテ実数22件）。今サイクル新規3件：レンジメート プロ／吉野家 牛丼の具28袋／tower キッチンペーパーホルダー",
+   "note": "本日調査32件（累計36／50件・残り14件、カルテ実数25件）。今サイクル新規3件：iwaki耐熱ガラス保存容器／いしの屋冷凍弁当6食／towerマグネットバスルームバスケット",
    "status": "done"
   },
   {
    "key": "select",
    "label": "SELECT 商品選定",
-   "note": "新規はP-023 towerキッチンペーパーホルダーを選定・在庫保持（D-027）、P-021・P-022は保留（D-025・D-026）。選定済み在庫P-008・P-018・P-023は直接URL・現在価格の照合待ちで候補化なし",
+   "note": "新規はP-024 iwaki保存容器を選定・在庫保持（D-028）、P-025・P-026は保留（D-029・D-030）。選定済み在庫P-008・P-018・P-023・P-024は直接価格等の照合待ちで候補化なし",
    "status": "done"
   },
   {
    "key": "write",
    "label": "WRITE 投稿制作",
-   "note": "C-001〜C-005全件作成・投稿済み（承認待ち0件）。今サイクルはP-023再調査メモ＋投稿骨子（375文字・85点）を作成",
+   "note": "C-001〜C-005全件作成・投稿済み（承認待ち0件）。今サイクルはP-024再調査メモ＋投稿骨子（313文字・82点）とC-003バリエーション案（232文字・83点）を作成",
    "status": "done"
   },
   {
    "key": "review",
    "label": "REVIEW 品質確認",
-   "note": "価格再確認：ピエトロは基準価格と一致、towerケースは価格一致だが送料未確認、キユーピー・パックご飯・mitasは未確認。確定した変動なし",
+   "note": "価格再確認：パックご飯は基準価格と完全一致、ピエトロは不変、towerケースは価格一致だが送料未確認、キユーピー・mitasは未確認。確定した変動なし",
    "status": "done"
   },
   {
@@ -94,22 +94,22 @@
    "status": "waiting"
   }
  ],
- "updated_at": "2026-12-21T17:20:00+09:00",
+ "updated_at": "2026-12-21T19:21:00+09:00",
  "version": 2,
  "state": "idle",
- "state_note": "候補 C-001〜C-005 は全件投稿済み。承認待ちなし。調査累計33／50件（残り17件）",
- "next_run": "2026-12-21T19:17:41+09:00",
+ "state_note": "候補 C-001〜C-005 は全件投稿済み。承認待ちなし。調査累計36／50件（残り14件）",
+ "next_run": "2026-12-21T21:17:41+09:00",
  "today": {
-  "processed": 33,
-  "completed": 33,
+  "processed": 36,
+  "completed": 36,
   "errors": 0,
   "waiting": 0,
-  "researched": 29,
+  "researched": 32,
   "candidates": 4,
   "posts": 4,
-  "research_cumulative": 33,
+  "research_cumulative": 36,
   "research_target": 50,
-  "research_remaining": 17
+  "research_remaining": 14
  },
- "current_task": "T-20261221-11"
+ "current_task": "T-20261221-12"
 }
