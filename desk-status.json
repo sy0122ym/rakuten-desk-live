@@ -1,108 +1,110 @@
 {
- "pending_candidate": [
-  "C-003",
-  "C-004",
-  "C-005"
- ],
- "posts": [
-  {
-   "collection": "平日パスタの型",
-   "date": "2026-12-20",
-   "id": "001",
-   "per_serving": 217,
-   "price": 2598,
-   "product": "キユーピー あえる パスタソース アソート 12食",
-   "shop": "おとなりマーケット",
-   "status": "公開済み",
-   "url": "https://room.rakuten.co.jp/room_90063dc2f5/1700407537760154",
-   "note": "断り文削除済み（2026-12-21確認）"
+  "pending_candidate": [
+    "C-004"
+  ],
+  "posts": [
+    {
+      "id": "001",
+      "candidate_id": "C-001",
+      "title": "キユーピー あえる パスタソース アソート 12食",
+      "date": "2026-12-20",
+      "url": "https://room.rakuten.co.jp/room_90063dc2f5/1700407537760154"
+    },
+    {
+      "id": "002",
+      "candidate_id": "C-002",
+      "title": "洋麺屋ピエトロ 冷凍パスタ 6食セット",
+      "date": "2026-12-21",
+      "url": "https://room.rakuten.co.jp/room_90063dc2f5/1700407592344603"
+    },
+    {
+      "id": "003",
+      "candidate_id": "C-003",
+      "title": "アイリスオーヤマ パックご飯 180g×40食",
+      "date": "2026-12-21",
+      "url": "https://room.rakuten.co.jp/room_90063dc2f5/1700407652682321"
+    },
+    {
+      "id": "004",
+      "candidate_id": "C-005",
+      "title": "山崎実業 tower 冷蔵庫中収納ケース 仕切り付",
+      "date": "2026-12-21",
+      "url": "https://room.rakuten.co.jp/room_90063dc2f5/1700407652771231"
+    }
+  ],
+  "project": {
+    "cadence": "常時サイクル（2時間ごと：マネージャー係／リサーチ係／ライター係／経理係＋社長承認）",
+    "genre": "一人暮らし・時短ごはん",
+    "name": "楽天アフィ運用デスク",
+    "room_name": "時短ひとりごはん帖",
+    "room_url": "https://room.rakuten.co.jp/room_90063dc2f5/items"
   },
-  {
-   "collection": "平日パスタの型",
-   "date": "2026-12-21",
-   "id": "002",
-   "per_serving": 842,
-   "price": 5052,
-   "product": "洋麺屋ピエトロ 冷凍パスタ 6食セット",
-   "shop": "ピエトロ公式 楽天市場店",
-   "status": "公開済み",
-   "url": "https://room.rakuten.co.jp/room_90063dc2f5/1700407592344603",
-   "note": "本人のGO承認済み（Issue #2/#3）。価格5,052円・送料無料を投稿前に再確認"
-  }
- ],
- "project": {
-  "cadence": "常時サイクル（2時間ごと：マネージャー係／リサーチ係／ライター係／経理係＋社長承認）",
-  "genre": "一人暮らし・時短ごはん",
-  "name": "楽天アフィ運用デスク",
-  "room_name": "時短ひとりごはん帖",
-  "room_url": "https://room.rakuten.co.jp/room_90063dc2f5/items"
- },
- "rules": [
-  "Museが提案、あなたが決める",
-  "広告表記（PR）を省略しない",
-  "使っていない商品を体験談にしない（「まだ食べていない」式の断り文も入れない）",
-  "価格は楽天ページで実確認し、確認日をつける"
- ],
- "stages": [
-  {
-   "key": "lead",
-   "label": "LEAD 司令塔",
-   "note": "初回ブリーフ済み",
-   "status": "done"
+  "rules": [
+    "Museが提案、あなたが決める",
+    "広告表記（PR）を省略しない",
+    "使っていない商品を体験談にしない（「まだ食べていない」式の断り文も入れない）",
+    "価格は楽天ページで実確認し、確認日をつける"
+  ],
+  "stages": [
+    {
+      "key": "lead",
+      "label": "LEAD 司令塔",
+      "note": "初回ブリーフ済み",
+      "status": "done"
+    },
+    {
+      "key": "research",
+      "label": "RESEARCH 調査",
+      "note": "本日調査20件（累計24／30件・残り6件）。今サイクル新規3件は二次源止まりの項目があり全件保留",
+      "status": "done"
+    },
+    {
+      "key": "select",
+      "label": "SELECT 商品選定",
+      "note": "新規3件は保留（D-015〜D-017）。在庫のP-005を候補化（D-018）",
+      "status": "done"
+    },
+    {
+      "key": "write",
+      "label": "WRITE 投稿制作",
+      "note": "C-002 投稿済み／C-003 承認待ち（91点）／C-004 承認待ち（91点）／C-005 新規承認待ち（85点）",
+      "status": "done"
+    },
+    {
+      "key": "review",
+      "label": "REVIEW 品質確認",
+      "note": "C-005は矛盾チェック通過。価格再確認は楽天ページ直接取得ができず、P-002/P-003/P-004は間接情報で基準価格と一致、P-001は未確認（変動なしと断定しない）",
+      "status": "done"
+    },
+    {
+      "key": "publish",
+      "label": "公開",
+      "note": "C-001・C-002 ROOM投稿済み。C-003・C-004・C-005は社長GO待ち",
+      "status": "waiting"
+    },
+    {
+      "key": "analyze",
+      "label": "成果分析",
+      "note": "クリック・成果報酬は未取得（取得記録なし）。週次レビュー待ち",
+      "status": "waiting"
+    }
+  ],
+  "updated_at": "2026-12-21T12:34:00+09:00",
+  "version": 2,
+  "state": "awaiting",
+  "state_note": "候補 C-003（アイリスオーヤマ パックご飯40食）と C-004（mitas ゆで卵メーカー）と C-005（tower 冷蔵庫中収納ケース）が承認待ち",
+  "next_run": "2026-12-21T13:17:41+09:00",
+  "today": {
+    "processed": 24,
+    "completed": 24,
+    "errors": 0,
+    "waiting": 3,
+    "researched": 20,
+    "candidates": 4,
+    "posts": 1,
+    "research_cumulative": 24,
+    "research_target": 30,
+    "research_remaining": 6
   },
-  {
-   "key": "research",
-   "label": "RESEARCH 調査",
-   "note": "本日調査20件（累計24／30件・残り6件）。今サイクル新規3件は二次源止まりの項目があり全件保留",
-   "status": "done"
-  },
-  {
-   "key": "select",
-   "label": "SELECT 商品選定",
-   "note": "新規3件は保留（D-015〜D-017）。在庫のP-005を候補化（D-018）",
-   "status": "done"
-  },
-  {
-   "key": "write",
-   "label": "WRITE 投稿制作",
-   "note": "C-002 投稿済み／C-003 承認待ち（91点）／C-004 承認待ち（91点）／C-005 新規承認待ち（85点）",
-   "status": "done"
-  },
-  {
-   "key": "review",
-   "label": "REVIEW 品質確認",
-   "note": "C-005は矛盾チェック通過。価格再確認は楽天ページ直接取得ができず、P-002/P-003/P-004は間接情報で基準価格と一致、P-001は未確認（変動なしと断定しない）",
-   "status": "done"
-  },
-  {
-   "key": "publish",
-   "label": "公開",
-   "note": "C-001・C-002 ROOM投稿済み。C-003・C-004・C-005は社長GO待ち",
-   "status": "waiting"
-  },
-  {
-   "key": "analyze",
-   "label": "成果分析",
-   "note": "クリック・成果報酬は未取得（取得記録なし）。週次レビュー待ち",
-   "status": "waiting"
-  }
- ],
- "updated_at": "2026-12-21T11:19:00+09:00",
- "version": 2,
- "state": "awaiting",
- "state_note": "候補 C-003（アイリスオーヤマ パックご飯40食）と C-004（mitas ゆで卵メーカー）と C-005（tower 冷蔵庫中収納ケース）が承認待ち",
- "next_run": "2026-12-21T13:17:41+09:00",
- "today": {
-  "processed": 24,
-  "completed": 24,
-  "errors": 0,
-  "waiting": 3,
-  "researched": 20,
-  "candidates": 4,
-  "posts": 1,
-  "research_cumulative": 24,
-  "research_target": 30,
-  "research_remaining": 6
- },
- "current_task": "T-20261221-07"
+  "current_task": "T-20261221-07"
 }
