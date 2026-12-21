@@ -276,7 +276,7 @@ const AGENTS = [
 ];
 const STAGE_AGENT = {research:'researcher', select:'researcher', write:'writer', review:'writer', lead:'manager'};
 const STATES = {idle:['正常待機',''], running:['実行中','running'], awaiting:['承認待ち','awaiting'], error:['エラー','error'], unreachable:['接続確認不能','unreachable']};
-let goals = {monthly_post_goal:20, monthly_reward_goal_jpy:10000, research_goal:50, start_date:'2026-12-20'};
+let goals = {monthly_post_goal:20, monthly_reward_goal_jpy:10000, research_goal:100, start_date:'2026-12-20'};
 try{ const g = JSON.parse(localStorage.getItem('desk3-goals')||'null'); if(g) goals = Object.assign(goals, g); }catch(e){}
 let anim = localStorage.getItem('desk3-anim') !== 'off';
 function applyAnim(){ document.body.classList.toggle('anim', anim); $('#animBtn').textContent = 'アニメーション：' + (anim?'ON':'OFF'); }

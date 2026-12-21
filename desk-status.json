@@ -60,7 +60,7 @@
   {
    "key": "research",
    "label": "RESEARCH 調査",
-   "note": "本日調査6件（累計48／50件・残り2件、カルテ実数35件）。今サイクル新規2件：美食点心ぎょうざ館冷凍餃子96個／tower密閉米びつ5kg、＋エビス再調査1件",
+   "note": "本日調査6件（累計48／100件・残り52件、カルテ実数35件）。今サイクル新規2件：美食点心ぎょうざ館冷凍餃子96個／tower密閉米びつ5kg、＋エビス再調査1件",
    "status": "done"
   },
   {
@@ -97,7 +97,7 @@
  "updated_at": "2026-12-22T03:19:00+09:00",
  "version": 2,
  "state": "idle",
- "state_note": "候補 C-001〜C-005 は全件投稿済み。承認待ちなし。調査累計48／50件（残り2件）",
+ "state_note": "候補 C-001〜C-005 は全件投稿済み。承認待ちなし。調査累計48／100件（残り52件）",
  "next_run": "2026-12-22T05:17:41+09:00",
  "today": {
   "processed": 3,
@@ -108,8 +108,8 @@
   "candidates": 0,
   "posts": 0,
   "research_cumulative": 48,
-  "research_target": 50,
-  "research_remaining": 2
+  "research_target": 100,
+  "research_remaining": 52
  },
  "current_task": "T-20261222-02"
 }
