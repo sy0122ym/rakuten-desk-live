@@ -1,389 +1,443 @@
 {
-  "entries": [
-    {
-      "ts": "2026-12-20T20:28:00+09:00",
-      "task_id": "T-20261220-01",
-      "product_id": null,
-      "type": "lead",
-      "text": "LEADブリーフ作成（ジャンル：一人暮らし・時短ごはん、読者像と比較軸を定義）",
-      "source": "brief-001-lead-research.md",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-20T20:33:00+09:00",
-      "task_id": "T-20261220-01",
-      "product_id": null,
-      "type": "setup",
-      "text": "楽天ROOM「時短ひとりごはん帖」を開設（専用アカウント）",
-      "source": "room.rakuten.co.jp",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-20T20:47:00+09:00",
-      "task_id": "T-20261220-01",
-      "product_id": "P-001",
-      "type": "select",
-      "text": "SELECT #001：あえるだけパスタソース4商品を1食あたり価格（送料込み）で比較",
-      "source": "楽天市場 商品ページ（2026-12-20確認）",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-20T20:55:00+09:00",
-      "task_id": "T-20261220-01",
-      "product_id": "P-001",
-      "type": "review",
-      "text": "味構成の記載ミスを再確認で発見し訂正（たらこ等→カルボナーラ／アラビアータ／きのこバター醤油）",
-      "source": "楽天市場 商品ページ再確認",
-      "result": "fixed"
-    },
-    {
-      "ts": "2026-12-20T21:00:00+09:00",
-      "task_id": "T-20261220-01",
-      "product_id": "P-001",
-      "type": "publish",
-      "text": "候補 C-001 をROOMへ投稿（本人の承認・指示あり）",
-      "source": "https://room.rakuten.co.jp/room_90063dc2f5/1700407537760154",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-20T21:10:00+09:00",
-      "task_id": "T-20261220-02",
-      "product_id": null,
-      "type": "system",
-      "text": "常時サイクル（3時間ごと）とGOサイン監視（Issue検知）を稼働開始",
-      "source": "cron: rakuten-desk-daily-cycle / hook: rakuten-desk-approval-watch",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-20T21:13:00+09:00",
-      "task_id": "T-20261220-02",
-      "product_id": "P-001",
-      "type": "feedback",
-      "text": "フィードバック F-001 受付：投稿文の断り文を廃止しルール化",
-      "source": "本人の指摘（チャット）",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-20T21:25:00+09:00",
-      "task_id": "T-20261220-03",
-      "product_id": "P-001",
-      "type": "publish",
-      "text": "公開済み投稿の文面修正を試みたが、楽天ROOMの混雑画面でページに到達できず未実施",
-      "source": "room.rakuten.co.jp",
-      "result": "error"
-    },
-    {
-      "ts": "2026-12-21T00:07:00+09:00",
-      "task_id": "T-20261221-01",
-      "product_id": null,
-      "type": "research",
-      "text": "RESEARCH：企画候補2「鍋なしでパスタが茹でられるレンジ容器」を調査。楽天市場でエビス絶品レンジでパスタ／スケーターMWPSM1／Rozallyパスタ容器の価格・送料・レビュー内容を実確認",
-      "source": "楽天市場 商品ページ3件（2026-12-21確認）",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T00:19:00+09:00",
-      "task_id": "T-20261221-01",
-      "product_id": null,
-      "type": "select",
-      "text": "SELECT：3商品とも送料表示に商品個別表示とショップ案内の食い違いがあり、ガイドライン／サイクル手順により選定せず保留。Rozallyは寸法表記の単位不整合もあり仕様未確認",
-      "source": "楽天市場 商品ページ（2026-12-21確認）",
-      "result": "held"
-    },
-    {
-      "ts": "2026-12-21T00:19:00+09:00",
-      "task_id": "T-20261221-01",
-      "product_id": null,
-      "type": "review",
-      "text": "REVIEW：新規承認待ち候補は作成しない（保留のためWRITEへ進まない）。既存の公開済み投稿C-001の断り文削除は未実施のまま継続",
-      "source": "candidates.json / decisions.json D-003",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T01:36:00+09:00",
-      "task_id": "T-20261220-03",
-      "product_id": "P-001",
-      "type": "post_edit",
-      "text": "公開済み投稿の末尾の断り文「※まだ食べていないので、味の感想ではなく商品情報ベースの紹介です。」を削除し、公開ページで削除済みを確認",
-      "source": "https://room.rakuten.co.jp/room_90063dc2f5/1700407537760154",
-      "result": "success"
-    },
-    {
-      "ts": "2026-12-21T03:06:00+09:00",
-      "task_id": "T-20261221-02",
-      "product_id": null,
-      "type": "research",
-      "text": "RESEARCH：冷凍パスタ3商品と常温カップスープ2商品を楽天市場で実確認。価格・送料・レビュー本文（各15件以上、ピエトロは575件の内訳＋本文30件前後）を比較",
-      "source": "楽天市場 商品ページ5件（2026-12-21確認）",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T03:13:00+09:00",
-      "task_id": "T-20261221-02",
-      "product_id": "P-002",
-      "type": "select",
-      "text": "SELECT：ピエトロ冷凍パスタ6食を選定。送料条件が一致し食い違いなし。他4商品は送料表示の食い違い等で保留／次点",
-      "source": "楽天市場 商品ページ・ショップ案内（2026-12-21確認）",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T03:20:00+09:00",
-      "task_id": "T-20261221-02",
-      "product_id": "P-002",
-      "type": "write",
-      "text": "WRITE：select-002-pietro-frozen-pasta.md を作成し、候補 C-002 を承認待ちで追加。品質スコア89点",
-      "source": "select-002-pietro-frozen-pasta.md",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T03:20:00+09:00",
-      "task_id": "T-20261221-02",
-      "product_id": "P-002",
-      "type": "review",
-      "text": "REVIEW：カルテと投稿文の矛盾チェック通過（価格5,052円・1食842円・11種・レンジ約5分が一致）。実体験の偽装なし、断り文なし、PR表記と確認日あり",
-      "source": "room-guideline.md 5章・6章",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T04:34:00+09:00",
-      "task_id": "T-20261221-03",
-      "product_id": "P-002",
-      "type": "post",
-      "text": "候補 C-002（洋麺屋ピエトロ 冷凍パスタ 6食セット）をROOMへ投稿（本人のGO承認済み・Issue #2/#3）。投稿前に価格5,052円・送料無料を再確認、コレクション「平日パスタの型」に追加",
-      "source": "https://room.rakuten.co.jp/room_90063dc2f5/1700407592344603",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T05:20:00+09:00",
-      "task_id": "T-20261221-04",
-      "product_id": null,
-      "type": "research",
-      "text": "RESEARCH：ジャンル順に新規3件を楽天市場で実確認（mitas ゆで卵メーカー／アイリスオーヤマ パックご飯40食／tower 冷蔵庫中収納ケース）。価格・送料・レビュー本文（各30件前後〜）を確認。あわせて投稿済みP-001・P-002の価格・送料を再確認し変動なし",
-      "source": "楽天市場 商品ページ・検索・レビューページ（2026-12-21確認）",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T05:21:00+09:00",
-      "task_id": "T-20261221-04",
-      "product_id": null,
-      "type": "review_analysis",
-      "text": "REVIEW_ANALYSIS：新規3件とも高評価・低評価の傾向を分けて分析。3件とも送料表示の食い違いは検出されなかったが、ショップ一般案内との照合は一部未確認としてカルテに明記",
-      "source": "research-log.md 2026-12-21 T-20261221-04分",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T05:21:00+09:00",
-      "task_id": "T-20261221-04",
-      "product_id": null,
-      "type": "select",
-      "text": "SELECT：新規3件すべてを選定（D-005 ゆで卵メーカー／D-006 パックご飯／D-007 tower収納ケース・次点寄り）。候補化は確信度が最も高いパックご飯を優先",
-      "source": "decisions.json D-005〜D-007",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T05:21:00+09:00",
-      "task_id": "T-20261221-04",
-      "product_id": "P-004",
-      "type": "write",
-      "text": "WRITE：select-003-iris-pack-rice.md を作成し、候補 C-003 を承認待ちで追加。品質スコア91点",
-      "source": "select-003-iris-pack-rice.md",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T05:21:00+09:00",
-      "task_id": "T-20261221-04",
-      "product_id": "P-004",
-      "type": "review",
-      "text": "REVIEW：カルテと投稿文の矛盾チェック通過（価格4,440円・1食111円・180g×40食・★4.61／1,700件が一致）。実体験の偽装なし、断り文なし、PR表記と確認日あり、デメリット記載あり",
-      "source": "room-guideline.md 5章・6章・8章",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T05:21:00+09:00",
-      "task_id": "T-20261221-04",
-      "product_id": null,
-      "type": "accounting",
-      "text": "ACCOUNTING：本日調査11件・候補2件・投稿1件。調査累計15件／30件目標・残り15件。クリック数・成果報酬は未取得（取得記録なし）",
-      "source": "activity-log.json／research-log.md／candidates.json／desk-status.json 集計（経理係）",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T07:20:00+09:00",
-      "task_id": "T-20261221-05",
-      "product_id": null,
-      "type": "research",
-      "text": "RESEARCH：ジャンル順に新規3件を調査（ぶんぶんチョッパー スーパー5／大阪王将 よくばり餃子セット／マーナ 極 冷凍ごはん容器5個セット）。3件とも楽天市場の直接URL・価格表示が取得範囲に入らず、二次源値（確認日つき）で記録し未確認項目を明記。あわせて投稿済み・承認待ちの価格再確認を実施",
-      "source": "楽天市場 商品ページ／ショップ公式ページ／二次源（2026-12-21確認）",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T07:21:00+09:00",
-      "task_id": "T-20261221-05",
-      "product_id": null,
-      "type": "review_analysis",
-      "text": "REVIEW_ANALYSIS：価格再確認の結果、C-003パックご飯は価格・仕様とも変動なし（タイトル表示『1パック111円』が継続）。P-002ピエトロは送料無料表示とレビュー575件・★4.81が前回と同一だが価格表示は未確認。P-001キユーピーは仕様不変を確認したが価格・送料表示は未確認のため『変動なし』とは断定しない",
-      "source": "楽天市場 商品ページ（2026-12-21確認）",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T07:21:00+09:00",
-      "task_id": "T-20261221-05",
-      "product_id": null,
-      "type": "select",
-      "text": "SELECT：マーナ極冷凍ごはん容器を選定し在庫保持（D-010）。ぶんぶんチョッパーは送料の二次源間食い違いで保留（D-008）、大阪王将餃子はレビュー本文未集計で保留（D-009）。新規3件はいずれも直接URL未確認のため今サイクルの候補化はなし",
-      "source": "decisions.json D-008〜D-010",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T07:22:00+09:00",
-      "task_id": "T-20261221-05",
-      "product_id": "P-004",
-      "type": "write",
-      "text": "WRITE：候補化しない回のため、承認待ち候補 C-003 の別訴求バリエーション案（朝ごはん・夜食の即席ごはん軸）を作成。品質スコア92点。variation-001-c003-pack-rice.md に保存",
-      "source": "variation-001-c003-pack-rice.md",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T07:22:00+09:00",
-      "task_id": "T-20261221-05",
-      "product_id": "P-004",
-      "type": "review",
-      "text": "REVIEW：バリエーション案は確認済み事実の範囲内のみ使用、実体験の偽装なし・断り文なし・PR表記あり・デメリット記載あり（正確性24／口コミ具体性19／魅力18／読みやすさ14／訴求13／表現適切性4＝92点）",
-      "source": "room-guideline.md 3章・6章・8章",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T07:22:00+09:00",
-      "task_id": "T-20261221-05",
-      "product_id": null,
-      "type": "accounting",
-      "text": "ACCOUNTING：本日調査14件・候補2件・投稿1件。調査累計18件／30件目標・残り12件。クリック数・成果報酬は未取得（取得記録なし）",
-      "source": "activity-log.json／research-log.md／candidates.json／desk-status.json 集計（経理係）",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T09:21:00+09:00",
-      "task_id": "T-20261221-06",
-      "product_id": null,
-      "type": "research",
-      "text": "RESEARCH：ジャンル順に新規3件を調査（解凍プレートまな板／松屋牛めしの具30食／tower戸棚下収納ラックL）。3件ともレビュー・価格・URLのいずれかが未確認で保留案。あわせて投稿済み・承認待ちの価格再確認を実施したが楽天取得で価格表示が欠落し変動有無は未確認",
-      "source": "楽天市場 商品ページ（2026-12-21確認）",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T09:21:00+09:00",
-      "task_id": "T-20261221-06",
-      "product_id": null,
-      "type": "review_analysis",
-      "text": "REVIEW_ANALYSIS：価格再確認の結果、P-001は価格・送料とも未確認、P-002は送料無料表記継続・レビュー575件★4.81を確認したが価格は未確認、P-004/C-003はタイトル『1パック111円』が従前と整合するが総額・送料は未確認。いずれも変動なしと断定しない",
-      "source": "楽天市場 商品ページ（2026-12-21確認）",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T09:21:00+09:00",
-      "task_id": "T-20261221-06",
-      "product_id": null,
-      "type": "select",
-      "text": "SELECT：新規3件すべて保留（D-011解凍プレート／D-012松屋／D-013 tower戸棚下）。選定済み在庫のP-003を候補化する判断を記録（D-014）",
-      "source": "decisions.json D-011〜D-014",
-      "result": "held"
-    },
-    {
-      "ts": "2026-12-21T09:21:00+09:00",
-      "task_id": "T-20261221-06",
-      "product_id": "P-003",
-      "type": "write",
-      "text": "WRITE：select-004-mitas-egg.md を作成し、候補 C-004 を承認待ちで追加。品質スコア91点",
-      "source": "select-004-mitas-egg.md",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T09:21:00+09:00",
-      "task_id": "T-20261221-06",
-      "product_id": "P-003",
-      "type": "review",
-      "text": "REVIEW：カルテと投稿文の矛盾チェック通過（価格1,240円〜・送料無料・6,586件★4.29が一致）。実体験の偽装なし、断り文なし、PR表記と確認日あり、デメリット記載あり",
-      "source": "room-guideline.md 5章・6章・8章",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T09:21:00+09:00",
-      "task_id": "T-20261221-06",
-      "product_id": null,
-      "type": "accounting",
-      "text": "ACCOUNTING：本日調査17件・候補3件・投稿1件。調査累計21件／30件目標・残り9件。クリック数・成果報酬は未取得（取得記録なし）",
-      "source": "activity-log.json／products.json／candidates.json 集計（経理係）",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T11:19:00+09:00",
-      "task_id": "T-20261221-07",
-      "product_id": null,
-      "type": "research",
-      "text": "RESEARCH：ジャンル順に新規3件を調査（Recopoレンジ鍋3点セット／大阪王将直火炒めチャーハン10袋／VAKUEN真空保存容器MINI）。3件とも楽天商品ページの直接取得ができず日付明記の二次源で記録し未確認項目を明記。あわせて投稿済み・承認待ちの価格再確認を実施",
-      "source": "二次源（note／いちらんデータベース等、確認日明記、2026-12-21調査）",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T11:19:00+09:00",
-      "task_id": "T-20261221-07",
-      "product_id": null,
-      "type": "review_analysis",
-      "text": "REVIEW_ANALYSIS：価格再確認の結果、確定した価格変動はなし。P-002／P-004／P-003は直近の間接情報が基準価格と一致（変動なしの見込み）、P-001は照合材料がなく未確認。いずれも楽天ページ直接取得ではないため断定はしない",
-      "source": "価格比較サイト／解説記事等の間接情報（2026-12-21確認）",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T11:19:00+09:00",
-      "task_id": "T-20261221-07",
-      "product_id": null,
-      "type": "select",
-      "text": "SELECT：新規3件すべて保留（D-015 Recopo＝レビュー傾向・正式URL未確認／D-016 大阪王将チャーハン＝価格の揺れ・レビュー傾向未確認／D-017 VAKUEN＝ポンプ別売りでセット価格未確認）。選定済み在庫のP-005を候補化する判断を記録（D-018）",
-      "source": "decisions.json D-015〜D-018",
-      "result": "held"
-    },
-    {
-      "ts": "2026-12-21T11:19:00+09:00",
-      "task_id": "T-20261221-07",
-      "product_id": "P-005",
-      "type": "write",
-      "text": "WRITE：select-005-tower-fridge-case.md を作成し、候補 C-005 を承認待ちで追加。品質スコア85点",
-      "source": "select-005-tower-fridge-case.md",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T11:19:00+09:00",
-      "task_id": "T-20261221-07",
-      "product_id": "P-005",
-      "type": "review",
-      "text": "REVIEW：カルテと投稿文の矛盾チェック通過（価格1,650円・送料無料・215件★4.72が一致）。実体験の偽装なし、断り文なし、PR表記と確認日あり、デメリット記載あり。口コミの鍵括弧引用風表記は原文引用と誤認されないよう傾向の言い換えに修正",
-      "source": "room-guideline.md 5章・6章・8章",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-12-21T11:19:00+09:00",
-      "task_id": "T-20261221-07",
-      "product_id": null,
-      "type": "accounting",
-      "text": "ACCOUNTING：本日調査20件・候補4件・投稿1件。調査累計24件／30件目標・残り6件。クリック数・成果報酬は未取得（取得記録なし）",
-      "source": "activity-log.json／products.json／candidates.json 集計（経理係）",
-      "result": "ok"
-    },
-    {
-      "at": "2026-12-21T12:34:00+09:00",
-      "task_id": "T-20261221-08",
-      "type": "post",
-      "title": "C-003 パックご飯をROOMに投稿（短縮版・本人確認済み）",
-      "detail": "価格4,440円・送料無料を再確認し投稿。投稿文はROOM上限500文字に合わせた短縮版（482文字）。",
-      "result": "success"
-    },
-    {
-      "at": "2026-12-21T12:34:00+09:00",
-      "task_id": "T-20261221-08",
-      "type": "post",
-      "title": "C-005 tower冷蔵庫収納ケースをROOMに投稿（短縮版・本人確認済み）",
-      "detail": "価格1,650円・送料無料を再確認し投稿。短縮版（495文字）。",
-      "result": "success"
-    }
-  ]
+ "entries": [
+  {
+   "ts": "2026-12-20T20:28:00+09:00",
+   "task_id": "T-20261220-01",
+   "product_id": null,
+   "type": "lead",
+   "text": "LEADブリーフ作成（ジャンル：一人暮らし・時短ごはん、読者像と比較軸を定義）",
+   "source": "brief-001-lead-research.md",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-20T20:33:00+09:00",
+   "task_id": "T-20261220-01",
+   "product_id": null,
+   "type": "setup",
+   "text": "楽天ROOM「時短ひとりごはん帖」を開設（専用アカウント）",
+   "source": "room.rakuten.co.jp",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-20T20:47:00+09:00",
+   "task_id": "T-20261220-01",
+   "product_id": "P-001",
+   "type": "select",
+   "text": "SELECT #001：あえるだけパスタソース4商品を1食あたり価格（送料込み）で比較",
+   "source": "楽天市場 商品ページ（2026-12-20確認）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-20T20:55:00+09:00",
+   "task_id": "T-20261220-01",
+   "product_id": "P-001",
+   "type": "review",
+   "text": "味構成の記載ミスを再確認で発見し訂正（たらこ等→カルボナーラ／アラビアータ／きのこバター醤油）",
+   "source": "楽天市場 商品ページ再確認",
+   "result": "fixed"
+  },
+  {
+   "ts": "2026-12-20T21:00:00+09:00",
+   "task_id": "T-20261220-01",
+   "product_id": "P-001",
+   "type": "publish",
+   "text": "候補 C-001 をROOMへ投稿（本人の承認・指示あり）",
+   "source": "https://room.rakuten.co.jp/room_90063dc2f5/1700407537760154",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-20T21:10:00+09:00",
+   "task_id": "T-20261220-02",
+   "product_id": null,
+   "type": "system",
+   "text": "常時サイクル（3時間ごと）とGOサイン監視（Issue検知）を稼働開始",
+   "source": "cron: rakuten-desk-daily-cycle / hook: rakuten-desk-approval-watch",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-20T21:13:00+09:00",
+   "task_id": "T-20261220-02",
+   "product_id": "P-001",
+   "type": "feedback",
+   "text": "フィードバック F-001 受付：投稿文の断り文を廃止しルール化",
+   "source": "本人の指摘（チャット）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-20T21:25:00+09:00",
+   "task_id": "T-20261220-03",
+   "product_id": "P-001",
+   "type": "publish",
+   "text": "公開済み投稿の文面修正を試みたが、楽天ROOMの混雑画面でページに到達できず未実施",
+   "source": "room.rakuten.co.jp",
+   "result": "error"
+  },
+  {
+   "ts": "2026-12-21T00:07:00+09:00",
+   "task_id": "T-20261221-01",
+   "product_id": null,
+   "type": "research",
+   "text": "RESEARCH：企画候補2「鍋なしでパスタが茹でられるレンジ容器」を調査。楽天市場でエビス絶品レンジでパスタ／スケーターMWPSM1／Rozallyパスタ容器の価格・送料・レビュー内容を実確認",
+   "source": "楽天市場 商品ページ3件（2026-12-21確認）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T00:19:00+09:00",
+   "task_id": "T-20261221-01",
+   "product_id": null,
+   "type": "select",
+   "text": "SELECT：3商品とも送料表示に商品個別表示とショップ案内の食い違いがあり、ガイドライン／サイクル手順により選定せず保留。Rozallyは寸法表記の単位不整合もあり仕様未確認",
+   "source": "楽天市場 商品ページ（2026-12-21確認）",
+   "result": "held"
+  },
+  {
+   "ts": "2026-12-21T00:19:00+09:00",
+   "task_id": "T-20261221-01",
+   "product_id": null,
+   "type": "review",
+   "text": "REVIEW：新規承認待ち候補は作成しない（保留のためWRITEへ進まない）。既存の公開済み投稿C-001の断り文削除は未実施のまま継続",
+   "source": "candidates.json / decisions.json D-003",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T01:36:00+09:00",
+   "task_id": "T-20261220-03",
+   "product_id": "P-001",
+   "type": "post_edit",
+   "text": "公開済み投稿の末尾の断り文「※まだ食べていないので、味の感想ではなく商品情報ベースの紹介です。」を削除し、公開ページで削除済みを確認",
+   "source": "https://room.rakuten.co.jp/room_90063dc2f5/1700407537760154",
+   "result": "success"
+  },
+  {
+   "ts": "2026-12-21T03:06:00+09:00",
+   "task_id": "T-20261221-02",
+   "product_id": null,
+   "type": "research",
+   "text": "RESEARCH：冷凍パスタ3商品と常温カップスープ2商品を楽天市場で実確認。価格・送料・レビュー本文（各15件以上、ピエトロは575件の内訳＋本文30件前後）を比較",
+   "source": "楽天市場 商品ページ5件（2026-12-21確認）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T03:13:00+09:00",
+   "task_id": "T-20261221-02",
+   "product_id": "P-002",
+   "type": "select",
+   "text": "SELECT：ピエトロ冷凍パスタ6食を選定。送料条件が一致し食い違いなし。他4商品は送料表示の食い違い等で保留／次点",
+   "source": "楽天市場 商品ページ・ショップ案内（2026-12-21確認）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T03:20:00+09:00",
+   "task_id": "T-20261221-02",
+   "product_id": "P-002",
+   "type": "write",
+   "text": "WRITE：select-002-pietro-frozen-pasta.md を作成し、候補 C-002 を承認待ちで追加。品質スコア89点",
+   "source": "select-002-pietro-frozen-pasta.md",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T03:20:00+09:00",
+   "task_id": "T-20261221-02",
+   "product_id": "P-002",
+   "type": "review",
+   "text": "REVIEW：カルテと投稿文の矛盾チェック通過（価格5,052円・1食842円・11種・レンジ約5分が一致）。実体験の偽装なし、断り文なし、PR表記と確認日あり",
+   "source": "room-guideline.md 5章・6章",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T04:34:00+09:00",
+   "task_id": "T-20261221-03",
+   "product_id": "P-002",
+   "type": "post",
+   "text": "候補 C-002（洋麺屋ピエトロ 冷凍パスタ 6食セット）をROOMへ投稿（本人のGO承認済み・Issue #2/#3）。投稿前に価格5,052円・送料無料を再確認、コレクション「平日パスタの型」に追加",
+   "source": "https://room.rakuten.co.jp/room_90063dc2f5/1700407592344603",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T05:20:00+09:00",
+   "task_id": "T-20261221-04",
+   "product_id": null,
+   "type": "research",
+   "text": "RESEARCH：ジャンル順に新規3件を楽天市場で実確認（mitas ゆで卵メーカー／アイリスオーヤマ パックご飯40食／tower 冷蔵庫中収納ケース）。価格・送料・レビュー本文（各30件前後〜）を確認。あわせて投稿済みP-001・P-002の価格・送料を再確認し変動なし",
+   "source": "楽天市場 商品ページ・検索・レビューページ（2026-12-21確認）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T05:21:00+09:00",
+   "task_id": "T-20261221-04",
+   "product_id": null,
+   "type": "review_analysis",
+   "text": "REVIEW_ANALYSIS：新規3件とも高評価・低評価の傾向を分けて分析。3件とも送料表示の食い違いは検出されなかったが、ショップ一般案内との照合は一部未確認としてカルテに明記",
+   "source": "research-log.md 2026-12-21 T-20261221-04分",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T05:21:00+09:00",
+   "task_id": "T-20261221-04",
+   "product_id": null,
+   "type": "select",
+   "text": "SELECT：新規3件すべてを選定（D-005 ゆで卵メーカー／D-006 パックご飯／D-007 tower収納ケース・次点寄り）。候補化は確信度が最も高いパックご飯を優先",
+   "source": "decisions.json D-005〜D-007",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T05:21:00+09:00",
+   "task_id": "T-20261221-04",
+   "product_id": "P-004",
+   "type": "write",
+   "text": "WRITE：select-003-iris-pack-rice.md を作成し、候補 C-003 を承認待ちで追加。品質スコア91点",
+   "source": "select-003-iris-pack-rice.md",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T05:21:00+09:00",
+   "task_id": "T-20261221-04",
+   "product_id": "P-004",
+   "type": "review",
+   "text": "REVIEW：カルテと投稿文の矛盾チェック通過（価格4,440円・1食111円・180g×40食・★4.61／1,700件が一致）。実体験の偽装なし、断り文なし、PR表記と確認日あり、デメリット記載あり",
+   "source": "room-guideline.md 5章・6章・8章",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T05:21:00+09:00",
+   "task_id": "T-20261221-04",
+   "product_id": null,
+   "type": "accounting",
+   "text": "ACCOUNTING：本日調査11件・候補2件・投稿1件。調査累計15件／30件目標・残り15件。クリック数・成果報酬は未取得（取得記録なし）",
+   "source": "activity-log.json／research-log.md／candidates.json／desk-status.json 集計（経理係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T07:20:00+09:00",
+   "task_id": "T-20261221-05",
+   "product_id": null,
+   "type": "research",
+   "text": "RESEARCH：ジャンル順に新規3件を調査（ぶんぶんチョッパー スーパー5／大阪王将 よくばり餃子セット／マーナ 極 冷凍ごはん容器5個セット）。3件とも楽天市場の直接URL・価格表示が取得範囲に入らず、二次源値（確認日つき）で記録し未確認項目を明記。あわせて投稿済み・承認待ちの価格再確認を実施",
+   "source": "楽天市場 商品ページ／ショップ公式ページ／二次源（2026-12-21確認）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T07:21:00+09:00",
+   "task_id": "T-20261221-05",
+   "product_id": null,
+   "type": "review_analysis",
+   "text": "REVIEW_ANALYSIS：価格再確認の結果、C-003パックご飯は価格・仕様とも変動なし（タイトル表示『1パック111円』が継続）。P-002ピエトロは送料無料表示とレビュー575件・★4.81が前回と同一だが価格表示は未確認。P-001キユーピーは仕様不変を確認したが価格・送料表示は未確認のため『変動なし』とは断定しない",
+   "source": "楽天市場 商品ページ（2026-12-21確認）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T07:21:00+09:00",
+   "task_id": "T-20261221-05",
+   "product_id": null,
+   "type": "select",
+   "text": "SELECT：マーナ極冷凍ごはん容器を選定し在庫保持（D-010）。ぶんぶんチョッパーは送料の二次源間食い違いで保留（D-008）、大阪王将餃子はレビュー本文未集計で保留（D-009）。新規3件はいずれも直接URL未確認のため今サイクルの候補化はなし",
+   "source": "decisions.json D-008〜D-010",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T07:22:00+09:00",
+   "task_id": "T-20261221-05",
+   "product_id": "P-004",
+   "type": "write",
+   "text": "WRITE：候補化しない回のため、承認待ち候補 C-003 の別訴求バリエーション案（朝ごはん・夜食の即席ごはん軸）を作成。品質スコア92点。variation-001-c003-pack-rice.md に保存",
+   "source": "variation-001-c003-pack-rice.md",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T07:22:00+09:00",
+   "task_id": "T-20261221-05",
+   "product_id": "P-004",
+   "type": "review",
+   "text": "REVIEW：バリエーション案は確認済み事実の範囲内のみ使用、実体験の偽装なし・断り文なし・PR表記あり・デメリット記載あり（正確性24／口コミ具体性19／魅力18／読みやすさ14／訴求13／表現適切性4＝92点）",
+   "source": "room-guideline.md 3章・6章・8章",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T07:22:00+09:00",
+   "task_id": "T-20261221-05",
+   "product_id": null,
+   "type": "accounting",
+   "text": "ACCOUNTING：本日調査14件・候補2件・投稿1件。調査累計18件／30件目標・残り12件。クリック数・成果報酬は未取得（取得記録なし）",
+   "source": "activity-log.json／research-log.md／candidates.json／desk-status.json 集計（経理係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T09:21:00+09:00",
+   "task_id": "T-20261221-06",
+   "product_id": null,
+   "type": "research",
+   "text": "RESEARCH：ジャンル順に新規3件を調査（解凍プレートまな板／松屋牛めしの具30食／tower戸棚下収納ラックL）。3件ともレビュー・価格・URLのいずれかが未確認で保留案。あわせて投稿済み・承認待ちの価格再確認を実施したが楽天取得で価格表示が欠落し変動有無は未確認",
+   "source": "楽天市場 商品ページ（2026-12-21確認）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T09:21:00+09:00",
+   "task_id": "T-20261221-06",
+   "product_id": null,
+   "type": "review_analysis",
+   "text": "REVIEW_ANALYSIS：価格再確認の結果、P-001は価格・送料とも未確認、P-002は送料無料表記継続・レビュー575件★4.81を確認したが価格は未確認、P-004/C-003はタイトル『1パック111円』が従前と整合するが総額・送料は未確認。いずれも変動なしと断定しない",
+   "source": "楽天市場 商品ページ（2026-12-21確認）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T09:21:00+09:00",
+   "task_id": "T-20261221-06",
+   "product_id": null,
+   "type": "select",
+   "text": "SELECT：新規3件すべて保留（D-011解凍プレート／D-012松屋／D-013 tower戸棚下）。選定済み在庫のP-003を候補化する判断を記録（D-014）",
+   "source": "decisions.json D-011〜D-014",
+   "result": "held"
+  },
+  {
+   "ts": "2026-12-21T09:21:00+09:00",
+   "task_id": "T-20261221-06",
+   "product_id": "P-003",
+   "type": "write",
+   "text": "WRITE：select-004-mitas-egg.md を作成し、候補 C-004 を承認待ちで追加。品質スコア91点",
+   "source": "select-004-mitas-egg.md",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T09:21:00+09:00",
+   "task_id": "T-20261221-06",
+   "product_id": "P-003",
+   "type": "review",
+   "text": "REVIEW：カルテと投稿文の矛盾チェック通過（価格1,240円〜・送料無料・6,586件★4.29が一致）。実体験の偽装なし、断り文なし、PR表記と確認日あり、デメリット記載あり",
+   "source": "room-guideline.md 5章・6章・8章",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T09:21:00+09:00",
+   "task_id": "T-20261221-06",
+   "product_id": null,
+   "type": "accounting",
+   "text": "ACCOUNTING：本日調査17件・候補3件・投稿1件。調査累計21件／30件目標・残り9件。クリック数・成果報酬は未取得（取得記録なし）",
+   "source": "activity-log.json／products.json／candidates.json 集計（経理係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T11:19:00+09:00",
+   "task_id": "T-20261221-07",
+   "product_id": null,
+   "type": "research",
+   "text": "RESEARCH：ジャンル順に新規3件を調査（Recopoレンジ鍋3点セット／大阪王将直火炒めチャーハン10袋／VAKUEN真空保存容器MINI）。3件とも楽天商品ページの直接取得ができず日付明記の二次源で記録し未確認項目を明記。あわせて投稿済み・承認待ちの価格再確認を実施",
+   "source": "二次源（note／いちらんデータベース等、確認日明記、2026-12-21調査）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T11:19:00+09:00",
+   "task_id": "T-20261221-07",
+   "product_id": null,
+   "type": "review_analysis",
+   "text": "REVIEW_ANALYSIS：価格再確認の結果、確定した価格変動はなし。P-002／P-004／P-003は直近の間接情報が基準価格と一致（変動なしの見込み）、P-001は照合材料がなく未確認。いずれも楽天ページ直接取得ではないため断定はしない",
+   "source": "価格比較サイト／解説記事等の間接情報（2026-12-21確認）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T11:19:00+09:00",
+   "task_id": "T-20261221-07",
+   "product_id": null,
+   "type": "select",
+   "text": "SELECT：新規3件すべて保留（D-015 Recopo＝レビュー傾向・正式URL未確認／D-016 大阪王将チャーハン＝価格の揺れ・レビュー傾向未確認／D-017 VAKUEN＝ポンプ別売りでセット価格未確認）。選定済み在庫のP-005を候補化する判断を記録（D-018）",
+   "source": "decisions.json D-015〜D-018",
+   "result": "held"
+  },
+  {
+   "ts": "2026-12-21T11:19:00+09:00",
+   "task_id": "T-20261221-07",
+   "product_id": "P-005",
+   "type": "write",
+   "text": "WRITE：select-005-tower-fridge-case.md を作成し、候補 C-005 を承認待ちで追加。品質スコア85点",
+   "source": "select-005-tower-fridge-case.md",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T11:19:00+09:00",
+   "task_id": "T-20261221-07",
+   "product_id": "P-005",
+   "type": "review",
+   "text": "REVIEW：カルテと投稿文の矛盾チェック通過（価格1,650円・送料無料・215件★4.72が一致）。実体験の偽装なし、断り文なし、PR表記と確認日あり、デメリット記載あり。口コミの鍵括弧引用風表記は原文引用と誤認されないよう傾向の言い換えに修正",
+   "source": "room-guideline.md 5章・6章・8章",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T11:19:00+09:00",
+   "task_id": "T-20261221-07",
+   "product_id": null,
+   "type": "accounting",
+   "text": "ACCOUNTING：本日調査20件・候補4件・投稿1件。調査累計24件／30件目標・残り6件。クリック数・成果報酬は未取得（取得記録なし）",
+   "source": "activity-log.json／products.json／candidates.json 集計（経理係）",
+   "result": "ok"
+  },
+  {
+   "at": "2026-12-21T12:34:00+09:00",
+   "task_id": "T-20261221-08",
+   "type": "post",
+   "title": "C-003 パックご飯をROOMに投稿（短縮版・本人確認済み）",
+   "detail": "価格4,440円・送料無料を再確認し投稿。投稿文はROOM上限500文字に合わせた短縮版（482文字）。",
+   "result": "success"
+  },
+  {
+   "at": "2026-12-21T12:34:00+09:00",
+   "task_id": "T-20261221-08",
+   "type": "post",
+   "title": "C-005 tower冷蔵庫収納ケースをROOMに投稿（短縮版・本人確認済み）",
+   "detail": "価格1,650円・送料無料を再確認し投稿。短縮版（495文字）。",
+   "result": "success"
+  },
+  {
+   "ts": "2026-12-21T13:20:00+09:00",
+   "task_id": "T-20261221-09",
+   "product_id": null,
+   "type": "research",
+   "text": "RESEARCH：ジャンル順に3件を調査（エビス絶品レンジでパスタ＝調査済みの再調査／リンガーハット長崎皿うどん8食 P-015／tower蓋付き卵ケース P-016）。3件とも楽天ページ直接取得ができず二次源で記録し未確認項目を明記。あわせて投稿済み・承認待ちの価格再確認を実施",
+   "source": "二次源（マイベスト／いちらんデータベース等、2026-12-21調査）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T13:20:00+09:00",
+   "task_id": "T-20261221-09",
+   "product_id": null,
+   "type": "review_analysis",
+   "text": "REVIEW_ANALYSIS：価格再確認で確定した変動はなし。P-002／P-004／P-005は二次源が基準価格と一致、P-001は未確認。C-004／P-003は二次源に1,220円〜表示があり記録1,240円〜とずれる可能性が残るため、投稿前の楽天ページ直接再確認を推奨（変動とは断定しない）",
+   "source": "二次源照合（2026-12-21確認）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T13:20:00+09:00",
+   "task_id": "T-20261221-09",
+   "product_id": null,
+   "type": "select",
+   "text": "SELECT：新規2件は全件保留（D-020リンガーハット＝現在価格未確認・小鍋調理／D-021 tower卵ケース＝楽天単品情報未確認・レビュー1件のみ）。エビスは調査済みのため再調査扱いで保留継続（D-019、新規に数えない）。選定済み在庫P-008も照合未完了のため候補化なし",
+   "source": "decisions.json D-019〜D-021",
+   "result": "held"
+  },
+  {
+   "ts": "2026-12-21T13:20:00+09:00",
+   "task_id": "T-20261221-09",
+   "product_id": "P-008",
+   "type": "write",
+   "text": "WRITE：候補化しない回のため、P-008マーナ冷凍ごはん容器の再調査メモ（recheck-001-p008-marna.md）と、C-004の別訴求バリエーション案2件（variation-002-c004-mitas-egg.md、案Aパスタランチ軸352文字・90点／案B朝食軸325文字・88点）を作成",
+   "source": "recheck-001-p008-marna.md／variation-002-c004-mitas-egg.md",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T13:20:00+09:00",
+   "task_id": "T-20261221-09",
+   "product_id": "P-003",
+   "type": "review",
+   "text": "REVIEW：バリエーション案はいずれも確認済み事実の範囲内、実体験の偽装なし・断り文なし・PR表記あり・デメリット記載あり・500文字以内。価格表記は投稿前の直接再確認が条件",
+   "source": "room-guideline.md 3章・6章・8章・9章",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-21T13:20:00+09:00",
+   "task_id": "T-20261221-09",
+   "product_id": null,
+   "type": "accounting",
+   "text": "ACCOUNTING：本日調査23件（調査ログ方式）・候補4件・投稿3件。調査累計27件／30件目標・残り3件（カルテ実数は16件）。承認待ちはC-004の1件。クリック数・成果報酬は未取得（取得記録なし）。desk-statusの古い today.posts=1／waiting=3／state_note を実態に合わせて修正",
+   "source": "activity-log.json／products.json／candidates.json 集計（経理係）",
+   "result": "ok"
+  }
+ ]
 }
