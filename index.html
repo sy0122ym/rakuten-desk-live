@@ -454,8 +454,8 @@ function renderRank(){
   const shot = products.filter(p=>p.photo_status==='撮影済み').length;
   const postedPhoto = products.filter(p=>p.photo_status==='投稿済み').length;
   const conds = (rk.conditions||[]).map(c=>'<div class="fb"><b>'+esc(c.id)+'</b> '+esc(c.label)+' — <b>'+esc(c.status)+'</b>'+(c.note? '<br><span style="color:var(--mut)">'+esc(c.note)+'</span>':'')+'</div>').join('');
-  el.innerHTML = '<p style="font-size:13px; line-height:1.9;">現在のROOMランク：<b>'+esc(rk.current_rank||'未確認')+'</b>'+(rk.current_rank==='未確認'? '（本人がROOMアプリで確認するまで推測しません）':'')+'</p>'
-    + '<p style="font-size:13px; line-height:1.9;">オリジナル写真の進捗：対象商品（実物あり） <b>'+owned.length+'</b>件 ／ 撮影済み <b>'+shot+'</b>件 ／ 投稿済み <b>'+postedPhoto+'</b>件</p>'
+  el.innerHTML = '<p style="font-size:13px; line-height:1.9;">現在のROOMランク：<b>'+esc(rk.current_rank||'未確認')+'</b>'+(rk.current_rank==='未確認'? '（本人がROOMアプリで確認するまで推測しません）':'')+(rk.current_bonus? ' ／ ランクボーナス：<b>'+esc(rk.current_bonus)+'</b>':'')+'</p>'
+    + '<p style="font-size:13px; line-height:1.9;">オリジナル写真の進捗：対象商品（実物あり） <b>'+owned.length+'</b>件 ／ 撮影済み <b>'+shot+'</b>件 ／ 投稿済み <b>'+postedPhoto+'</b>件'+((rk.original_photo&&rk.original_photo.required_posts!=null)? ' ／ ランク条件の達成 <b>'+(rk.original_photo.achieved_posts||0)+'</b> / '+rk.original_photo.required_posts+'件':'')+'</p>'
     + '<h3 style="font-size:13px; margin:10px 0 6px;">Bランク条件チェックリスト</h3>' + (conds || '<p style="font-size:13px;">条件は未登録です。</p>');
 }
 function renderEvents(){
