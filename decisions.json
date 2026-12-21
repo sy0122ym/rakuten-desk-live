@@ -265,6 +265,105 @@
    "missing_info": "直接URL、現在の価格・在庫、ショップ一般案内の送料条件、型番表記（X110／K745）",
    "needs_human": false,
    "outcome": "選定。在庫として保持し、候補化前に直接URL・価格・送料を照合する"
+  },
+  {
+   "id": "D-011",
+   "task_id": "T-20261221-06",
+   "product_id": "P-009",
+   "candidate_id": null,
+   "content": "解凍プレート まな板 S／M はレビュー確認が取れるまで保留する",
+   "reason": "価格・送料無料表記は楽天ページで確認できたが、ガイドライン2章必須の口コミ傾向（高低）が未確認のため",
+   "references": [
+    "楽天市場 商品ページ https://item.rakuten.co.jp/kashiwa01/ksw-zk0003/ （2026-12-21確認）"
+   ],
+   "reviews_used": "未使用（件数・本文とも未確認）",
+   "conditions": [
+    "レビュー傾向が確認できること"
+   ],
+   "options_considered": [
+    "松屋 牛めしの具30食（D-012で保留）",
+    "tower 戸棚下収納ラックL（D-013で保留）"
+   ],
+   "chosen": "保留（選定なし）",
+   "confidence": "中",
+   "missing_info": "レビュー件数・評価・高低傾向、寸法・厚み・解凍時間目安、ショップ送料条件詳細",
+   "needs_human": false,
+   "outcome": "保留。次回レビュー確認後に再判断"
+  },
+  {
+   "id": "D-012",
+   "task_id": "T-20261221-06",
+   "product_id": "P-010",
+   "candidate_id": null,
+   "content": "松屋 新牛めしの具30食セットは価格確認が取れるまで保留する",
+   "reason": "楽天ページ取得で価格表示がなく、外部情報間で価格が食い違うため1食あたり価格が出せない",
+   "references": [
+    "楽天市場 商品ページ https://item.rakuten.co.jp/matsuyafoods/us30/ （2026-12-21確認）"
+   ],
+   "reviews_used": "未使用（us30本体の本文未確認。別構成セットの数値は流用しない）",
+   "conditions": [
+    "楽天ページで現行価格が確認できること",
+    "レビュー傾向が確認できること"
+   ],
+   "options_considered": [
+    "解凍プレート（D-011で保留）",
+    "tower 戸棚下ラックL（D-013で保留）"
+   ],
+   "chosen": "保留（選定なし）",
+   "confidence": "低〜中",
+   "missing_info": "現行価格、レビュー件数・傾向",
+   "needs_human": false,
+   "outcome": "保留。次回価格表示が取得できる方法で再確認"
+  },
+  {
+   "id": "D-013",
+   "task_id": "T-20261221-06",
+   "product_id": "P-011",
+   "candidate_id": null,
+   "content": "tower 戸棚下収納ラック L は楽天URL・送料確認が取れるまで保留する",
+   "reason": "楽天市場の正確なURL・価格・送料が未確認（他モール値のみ）ため",
+   "references": [
+    "ブログ（楽天市場ページ再確認 2026-12-11）",
+    "JRE MALL／モノタロウ仕様確認"
+   ],
+   "reviews_used": "未使用（本文直接取得できず）",
+   "conditions": [
+    "楽天URL・価格・送料が直接確認できること"
+   ],
+   "options_considered": [
+    "解凍プレート（D-011）",
+    "松屋 牛めしの具（D-012）"
+   ],
+   "chosen": "保留（選定なし）",
+   "confidence": "低",
+   "missing_info": "楽天URL、楽天価格、送料、ショップ名",
+   "needs_human": false,
+   "outcome": "保留。楽天ページ直接確認後に再判断"
+  },
+  {
+   "id": "D-014",
+   "task_id": "T-20261221-06",
+   "product_id": "P-003",
+   "candidate_id": "C-004",
+   "content": "選定済み在庫 P-003 mitas ゆで卵メーカーを候補 C-004 として候補化する",
+   "reason": "承認待ちがC-003の1件のみで3件未満のため在庫から候補化。本人の毎日のゆで卵に直結し、レビュー6,586件・送料無料表示が一致しているため",
+   "references": [
+    "楽天市場 商品ページ／検索／レビュー（2026-12-21確認）",
+    "decisions.json D-005"
+   ],
+   "reviews_used": "本文30件以上。高評価＝手軽さ・固さ調整・リピート、低評価＝時間の試行錯誤・アルミプレート黒変・蓋に水・留め具破損",
+   "conditions": [
+    "送料表示に食い違いがないこと"
+   ],
+   "options_considered": [
+    "P-005 tower収納ケース（次点寄りで在庫保持継続）",
+    "P-008 マーナ冷凍ごはん容器（直接URL未確認で候補化見送り）"
+   ],
+   "chosen": "mitas ゆで卵メーカー ER-BOIL",
+   "confidence": "中",
+   "missing_info": "寸法・素材・重量・対応ワット数、ショップ一般案内の送料条件",
+   "needs_human": true,
+   "outcome": "承認待ち候補 C-004 を作成（品質91点）"
   }
  ]
 }

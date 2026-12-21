@@ -1,6 +1,7 @@
 {
  "pending_candidate": [
-  "C-003"
+  "C-003",
+  "C-004"
  ],
  "posts": [
   {
@@ -51,31 +52,31 @@
   {
    "key": "research",
    "label": "RESEARCH 調査",
-   "note": "本日調査14件（レンジ容器3＋冷凍パスタ3＋スープ2＋新規3＋新規3）、累計18／30件・残り12件（2026-12-21）。新規3件は直接URL未確認で二次源値を含む",
+   "note": "本日調査17件（累計21／30件・残り9件）。今サイクル新規3件はレビュー・価格・URL未確認で全件保留",
    "status": "done"
   },
   {
    "key": "select",
    "label": "SELECT 商品選定",
-   "note": "新規はマーナ冷凍ごはん容器を選定（D-010、在庫保持）。ぶんぶんチョッパー（D-008）・大阪王将餃子（D-009）は保留",
+   "note": "新規3件は保留（D-011〜D-013）。在庫のP-003を候補化（D-014）",
    "status": "done"
   },
   {
    "key": "write",
    "label": "WRITE 投稿制作",
-   "note": "C-002 投稿済み（品質89点）／C-003 承認待ち（品質91点）。今サイクルはC-003の別訴求バリエーション案を作成（品質92点）",
+   "note": "C-002 投稿済み／C-003 承認待ち（91点）／C-004 新規承認待ち（91点）",
    "status": "done"
   },
   {
    "key": "review",
    "label": "REVIEW 品質確認",
-   "note": "C-003の価格・仕様は変動なし。P-001は価格・送料表示が未確認、P-002は送料変動なし・価格未確認（次回再照合）",
+   "note": "C-004は矛盾チェック通過。価格再確認はP-001/P-002/P-004とも価格表示が取得できず変動有無は未確認（次回再照合）",
    "status": "done"
   },
   {
    "key": "publish",
    "label": "公開",
-   "note": "C-001・C-002 ROOM投稿済み。C-003は社長GO待ち",
+   "note": "C-001・C-002 ROOM投稿済み。C-003・C-004は社長GO待ち",
    "status": "waiting"
   },
   {
@@ -85,22 +86,22 @@
    "status": "waiting"
   }
  ],
- "updated_at": "2026-12-21T07:25:00+09:00",
+ "updated_at": "2026-12-21T09:21:00+09:00",
  "version": 2,
  "state": "awaiting",
- "state_note": "候補 C-003（アイリスオーヤマ パックご飯40食）が承認待ち",
- "next_run": "2026-12-21T09:17:41+09:00",
+ "state_note": "候補 C-003（アイリスオーヤマ パックご飯40食）と C-004（mitas ゆで卵メーカー）が承認待ち",
+ "next_run": "2026-12-21T11:17:41+09:00",
  "today": {
-  "processed": 17,
-  "completed": 17,
+  "processed": 20,
+  "completed": 20,
   "errors": 0,
-  "waiting": 1,
-  "researched": 14,
-  "candidates": 2,
+  "waiting": 2,
+  "researched": 17,
+  "candidates": 3,
   "posts": 1,
-  "research_cumulative": 18,
+  "research_cumulative": 21,
   "research_target": 30,
-  "research_remaining": 12
+  "research_remaining": 9
  },
- "current_task": "T-20261221-05"
+ "current_task": "T-20261221-06"
 }
