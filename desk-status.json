@@ -64,19 +64,19 @@
   {
    "key": "research",
    "label": "RESEARCH 調査",
-   "note": "本日調査18件（累計60／100件・残り40件、カルテ実数47件）。今サイクル新規3件：HARIOレンジご飯釜／森のパスタソース／tower立つ冷凍ごはん容器",
+   "note": "本日調査21件（累計63／100件・残り37件、カルテ実数50件）。今サイクル新規3件：レコルト カプセルカッター／一蘭ラーメン2箱セット／towerマグネットスパイスラック",
    "status": "done"
   },
   {
    "key": "select",
    "label": "SELECT 商品選定",
-   "note": "P-046森のパスタソースを選定、P-047 tower立つ冷凍ごはん容器を条件付き選定（いずれも在庫保持・直接照合後候補化）。P-045 HARIOは保留（D-056〜D-058）",
+   "note": "P-049一蘭ラーメンを条件付き選定、P-050 towerスパイスラックを選定（いずれも在庫保持・直接照合後候補化）。P-048レコルトは保留（D-059〜D-061）",
    "status": "done"
   },
   {
    "key": "write",
    "label": "WRITE 投稿制作",
-   "note": "承認待ち3件のため新規候補化なし。ライター係はP-046再調査メモ recheck-012を作成（投稿骨子358文字・仮スコア79点）",
+   "note": "承認待ち3件のため新規候補化なし。ライター係はP-050再調査メモ recheck-013を作成（投稿骨子396文字・仮スコア66点）",
    "status": "done"
   },
   {
@@ -98,22 +98,22 @@
    "status": "waiting"
   }
  ],
- "updated_at": "2026-12-22T11:22:15+09:00",
+ "updated_at": "2026-12-22T13:21:00+09:00",
  "version": 2,
  "state": "awaiting",
- "state_note": "承認待ち候補3件（C-006 iwaki保存容器／C-007 マーナ ザルボウル／C-008 マーナ冷凍ごはん容器）。社長GO待ち。今サイクル新規選定 P-046 森のパスタソース・P-047 tower立つ冷凍ごはん容器は直接照合後に候補化判断（在庫保持）",
- "next_run": "2026-12-22T13:17:41+09:00",
+ "state_note": "承認待ち候補3件（C-006 iwaki保存容器／C-007 マーナ ザルボウル／C-008 マーナ冷凍ごはん容器）。社長GO待ち。今サイクル新規選定 P-049 一蘭ラーメン・P-050 towerスパイスラックは直接照合後に候補化判断（在庫保持）。P-003 mitas価格は二次源で基準と不一致の可能性が継続（要直接確認）",
+ "next_run": "2026-12-22T15:17:41+09:00",
  "today": {
-  "processed": 18,
-  "completed": 18,
+  "processed": 21,
+  "completed": 21,
   "errors": 0,
   "waiting": 3,
-  "researched": 18,
+  "researched": 21,
   "candidates": 3,
   "posts": 0,
-  "research_cumulative": 60,
+  "research_cumulative": 63,
   "research_target": 100,
-  "research_remaining": 40
+  "research_remaining": 37
  },
- "current_task": "T-20261222-07"
+ "current_task": "T-20261222-08"
 }
