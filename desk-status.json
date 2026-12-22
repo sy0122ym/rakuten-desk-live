@@ -1,9 +1,5 @@
 {
- "pending_candidate": [
-  "C-006",
-  "C-007",
-  "C-008"
- ],
+ "pending_candidate": null,
  "posts": [
   {
    "id": "001",
@@ -39,6 +35,27 @@
    "title": "mitas ゆで卵メーカー ER-BOIL",
    "date": "2026-12-21",
    "url": "https://room.rakuten.co.jp/room_90063dc2f5/1700407662717267"
+  },
+  {
+   "id": "006",
+   "candidate_id": "C-006",
+   "title": "iwaki 耐熱ガラス保存容器 パック＆レンジ 7点セット（PC-PRN7G4）",
+   "date": "2026-12-22",
+   "url": "https://room.rakuten.co.jp/room_90063dc2f5/1700407856181165"
+  },
+  {
+   "id": "007",
+   "candidate_id": "C-007",
+   "title": "マーナ ザルボウルセット 21cm（K838＝4点セット）",
+   "date": "2026-12-22",
+   "url": "https://room.rakuten.co.jp/room_90063dc2f5/1700407856539176"
+  },
+  {
+   "id": "008",
+   "candidate_id": "C-008",
+   "title": "マーナ 極 冷凍ごはん容器 5個セット",
+   "date": "2026-12-22",
+   "url": "https://room.rakuten.co.jp/room_90063dc2f5/1700407856712332"
   }
  ],
  "project": {
@@ -76,7 +93,7 @@
   {
    "key": "write",
    "label": "WRITE 投稿制作",
-   "note": "承認待ち3件のため新規候補化なし。ライター係はP-050再調査メモ recheck-013を作成（投稿骨子396文字・仮スコア66点）",
+   "note": "承認待ち0件。次回サイクルで選定在庫（P-049／P-050、直接照合後）から候補化を判断",
    "status": "done"
   },
   {
@@ -88,7 +105,7 @@
   {
    "key": "publish",
    "label": "公開",
-   "note": "C-001〜C-005 全5件 ROOM投稿済み。新規候補3件は社長GO待ち",
+   "note": "C-001〜C-008 全8件 ROOM投稿済み（2026-12-22にC-006〜C-008を追加投稿）。承認待ち候補は0件",
    "status": "done"
   },
   {
@@ -98,19 +115,19 @@
    "status": "waiting"
   }
  ],
- "updated_at": "2026-12-22T13:21:00+09:00",
+ "updated_at": "2026-12-22T13:35:00+09:00",
  "version": 2,
- "state": "awaiting",
- "state_note": "承認待ち候補3件（C-006 iwaki保存容器／C-007 マーナ ザルボウル／C-008 マーナ冷凍ごはん容器）。社長GO待ち。今サイクル新規選定 P-049 一蘭ラーメン・P-050 towerスパイスラックは直接照合後に候補化判断（在庫保持）。P-003 mitas価格は二次源で基準と不一致の可能性が継続（要直接確認）",
+ "state": "idle",
+ "state_note": "承認待ち候補0件。C-006／C-007／C-008は本人のGOで2026-12-22にROOM投稿済み（累計投稿8件）。選定在庫 P-049 一蘭ラーメン・P-050 towerスパイスラックは直接照合後に候補化判断。P-003 mitas価格は二次源で基準と不一致の可能性が継続（要直接確認）",
  "next_run": "2026-12-22T15:17:41+09:00",
  "today": {
   "processed": 21,
   "completed": 21,
   "errors": 0,
-  "waiting": 3,
+  "waiting": 0,
   "researched": 21,
   "candidates": 3,
-  "posts": 0,
+  "posts": 3,
   "research_cumulative": 63,
   "research_target": 100,
   "research_remaining": 37

@@ -1321,6 +1321,42 @@
    "text": "マネージャー係: D-059 P-048保留／D-060 P-049選定（条件付き・在庫保持）／D-061 P-050選定（在庫保持）を記録。新規候補は作らず承認待ち3件のまま",
    "source": "decisions.json D-059〜D-061",
    "result": "ok"
+  },
+  {
+   "ts": "2026-12-22T13:35:00+09:00",
+   "task_id": "T-20261222-POST",
+   "product_id": "P-024",
+   "type": "publish",
+   "text": "マネージャー係: C-006 iwaki 耐熱ガラス保存容器7点セット を楽天ROOMに投稿完了（本人のGO承認済み）。投稿URL: https://room.rakuten.co.jp/room_90063dc2f5/1700407856181165。価格・送料は投稿前に商品ページで再確認済み・台帳値と一致",
+   "source": "楽天ROOM投稿（2026-12-22）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-22T13:35:00+09:00",
+   "task_id": "T-20261222-POST",
+   "product_id": "P-018",
+   "type": "publish",
+   "text": "マネージャー係: C-007 マーナ ザルボウルセット21cm を楽天ROOMに投稿完了（本人のGO承認済み）。投稿URL: https://room.rakuten.co.jp/room_90063dc2f5/1700407856539176。価格・送料は投稿前に商品ページで再確認済み・台帳値と一致",
+   "source": "楽天ROOM投稿（2026-12-22）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-22T13:35:00+09:00",
+   "task_id": "T-20261222-POST",
+   "product_id": "P-008",
+   "type": "publish",
+   "text": "マネージャー係: C-008 マーナ 極 冷凍ごはん容器5個セット を楽天ROOMに投稿完了（本人のGO承認済み）。投稿URL: https://room.rakuten.co.jp/room_90063dc2f5/1700407856712332。価格・送料は投稿前に商品ページで再確認済み・台帳値と一致",
+   "source": "楽天ROOM投稿（2026-12-22）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-22T13:35:00+09:00",
+   "task_id": "T-20261222-POST",
+   "product_id": null,
+   "type": "accounting",
+   "text": "経理係: 本日投稿3件（C-006／C-007／C-008）、累計投稿8件（月間ミッション 8／20）。承認待ち候補0件",
+   "source": "desk-status.json／candidates.json 集計",
+   "result": "ok"
   }
  ]
 }
