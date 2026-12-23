@@ -1317,7 +1317,11 @@
    "price_note": "2,200円・送料無料（沖縄等除く）。2026-12-23に楽天商品ページで直接確認",
    "owned": "未記録",
    "photo_status": "対象外",
-   "shooting_note": ""
+   "shooting_note": "",
+   "posted": true,
+   "post_url": "https://room.rakuten.co.jp/room_90063dc2f5/1700408175461150",
+   "posted_date": "2026-12-24",
+   "candidate_id": "C-012"
   },
   {
    "id": "P-040",
