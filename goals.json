@@ -1,1 +1,11 @@
-{"monthly_post_goal": 20, "monthly_reward_goal_jpy": 10000, "note": "目標値は設定値であり実績ではありません。画面上の編集ボタンで変更できます（この端末に保存）。", "research_goal": 100, "start_date": "2026-12-20"}
+{
+ "monthly_post_goal": 20,
+ "monthly_reward_goal_jpy": 10000,
+ "note": "2026-12-23より月次目標方式に移行：月間リサーチ600件／月間候補化30件／月間投稿20件／月間成果報酬¥10,000。research_goal（累計リサーチ100件）は2026-12-23に到達済みのため記録として保持。目標値は設定値であり実績ではありません。画面上の編集ボタンで変更した値はこの端末に保存されます。",
+ "research_goal": 100,
+ "start_date": "2026-12-20",
+ "monthly_research_goal": 600,
+ "monthly_candidate_goal": 30,
+ "research_goal_status": "achieved",
+ "research_goal_achieved_date": "2026-12-23"
+}

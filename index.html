@@ -276,7 +276,7 @@ const AGENTS = [
 ];
 const STAGE_AGENT = {research:'researcher', select:'researcher', write:'writer', review:'writer', lead:'manager'};
 const STATES = {idle:['正常待機',''], running:['実行中','running'], awaiting:['承認待ち','awaiting'], error:['エラー','error'], unreachable:['接続確認不能','unreachable']};
-let goals = {monthly_post_goal:20, monthly_reward_goal_jpy:10000, research_goal:100, start_date:'2026-12-20'};
+let goals = {monthly_post_goal:20, monthly_reward_goal_jpy:10000, monthly_research_goal:600, monthly_candidate_goal:30, research_goal:100, start_date:'2026-12-20'};
 try{ const g = JSON.parse(localStorage.getItem('desk3-goals')||'null'); if(g) goals = Object.assign(goals, g); }catch(e){}
 let anim = localStorage.getItem('desk3-anim') !== 'off';
 function applyAnim(){ document.body.classList.toggle('anim', anim); $('#animBtn').textContent = 'アニメーション：' + (anim?'ON':'OFF'); }
@@ -393,10 +393,13 @@ function renderAll(){
   renderKpiAgents();
   const month = new Date().toISOString().slice(0,7);
   const postsThisMonth = (st.posts||[]).filter(p=>(p.date||'').startsWith(month)).length;
+  const mo = st.monthly || {};
   const missions = [
+    {t:'今月のリサーチミッション', cur:(mo.researched!=null)? mo.researched : ((st.today && st.today.research_cumulative!=null)? st.today.research_cumulative : products.length), goal:goals.monthly_research_goal},
+    {t:'今月の候補化ミッション', cur:(mo.candidates!=null)? mo.candidates : cands.length, goal:goals.monthly_candidate_goal},
     {t:'今月の投稿ミッション', cur:postsThisMonth, goal:goals.monthly_post_goal},
-    {t:'累計リサーチミッション', cur:(st.today && st.today.research_cumulative!=null)? st.today.research_cumulative : products.length, goal:goals.research_goal},
     {t:'今月の成果報酬ミッション', cur:null, goal:goals.monthly_reward_goal_jpy},
+    {t:'累計リサーチ（旧目標・到達済み）', cur:(st.today && st.today.research_cumulative!=null)? st.today.research_cumulative : products.length, goal:goals.research_goal},
   ];
   $('#missions').innerHTML = missions.map(m=>{
     if(m.cur===null) return '<div class="mission"><div class="t">'+m.t+'</div><div class="v">実績 <b>未取得</b> ／ 目標 ¥'+Number(m.goal).toLocaleString()+'（設定値）</div><div style="font-size:11px;color:var(--mut);margin-top:4px;">楽天レポート連携後に進捗を表示</div></div>';

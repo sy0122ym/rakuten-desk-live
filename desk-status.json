@@ -132,5 +132,12 @@
   "research_target": 100,
   "research_remaining": 0
  },
- "current_task": "T-20261223-08"
+ "current_task": "T-20261223-08",
+ "monthly": {
+  "month": "2026-12",
+  "researched": 100,
+  "candidates": 8,
+  "posts": 8,
+  "note": "2026年12月（12/20開始）の月次進捗。リサーチは開始以降の累計100件がそのまま当月分。候補化はC-001〜C-008の8件、投稿は8件。"
+ }
 }
