@@ -771,7 +771,11 @@
    "price_note": "2,640円・送料無料（沖縄全域・一部地域除く、離島等追加送料の場合あり）。2026-12-23に楽天商品ページで直接確認（従来の二次源値2,640円・送料無料と一致）",
    "owned": "未記録",
    "photo_status": "対象外",
-   "shooting_note": ""
+   "shooting_note": "",
+   "posted": true,
+   "post_url": "https://room.rakuten.co.jp/room_90063dc2f5/1700408098840436",
+   "posted_date": "2026-12-23",
+   "candidate_id": "C-009"
   },
   {
    "id": "P-024",
@@ -1551,7 +1555,11 @@
    "price_note": "3,400円・送料無料（離島・一部地域追加送料の場合あり）。1食あたり425円。2026-12-23に楽天商品ページで直接確認",
    "owned": "未記録",
    "photo_status": "対象外",
-   "shooting_note": ""
+   "shooting_note": "",
+   "posted": true,
+   "post_url": "https://room.rakuten.co.jp/room_90063dc2f5/1700408099014411",
+   "posted_date": "2026-12-23",
+   "candidate_id": "C-011"
   },
   {
    "id": "P-047",
@@ -1817,7 +1825,11 @@
    "price_note": "3,280円（通常4,470円送料込が26%OFFとページ表記）・送料無料（北海道・沖縄・一部離島は追加送料、金額未確認）。1種あたり約469円。2026-12-23に楽天商品ページで直接確認",
    "owned": "未記録",
    "photo_status": "対象外",
-   "shooting_note": ""
+   "shooting_note": "",
+   "posted": true,
+   "post_url": "https://room.rakuten.co.jp/room_90063dc2f5/1700408098923297",
+   "posted_date": "2026-12-23",
+   "candidate_id": "C-010"
   },
   {
    "id": "P-055",
