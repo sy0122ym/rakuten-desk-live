@@ -3530,6 +3530,86 @@
    "needs_human": false,
    "outcome": "保留",
    "decision": "保留"
+  },
+  {
+   "id": "D-147",
+   "task_id": "T-20261224-11",
+   "product_id": "P-125",
+   "candidate_id": null,
+   "content": "カクセー 電子レンジ専用炊飯器 ちびくろちゃん 2合炊きは楽天情報が確認できるまで保留する",
+   "reason": "テーマ適合は高いが、楽天URL・価格・送料・レビューが全て未確認で、魅力を裏付け付きで伝えられないため（marketing-role.md 4章）。他モール値は楽天価格として使わない",
+   "references": [
+    "research-20261224-11-research.md"
+   ],
+   "reviews_used": "未使用（楽天レビュー未確認。他モール二次源の高低傾向はカルテに参考として記録）",
+   "conditions": [
+    "楽天ページでURL・価格・送料・レビューが直接確認できること"
+   ],
+   "options_considered": [
+    "P-126 味の素ギョーザ（D-148で保留）",
+    "P-127 tower戸棚下調味料ラック（D-149で保留）",
+    "P-059／P-045 レンジ炊飯系（調査済み、機能が重なる）"
+   ],
+   "chosen": "保留",
+   "confidence": "低",
+   "missing_info": "楽天URL・ショップ・価格・送料・レビュー件数/評価・高低傾向",
+   "needs_human": false,
+   "outcome": "保留",
+   "decision": "保留"
+  },
+  {
+   "id": "D-148",
+   "task_id": "T-20261224-11",
+   "product_id": "P-126",
+   "candidate_id": null,
+   "content": "味の素冷凍食品 ギョーザ 12個入×10袋セットは楽天公式店出品が確認できるまで保留する",
+   "reason": "油・水・フタなしというメーカー訴求は強く差別化も可能だが、楽天出品の特定・現在価格・送料・楽天レビューが未確認で、ガイドライン上、確認できていない情報を事実として書けないため。公式店出品を直接確認できれば選定に上げられる第一候補",
+   "references": [
+    "research-20261224-11-research.md",
+    "recheck-038-p126-ajinomoto-gyoza.md"
+   ],
+   "reviews_used": "未使用（楽天レビュー件数・評価・本文とも未確認）",
+   "conditions": [
+    "楽天公式店出品が特定でき、現在価格・送料・レビューが直接確認できること",
+    "2026年2〜3月リニューアル後の現行仕様が確認できること",
+    "1食あたり価格の定義が確定すること"
+   ],
+   "options_considered": [
+    "P-125 ちびくろちゃん（D-147で保留）",
+    "P-127 tower戸棚下調味料ラック（D-149で保留）",
+    "P-007 大阪王将餃子（保留中、同カテゴリ）"
+   ],
+   "chosen": "保留",
+   "confidence": "低",
+   "missing_info": "楽天URL・現在価格・送料・レビュー・現行仕様・1食あたり価格の定義",
+   "needs_human": false,
+   "outcome": "保留",
+   "decision": "保留"
+  },
+  {
+   "id": "D-149",
+   "task_id": "T-20261224-11",
+   "product_id": "P-127",
+   "candidate_id": null,
+   "content": "山崎実業 tower 戸棚下調味料ラック 2466／2467は楽天情報が確認できるまで保留する",
+   "reason": "tower優先に合致するが、楽天での現行販売・価格・レビューが未確認で、ブラックは他モールで取扱い終了表示があり現行性自体に疑問がある。設置可否も住環境依存で広く勧めにくいため選定しない",
+   "references": [
+    "research-20261224-11-research.md"
+   ],
+   "reviews_used": "未使用（楽天レビュー未確認）",
+   "conditions": [
+    "楽天ページで現行販売・価格・送料・レビューが直接確認できること"
+   ],
+   "options_considered": [
+    "P-125 ちびくろちゃん（D-147で保留）",
+    "P-126 味の素ギョーザ（D-148で保留）"
+   ],
+   "chosen": "保留",
+   "confidence": "低",
+   "missing_info": "楽天URL・価格・送料・レビュー・現行販売状況",
+   "needs_human": false,
+   "outcome": "保留",
+   "decision": "保留"
   }
  ]
 }
