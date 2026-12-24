@@ -3301,6 +3301,78 @@
    "missing_info": "楽天価格数値・単品購入時の送料・楽天レビュー",
    "needs_human": false,
    "outcome": "条件付き選定。価格・レビューの直接確認が済めば候補化を検討する"
+  },
+  {
+   "id": "D-138",
+   "task_id": "T-20261224-08",
+   "product_id": "P-116",
+   "candidate_id": null,
+   "content": "レコルト エアーオーブン 4L RAO-4は保留とする",
+   "reason": "メーカー希望小売価格16,500円（二次源）と高価格帯で、楽天の現在価格・送料・ショップ・レビュー本文が全て未確認。二次源内のレビュー件数表記にも揺れがあり、魅力を裏付け付きで伝えられる材料が揃っていない",
+   "references": [
+    "research-20261224-08-research.md"
+   ],
+   "reviews_used": "未使用（楽天レビュー未確認。二次源要約は傾向として扱わない）",
+   "conditions": [],
+   "options_considered": [
+    "P-116 レコルト エアーオーブン RAO-4",
+    "P-117 日清 完全メシ DELI 7種セット",
+    "P-118 tower レシピラック 3501／3502"
+   ],
+   "chosen": "保留",
+   "confidence": "低",
+   "missing_info": "楽天価格・送料・ショップ・レビュー高低傾向・寸法",
+   "needs_human": false,
+   "outcome": "保留。楽天ページ直接確認が済めば再評価する",
+   "decision": "保留"
+  },
+  {
+   "id": "D-139",
+   "task_id": "T-20261224-08",
+   "product_id": "P-117",
+   "candidate_id": null,
+   "content": "日清食品 冷凍 完全メシ DELI 7種セットは保留とする（直接確認できれば選定に上げられる候補）",
+   "reason": "コンセプトとROOM相性は強く、P-082単品5食とは7種食べ比べで差別化できる。ただし楽天の価格・送料・ショップ・レビューが全て未確認で、二次源価格4,952円が楽天の値かも確定できない",
+   "references": [
+    "research-20261224-08-research.md"
+   ],
+   "reviews_used": "未使用（楽天レビュー未確認。二次源要約は傾向として扱わない）",
+   "conditions": [],
+   "options_considered": [
+    "P-116 レコルト エアーオーブン RAO-4",
+    "P-117 日清 完全メシ DELI 7種セット",
+    "P-118 tower レシピラック 3501／3502"
+   ],
+   "chosen": "保留",
+   "confidence": "低",
+   "missing_info": "楽天販売ページ・価格・送料・ショップ・レビュー",
+   "needs_human": false,
+   "outcome": "保留。次回は楽天販売ページの特定と直接確認を最優先にする",
+   "decision": "保留"
+  },
+  {
+   "id": "D-140",
+   "task_id": "T-20261224-08",
+   "product_id": "P-118",
+   "candidate_id": null,
+   "content": "山崎実業 tower マグネット冷蔵庫サイドレシピラック 3501／3502は保留とする",
+   "reason": "楽天での現行販売・価格・送料・レビューが全て未確認なうえ、二次源で在庫なし／取扱終了表示があり現行入手可能性自体に疑問がある。tower冷蔵庫収納は現行販売が確認できる別型番を次回優先する",
+   "references": [
+    "research-20261224-08-research.md"
+   ],
+   "reviews_used": "未使用（楽天レビュー未確認。二次源要約は傾向として扱わない）",
+   "conditions": [],
+   "options_considered": [
+    "P-116 レコルト エアーオーブン RAO-4",
+    "P-117 日清 完全メシ DELI 7種セット",
+    "P-118 tower レシピラック 3501／3502"
+   ],
+   "chosen": "保留",
+   "confidence": "低",
+   "missing_info": "楽天での現行出品・価格・送料・レビュー",
+   "needs_human": false,
+   "outcome": "保留。楽天で現行出品が直接確認できない限り候補化しない",
+   "decision": "保留"
   }
  ]
 }
