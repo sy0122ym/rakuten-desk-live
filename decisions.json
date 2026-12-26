@@ -6384,6 +6384,118 @@
    "missing_info": "現在価格・送料・在庫の直接確認（live browser）",
    "needs_human": false,
    "outcome": "条件付き選定・在庫保持を維持。候補化はlive browser確認後"
+  },
+  {
+   "id": "D-271",
+   "task_id": "T-20261226-09",
+   "product_id": "P-191",
+   "candidate_id": null,
+   "content": "P-191 下村企販 グリルdeクック オーブンパンを保留とする",
+   "reason": "楽天市場の直接URL・価格・送料・レビューが全て未確認（二次源のみ）。グリル必須でROOMのレンジ完結軸からも半歩外れ、現時点では魅力を客観的根拠つきで伝えられない",
+   "references": [
+    "research-log.md T-20261226-09"
+   ],
+   "reviews_used": "未確認",
+   "conditions": [
+    "楽天ページで価格・送料・レビューを直接確認すること"
+   ],
+   "options_considered": [
+    "既存レンジ系調理器との差別化は可能だが裏付け不足"
+   ],
+   "chosen": "保留",
+   "confidence": "低〜中",
+   "missing_info": "楽天直接URL・価格・送料・レビュー件数/評価・高低傾向",
+   "needs_human": false,
+   "outcome": "保留（楽天直接確認後に再判断）"
+  },
+  {
+   "id": "D-272",
+   "task_id": "T-20261226-09",
+   "product_id": "P-192",
+   "candidate_id": null,
+   "content": "P-192 マーちゃんマート メガ盛り冷凍惣菜 選べる2Pセットを保留とする",
+   "reason": "価格2,980円・送料無料・レビュー658件★4.36は二次源値で現在価格とレビュー本文傾向が未確認。大容量（最大2kg）は一人暮らしの冷凍庫容量との相性説明が未検証で、1食あたり換算の定義もない",
+   "references": [
+    "research-log.md T-20261226-09"
+   ],
+   "reviews_used": "658件・★4.36（2026-12-23時点・二次源）",
+   "conditions": [
+    "楽天ページで現在価格とレビュー本文傾向を直接確認すること"
+   ],
+   "options_considered": [
+    "P-054等の少量多品種惣菜セット（大容量軸で差別化は可能）"
+   ],
+   "chosen": "保留",
+   "confidence": "中",
+   "missing_info": "楽天直接URL・現在価格・レビュー本文の高低傾向",
+   "needs_human": false,
+   "outcome": "保留（直接確認後に再判断）"
+  },
+  {
+   "id": "D-273",
+   "task_id": "T-20261226-09",
+   "product_id": "P-193",
+   "candidate_id": null,
+   "content": "P-193 tower マグネットティッシュケース レギュラーを保留とする",
+   "reason": "tower優先指示に合致し切り口は新規だが、楽天価格・送料・レビューが未確認で観測価格にも幅（1,760〜1,980円）があり確定できない。ごはん軸から外れる周辺カテゴリでもある",
+   "references": [
+    "research-log.md T-20261226-09"
+   ],
+   "reviews_used": "未確認",
+   "conditions": [
+    "楽天ページで価格・送料・レビューを直接確認すること"
+   ],
+   "options_considered": [
+    "tower既存のキッチン・冷蔵庫・バス収納候補"
+   ],
+   "chosen": "保留",
+   "confidence": "低〜中",
+   "missing_info": "楽天直接URL・確定価格・送料・レビュー",
+   "needs_human": false,
+   "outcome": "保留（楽天直接確認後に再判断）"
+  },
+  {
+   "id": "D-274",
+   "task_id": "T-20261226-09",
+   "product_id": null,
+   "candidate_id": null,
+   "content": "価格・送料再確認5件（P-024・P-054・P-142・P-168・P-172）で報告すべき価格変動なし",
+   "reason": "リサーチ係の再確認でいずれも台帳値と一致または従来記録の継続。P-024は仕様とレビュー1,315件★4.75が台帳一致（価格表示は取得テキストに含まれず直接未確認）、2027-01-01のメーカー希望小売価格改定（9,350円→10,560円）の楽天反映は判定不可で年明け再確認。P-054の計算約3,308円 vs 台帳3,280円の不一致と賞味期限表記の訂正検討は継続（今回の二次源は3,280円・送料無料で台帳一致）",
+   "references": [
+    "research-log.md T-20261226-09"
+   ],
+   "reviews_used": "P-024 1,315件★4.75／P-168 総合評価4.61・直近レビュー確認",
+   "conditions": [],
+   "options_considered": [],
+   "chosen": "変動なしとして記録",
+   "confidence": "中",
+   "missing_info": "テキスト取得では価格欄が取れない構造的限界（live browser確認が解消手段）",
+   "needs_human": false,
+   "outcome": "記録のみ。P-024は年明け再確認"
+  },
+  {
+   "id": "D-275",
+   "task_id": "T-20261226-09",
+   "product_id": "P-187",
+   "candidate_id": null,
+   "content": "P-187 tower 冷蔵庫中スリム調味料収納ラックの再調査メモ recheck-059を作成し、条件付き選定・在庫保持を維持する",
+   "reason": "ライター係が楽天商品ページ本体を直接取得し販売店（インテリアショップ roomy 公式）と商品説明を裏づけたが、現在価格・送料条件・レビュー現行値・本文傾向・在庫は未確認のままで候補化は不合格。骨子350文字・品質71点見込みで、実ブラウザで価格等が取れれば差し替えだけで候補化可能な状態",
+   "references": [
+    "recheck-059-p187-tower-slim-rack.md"
+   ],
+   "reviews_used": "二次源84件・★4.60（2026-12-18時点）のまま更新できず",
+   "conditions": [
+    "実ブラウザで価格・送料・在庫・レビュー表示を目視確認すること"
+   ],
+   "options_considered": [
+    "P-182（recheck-058済み）",
+    "P-142（live browser優先順1位）"
+   ],
+   "chosen": "再調査メモ作成（候補化なし）",
+   "confidence": "中",
+   "missing_info": "現在価格・送料条件・レビュー現行値と本文・在庫（live browser）",
+   "needs_human": false,
+   "outcome": "条件付き選定・在庫保持を維持。候補化はlive browser確認後"
   }
  ]
 }
