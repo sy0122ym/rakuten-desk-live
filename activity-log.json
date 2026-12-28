@@ -5795,6 +5795,78 @@
    "text": "ACCOUNTING：本日調査累計27件・候補0件・投稿0件。月次: リサーチ283/600・候補12/30・投稿12/20（カルテ実数265件）。承認待ち0件、選定在庫26件。成果は公式CSV未取得、画面確認（2026-12-21）で全て0、それ以降は未取得・未確認。products.json の posted フラグ未付与（初期5件）は投稿数集計に影響なしの軽微な記録漏れとして継続",
    "source": "activity-log.json／products.json／candidates.json／performance.json 集計（経理係）",
    "result": "ok"
+  },
+  {
+   "ts": "2026-12-28T19:17:41+09:00",
+   "task_id": "T-20261228-10",
+   "product_id": null,
+   "type": "research",
+   "text": "RESEARCH：ジャンル順に新規3件を調査（貝印 SELECT100 T型ワイドピーラー DH3107／日清 カップヌードルPRO トリオセット／tower マグネット詰め替え用ランドリーボトル）。3件とも楽天ページ直接確認は未完了で二次源ベース、未確認項目を明記",
+   "source": "research-20261228-10-research.md（リサーチ係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-28T19:17:41+09:00",
+   "task_id": "T-20261228-10",
+   "product_id": null,
+   "type": "review_analysis",
+   "text": "REVIEW_ANALYSIS：価格・送料再確認6件（P-105〜P-110）。確定した価格変動0件。P-105・P-107・P-108は台帳値と一致（P-108は送料も一致、レビュー2,561件で台帳比+7件）、P-106は表示価格一致だがセール期間（12/3〜12/11）終了済みで現在価格は未確認、P-109・P-110は楽天価格未確認継続。注意: P-107はレビューが出品により3,537件／1,241件と大きく異なる",
+   "source": "research-20261228-10-research.md（リサーチ係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-28T19:17:41+09:00",
+   "task_id": "T-20261228-10",
+   "product_id": "P-266",
+   "type": "select",
+   "text": "SELECT：P-266 貝印ワイドピーラーは保留（D-390）。楽天の現在価格・送料・レビューが全て未確認で購入価値を数字で説明できないため",
+   "source": "decisions.json D-390（マネージャー係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-28T19:17:41+09:00",
+   "task_id": "T-20261228-10",
+   "product_id": "P-267",
+   "type": "select",
+   "text": "SELECT：P-267 日清カップヌードルPROトリオセットを条件付き選定し在庫保持（D-391、選定在庫27件目）。候補化は対象出品の直接確認の後",
+   "source": "decisions.json D-391（マネージャー係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-28T19:17:41+09:00",
+   "task_id": "T-20261228-10",
+   "product_id": "P-268",
+   "type": "select",
+   "text": "SELECT：P-268 tower マグネット詰め替え用ランドリーボトルを条件付き選定し在庫保持（D-392、選定在庫28件目）。候補化は楽天ページ直接確認の後",
+   "source": "decisions.json D-392（マネージャー係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-28T19:17:41+09:00",
+   "task_id": "T-20261228-10",
+   "product_id": "P-267",
+   "type": "write",
+   "text": "WRITE：候補化しない回のため、今サイクル新規選定の P-267 日清カップヌードルPROトリオセットの別訴求バリエーション案 variation-028を作成（主軸は「料理できない日の昼ごはんを切らさないための常温ストック」、投稿文297文字・品質69点）。選定在庫28件を照合し候補化できる件はなし",
+   "source": "variation-028-p267-nissin-cupnoodle-pro-trio.md（ライター係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-28T19:17:41+09:00",
+   "task_id": "T-20261228-10",
+   "product_id": "P-267",
+   "type": "review",
+   "text": "REVIEW：バリエーション案は二次源値・未確認明記の範囲内、実体験の偽装なし・PR表記あり・500文字以内（297文字）。ただしP-267は送料・対象出品URL・楽天現在価格・レビュー原文が未確認のため候補化は不合格（D-394）",
+   "source": "variation-028-p267-nissin-cupnoodle-pro-trio.md（ライター係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-28T19:17:41+09:00",
+   "task_id": "T-20261228-10",
+   "product_id": null,
+   "type": "accounting",
+   "text": "ACCOUNTING：本日調査累計30件・候補0件・投稿0件。月次: リサーチ286/600・候補12/30・投稿12/20（カルテ実数268件）。承認待ち0件、選定在庫28件。成果は公式CSV未取得、画面確認（2026-12-21）で全て0、それ以降は未取得・未確認。products.json の posted フラグ未付与（初期5件）は投稿数集計に影響なしの軽微な記録漏れとして継続",
+   "source": "activity-log.json／products.json／candidates.json／performance.json 集計（経理係）",
+   "result": "ok"
   }
  ]
 }
