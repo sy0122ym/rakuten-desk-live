@@ -12554,6 +12554,101 @@
    "needs_human": false,
    "outcome": "バリエーション案作成（候補化は不合格）",
    "decided_at": "2026-12-30"
+  },
+  {
+   "id": "D-525",
+   "task_id": "T-20261231-01",
+   "product_id": "P-347",
+   "candidate_id": null,
+   "content": "P-347 LOGOS 焼きおにぎり器を保留とする",
+   "reason": "楽天の価格・送料・レビュー・対応熱源（IH可否）が未確認。直火前提でアウトドア寄り、ROOMの時短・洗い物減テーマとの距離がある。魅力を十分に伝えられる訴求が弱いため無理に選定しない",
+   "references": [
+    "research-20261231-01-research.md（リサーチ係、2026-12-31）"
+   ],
+   "reviews_used": "楽天・他ECともレビュー未確認（メーカー説明を口コミとして扱わない）",
+   "conditions": [],
+   "options_considered": [
+    "選定",
+    "保留"
+   ],
+   "chosen": "保留",
+   "confidence": "低〜中",
+   "missing_info": "楽天の価格・送料・レビュー件数/評価・対応熱源",
+   "needs_human": false,
+   "outcome": "保留",
+   "decided_at": "2026-12-31"
+  },
+  {
+   "id": "D-526",
+   "task_id": "T-20261231-01",
+   "product_id": "P-348",
+   "candidate_id": null,
+   "content": "P-348 テーブルマーク 国産こしひかり40食を保留とする",
+   "reason": "1食約209円（参考価格ベース）と主軸P-004（約111〜140円・酸味料不使用・レビュー1,700件超）に価格・実績とも劣後し、差別化は10食分割の分散収納のみ。楽天の価格・送料・レビューも未確認で、購入価値を具体的に説明しきれないため候補化しない",
+   "references": [
+    "research-20261231-01-research.md（リサーチ係、2026-12-31）"
+   ],
+   "reviews_used": "楽天レビュー未確認（ミラー0件、別規格★5.0／1件のみで傾向は語れない）",
+   "conditions": [],
+   "options_considered": [
+    "選定",
+    "保留"
+   ],
+   "chosen": "保留",
+   "confidence": "低",
+   "missing_info": "楽天の価格・送料・レビュー件数/評価",
+   "needs_human": false,
+   "outcome": "保留",
+   "decided_at": "2026-12-31"
+  },
+  {
+   "id": "D-527",
+   "task_id": "T-20261231-01",
+   "product_id": "P-349",
+   "candidate_id": null,
+   "content": "P-349 tower 水切りワイヤーバスケットを条件付き選定とする（選定在庫へ）",
+   "reason": "排水方向可変・シンクへ直接排水でトレーの水捨て手間を減らせる点が洗い物削減というROOM中心テーマに直結し、P-142（シンク上に渡す型）と設置方式で差別化できる。仕様・価格は複数二次源で一致。ただし楽天の価格・送料・レビュー未確認のため候補化は楽天ページ直接確認後とする",
+   "references": [
+    "research-20261231-01-research.md（リサーチ係、2026-12-31）"
+   ],
+   "reviews_used": "楽天レビュー未確認。他EC同一商品も0件のため口コミは使用しない",
+   "conditions": [
+    "候補化は楽天ページで価格・送料・レビューを直接確認してから行うこと"
+   ],
+   "options_considered": [
+    "選定",
+    "条件付き選定",
+    "保留"
+   ],
+   "chosen": "条件付き選定",
+   "confidence": "中",
+   "missing_info": "楽天の現在価格・送料・レビュー件数/評価",
+   "needs_human": false,
+   "outcome": "条件付き選定",
+   "decided_at": "2026-12-31"
+  },
+  {
+   "id": "D-528",
+   "task_id": "T-20261231-01",
+   "product_id": "P-349",
+   "candidate_id": null,
+   "content": "P-349 tower 水切りワイヤーバスケットの別訴求バリエーション案 variation-055 を作成する（候補化はしない）",
+   "reason": "承認待ち候補0件で3件未満だが、P-349は楽天の価格・送料・レビューが未確認で候補化条件を満たさない。バリエーション案を作成（投稿文438文字・品質72点）。価格は『二次源では5,830円前後（楽天ページで要確認）』と限定表記した",
+   "references": [
+    "variation-055-p349-tower-drainer-basket.md（ライター係、2026-12-31）",
+    "products.json P-349 カルテ"
+   ],
+   "reviews_used": "楽天レビューは未確認と明記。口コミの声は一切使用していない（口コミ具体性5/20に減点）",
+   "conditions": [
+    "候補化は楽天ページ直接確認が済んでから行うこと"
+   ],
+   "options_considered": [],
+   "chosen": "バリエーション案作成（候補化は不合格）",
+   "confidence": "中",
+   "missing_info": "楽天の現在価格・送料・レビュー件数/評価",
+   "needs_human": false,
+   "outcome": "バリエーション案作成（候補化は不合格）",
+   "decided_at": "2026-12-31"
   }
  ]
 }
