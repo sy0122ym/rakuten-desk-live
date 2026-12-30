@@ -7262,6 +7262,69 @@
    "text": "ACCOUNTING：本日（2026-12-30）調査18件・候補0件・投稿0件。月次: リサーチ346/600・候補12/30・投稿12/20（カルテ実数328件）。承認待ち0件、選定在庫44件。成果は公式CSV未取得、画面確認（2026-12-21）以降は未取得・未確認",
    "source": "accounting-20261230-06.md／products.json／candidates.json 集計（経理係）",
    "result": "ok"
+  },
+  {
+   "ts": "2026-12-30T13:17:41+09:00",
+   "task_id": "T-20261230-07",
+   "product_id": "P-329",
+   "type": "research",
+   "text": "RESEARCH：P-329 シャープ ヘルシオ ホットクック KN-HW16G（キッチン・時短用品）を調査。楽天価格は二次源で35,939円〜45,237円と幅が大きく型落ち・在庫限り、楽天レビュー未確認のため保留を提案",
+   "source": "research-20261230-07-research.md（リサーチ係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-30T13:17:41+09:00",
+   "task_id": "T-20261230-07",
+   "product_id": "P-330",
+   "type": "research",
+   "text": "RESEARCH：P-330 味の素冷凍食品 レンジでギョーザ 10個入り×5袋（食品）を調査。二次源2,980円＝596円/袋、レンジ専用で差別化明確、条件付き選定を提案",
+   "source": "research-20261230-07-research.md（リサーチ係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-30T13:17:41+09:00",
+   "task_id": "T-20261230-07",
+   "product_id": "P-331",
+   "type": "research",
+   "text": "RESEARCH：P-331 tower ランドリーバスケット キャスター付き 4777（生活雑貨・tower）を調査。前回メモの7,700円はワイド&ロー混同の可能性を訂正（レギュラー公式8,910円）。楽天価格・レビュー単独値が弱く保留を提案",
+   "source": "research-20261230-07-research.md（リサーチ係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-30T13:17:41+09:00",
+   "task_id": "T-20261230-07",
+   "product_id": null,
+   "type": "review_analysis",
+   "text": "REVIEW_ANALYSIS：価格再確認。P-004／P-013／P-213とも確定変動0件、全件未確認継続。P-004の1食111円訴求は使用不可継続",
+   "source": "research-20261230-07-research.md 価格再確認セクション",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-30T13:17:41+09:00",
+   "task_id": "T-20261230-07",
+   "product_id": "P-329",
+   "type": "select",
+   "text": "SELECT：D-495 P-329を保留、D-496 P-330を条件付き選定（選定在庫44→45件）、D-497 P-331を保留、D-498 価格再確認を記録",
+   "source": "decisions.json D-495〜D-498（マネージャー係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-30T13:17:41+09:00",
+   "task_id": "T-20261230-07",
+   "product_id": "P-330",
+   "type": "write",
+   "text": "WRITE：新規候補化なし。P-330の別訴求バリエーション案 variation-049を作成（投稿文359文字・品質77点、楽天価格・送料・レビュー未確定のため候補化は不合格）",
+   "source": "variation-049-p330-range-gyoza.md（ライター係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2026-12-30T13:17:41+09:00",
+   "task_id": "T-20261230-07",
+   "product_id": null,
+   "type": "accounting",
+   "text": "ACCOUNTING：本日（2026-12-30）調査21件・候補0件・投稿0件。月次: リサーチ349/600・候補12/30・投稿12/20（カルテ実数331件）。承認待ち0件、選定在庫45件。成果は公式CSV未取得、画面確認（2026-12-21）以降は未取得・未確認",
+   "source": "accounting-20261230-07.md／products.json／candidates.json 集計（経理係）",
+   "result": "ok"
   }
  ]
 }
