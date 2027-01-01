@@ -9048,6 +9048,60 @@
    "text": "ACCOUNTING：本日調査33件・候補0件・投稿0件。2027-01月次リサーチ33／600件・残り567件（調査インスタンス累計433件、カルテ実数414件）。承認待ち0件、選定在庫80件。成果CSV未取得（performance.json records 0件、最後の公式確認は2026-12-21で11月・12月ともクリック・売上・報酬すべて0）",
    "source": "accounting-20270101-11.md／activity-log.json／products.json／candidates.json／performance.json 集計（経理係）",
    "result": "ok"
+  },
+  {
+   "ts": "2027-01-01T23:22:00+09:00",
+   "task_id": "T-20270101-12",
+   "product_id": null,
+   "type": "research",
+   "text": "RESEARCH：新規調査3件（全件新規）P-415 レコルト RCR-2／P-416 一風堂12食セット／P-417 towerマグネットドライヤー＆コードホルダー。価格再確認: P-004／P-013／P-024／P-213は全件未確認継続、確定変動0件",
+   "source": "research-20270101-12-research.md（リサーチ係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2027-01-01T23:22:00+09:00",
+   "task_id": "T-20270101-12",
+   "product_id": null,
+   "type": "review_analysis",
+   "text": "REVIEW_ANALYSIS：P-004は5,580円観測継続で1食111円訴求使用不可、P-013は価格の割れ継続で1食398円訴求使用不可、P-024はカラーで価格幅あり、P-213の3,800円は予約限定価格で通常価格ではない。いずれも楽天直接確定ではない",
+   "source": "research-20270101-12-research.md（リサーチ係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2027-01-01T23:22:00+09:00",
+   "task_id": "T-20270101-12",
+   "product_id": null,
+   "type": "select",
+   "text": "SELECT：D-639〜D-643。新規3件は全件保留（楽天直接確認未完了）、選定在庫は80件のまま。P-417が3件中で再調査優先度が高い",
+   "source": "decisions.json D-639〜D-643（マネージャー係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2027-01-01T23:22:00+09:00",
+   "task_id": "T-20270101-12",
+   "product_id": "P-085",
+   "type": "write",
+   "text": "WRITE：候補化なし。P-085 マーナ極しゃもじプレミアムの別訴求バリエーション案 variation-078を作成（投稿文401文字）",
+   "source": "variation-078-p085-marna-shamoji.md（ライター係）",
+   "result": "ok"
+  },
+  {
+   "ts": "2027-01-01T23:22:00+09:00",
+   "task_id": "T-20270101-12",
+   "product_id": "P-085",
+   "type": "review",
+   "text": "REVIEW：バリエーション案は確認済み事実（二次源値）の範囲内、実体験偽装なし・PR表記あり・デメリット記載あり・500文字以内（401文字）。品質スコア77点（正確性18／口コミ具体性12／魅力17／読みやすさ14／訴求11／表現適切性5）。楽天情報未確認のため候補化は不合格",
+   "source": "room-guideline.md 3章・6章・8章・9章",
+   "result": "ok"
+  },
+  {
+   "ts": "2027-01-01T23:22:00+09:00",
+   "task_id": "T-20270101-12",
+   "product_id": null,
+   "type": "accounting",
+   "text": "ACCOUNTING：本日調査36件・候補0件・投稿0件。2027-01月次リサーチ36／600件・残り564件（調査インスタンス累計436件、カルテ実数417件）。承認待ち0件、選定在庫80件。成果CSV未取得（performance.json records 0件、最後の公式確認は2026-12-21で11月・12月ともクリック・売上・報酬すべて0）",
+   "source": "accounting-20270101-12.md（経理係）",
+   "result": "ok"
   }
  ]
 }
