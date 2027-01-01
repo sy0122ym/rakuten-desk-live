@@ -13146,6 +13146,102 @@
    "owned": "未記録",
    "photo_status": "対象外",
    "shooting_note": ""
+  },
+  {
+   "id": "P-394",
+   "name": "リッチェル わけわけフリージング ブロックトレーR 50（50mL×6ブロック）",
+   "url": null,
+   "shop": "未確認（二次源）",
+   "price": null,
+   "per_serving": null,
+   "checked_date": "2027-01-01",
+   "specs": {
+    "内容": "50mL×6ブロック、ポリプロピレン、フタ付き、電子レンジ解凍OK・食洗機OK（二次源）"
+   },
+   "review_summary": {
+    "high_tendency": "取り出しやすい・フタ付きで重ねられる（二次源要約）",
+    "low_tendency": "容器が薄い・割れた少数声（他モール）。楽天低評価は未確認",
+    "count_checked": 275,
+    "sources": [
+     "いちらんデータベース／楽天出品紹介ブログ（2027-01-01、二次源）"
+    ]
+   },
+   "sns_notes": "未確認",
+   "competitors": "P-008／P-047／P-099（ごはん軸）",
+   "appeal": "50mLブロックでだし・味噌玉・薬味を凍らせる空白軸",
+   "target": "使う分だけ凍らせたい一人暮らし（本来は離乳食用と明記）",
+   "cautions": "対象SKU・楽天価格・送料未確認、構成で価格が割れる",
+   "confidence": "中",
+   "researched_at": "2027-01-01",
+   "genre": "キッチン・時短用品",
+   "price_note": "楽天価格未確認。二次源: 2セット504円前後／送料無料セット1,549円〜。URLはnull",
+   "owned": "未記録",
+   "photo_status": "対象外",
+   "shooting_note": ""
+  },
+  {
+   "id": "P-395",
+   "name": "久世福商店 風味豊かな万能だし 8g×35包",
+   "url": null,
+   "shop": "久世福商店サンクゼール楽天市場店（二次源）",
+   "price": null,
+   "per_serving": null,
+   "checked_date": "2027-01-01",
+   "specs": {
+    "内容": "だしパック8g×35包、400mLに1包・沸騰後弱火3分、袋を破って調味料利用の案内あり（二次源）"
+   },
+   "review_summary": {
+    "high_tendency": "未確認（楽天分）。他モール要約: 煮出すだけで簡単・香り",
+    "low_tendency": "未確認",
+    "count_checked": null,
+    "sources": [
+     "楽天公式店ランキング（2026-12-01、5包594円）／公式通販二次源（30包2,511円）"
+    ]
+   },
+   "sns_notes": "未確認",
+   "competitors": "P-282 茅乃舎だし",
+   "appeal": "1包3分で味の土台が決まる",
+   "target": "味噌汁・煮物の味が決まらない一人暮らし",
+   "cautions": "楽天35包価格・送料・レビュー未確認。1包約84円は公式通販試算で訴求使用不可",
+   "confidence": "中",
+   "researched_at": "2027-01-01",
+   "genre": "食品・お取り寄せ",
+   "price_note": "楽天価格未確認。URLはnull",
+   "owned": "未記録",
+   "photo_status": "対象外",
+   "shooting_note": ""
+  },
+  {
+   "id": "P-396",
+   "name": "山崎実業 tower 戸棚下まな板ホルダー スリム 10503／10504",
+   "url": null,
+   "shop": "インテリアショップ roomy（二次源）",
+   "price": 2310,
+   "per_serving": null,
+   "checked_date": "2027-01-01",
+   "specs": {
+    "内容": "外寸約幅3.5×奥行17×高さ28.4cm、収納部内寸約幅3×奥行16.5×高さ25.4cm、約514g、耐荷重約1.5kg、棚板厚約1.4〜2cm・隙間3mm以上、ガラス戸は避ける"
+   },
+   "review_summary": {
+    "high_tendency": "未確認（10件のみ）",
+    "low_tendency": "未確認",
+    "count_checked": 10,
+    "sources": [
+     "いちらんデータベース（2027-01-01、二次源）: 2,310円・送料無料・★4.80・10件"
+    ]
+   },
+   "sns_notes": "未確認",
+   "competitors": "P-070 tower マグネットまな板スタンド／P-313",
+   "appeal": "tower優先／マグネットが付かない家向け戸棚下差し込み",
+   "target": "まな板の置き場所がない一人暮らし",
+   "cautions": "楽天価格・送料・在庫・レビュー本文未確認（価格は二次源値）",
+   "confidence": "中",
+   "researched_at": "2027-01-01",
+   "genre": "生活雑貨・収納用品",
+   "price_note": "2,310円・送料無料は二次源値。URLはnull",
+   "owned": "未記録",
+   "photo_status": "対象外",
+   "shooting_note": ""
   }
  ]
 }

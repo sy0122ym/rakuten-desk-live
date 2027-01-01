@@ -14539,6 +14539,112 @@
    "missing_info": "P-390のバリエーション別価格・送料・在庫、低評価傾向の本格集計",
    "needs_human": false,
    "outcome": "variation-070 を作成（投稿文432文字・品質76点）。候補化は価格・送料の直接確定後"
+  },
+  {
+   "id": "D-604",
+   "task_id": "T-20270101-05",
+   "product_id": "P-394",
+   "candidate_id": null,
+   "content": "リッチェル わけわけフリージング ブロックトレーR 50 を条件付き選定する",
+   "reason": "ごはん容器勢と競合しない50mLブロック軸で魅力を説明できるが、対象SKU・楽天価格・送料が未確定のため条件付き",
+   "references": [
+    "research-20270101-05-research.md（2027-01-01）"
+   ],
+   "reviews_used": "リサーチ係の二次源集計の範囲",
+   "conditions": [
+    "楽天ページで価格・送料・レビューが直接確認できること"
+   ],
+   "options_considered": [],
+   "chosen": "条件付き選定（在庫保持）",
+   "confidence": "中",
+   "missing_info": "楽天価格・送料・レビューの直接確認",
+   "needs_human": false,
+   "outcome": "条件付き選定。在庫として保持"
+  },
+  {
+   "id": "D-605",
+   "task_id": "T-20270101-05",
+   "product_id": "P-395",
+   "candidate_id": null,
+   "content": "久世福商店 風味豊かな万能だし 8g×35包 を条件付き選定する",
+   "reason": "使い方は仕様で説明できるが、楽天35包価格・送料・レビューが未確認でP-282との差別化は仮説止まりのため条件付き",
+   "references": [
+    "research-20270101-05-research.md（2027-01-01）"
+   ],
+   "reviews_used": "リサーチ係の二次源集計の範囲",
+   "conditions": [
+    "楽天ページで価格・送料・レビューが直接確認できること"
+   ],
+   "options_considered": [],
+   "chosen": "条件付き選定（在庫保持）",
+   "confidence": "中",
+   "missing_info": "楽天価格・送料・レビューの直接確認",
+   "needs_human": false,
+   "outcome": "条件付き選定。在庫として保持"
+  },
+  {
+   "id": "D-606",
+   "task_id": "T-20270101-05",
+   "product_id": "P-396",
+   "candidate_id": null,
+   "content": "山崎実業 tower 戸棚下まな板ホルダー スリム を条件付き選定する（優先度最高）",
+   "reason": "tower優先に合致しP-070との差別化が明確だが、楽天価格・送料・在庫・レビュー本文が未確認のため条件付き",
+   "references": [
+    "research-20270101-05-research.md（2027-01-01）"
+   ],
+   "reviews_used": "リサーチ係の二次源集計の範囲",
+   "conditions": [
+    "楽天ページで価格・送料・レビューが直接確認できること"
+   ],
+   "options_considered": [],
+   "chosen": "条件付き選定（在庫保持）",
+   "confidence": "中",
+   "missing_info": "楽天価格・送料・レビューの直接確認",
+   "needs_human": false,
+   "outcome": "条件付き選定。在庫として保持"
+  },
+  {
+   "id": "D-607",
+   "task_id": "T-20270101-05",
+   "product_id": null,
+   "candidate_id": null,
+   "content": "価格・送料再確認の結果を記録する（確定変動0件）",
+   "reason": "P-004は二次源新規観測5,981円で観測帯が5,580〜5,981円へ拡大し1食111円訴求は使用不可継続。P-013は1食398円使用不可継続。P-213は予約開始日だが開始後の表示は未確認。P-024は割れ継続。P-391〜P-393は新規観測なし。いずれも楽天直接確定ではないため未確認扱い",
+   "references": [
+    "research-20270101-05-research.md"
+   ],
+   "reviews_used": "未使用",
+   "conditions": [],
+   "options_considered": [],
+   "chosen": "確定変動0件・未確認継続",
+   "confidence": "中",
+   "missing_info": "live browserでの楽天ページ目視確認",
+   "needs_human": false,
+   "outcome": "報告事項として記録"
+  },
+  {
+   "id": "D-608",
+   "task_id": "T-20270101-05",
+   "product_id": "P-396",
+   "candidate_id": null,
+   "content": "今サイクルは候補化せず、P-396の別訴求バリエーション案を作成する",
+   "reason": "選定在庫全件が楽天価格・送料の直接確認未完了のため候補化は不合格。ライター係がvariation-071（投稿文471文字・品質71点）を作成",
+   "references": [
+    "variation-071-p396-tower-manaita-holder.md"
+   ],
+   "reviews_used": "未使用（傾向未確認）",
+   "conditions": [
+    "楽天直接確認後に再判断すること"
+   ],
+   "options_considered": [
+    "P-394",
+    "P-395"
+   ],
+   "chosen": "候補化なし・バリエーション案作成",
+   "confidence": "中",
+   "missing_info": "楽天価格・送料・レビュー本文の直接確認",
+   "needs_human": false,
+   "outcome": "承認待ち候補は0件のまま"
   }
  ]
 }
